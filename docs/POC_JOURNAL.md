@@ -1898,3 +1898,52 @@ Status: open.
   (the finding); claude/handoff-2026-11-17-d.md and the owner's TODO (3 VMs for 1 job, 17:29 to
   17:43Z on 2026-11-17); Drecoder/sovereign-vpc-gcp#55. Ticket KAN-118.
 - **Status:** open.
+
+## 2026-11-23: GitHub Actions billing stopped every private-repository job twice in one week, and nothing warns before the included minutes or the spending limit run out
+
+- **Rule:** The platform instruments itself: CI is a service, and its failures are metrics with
+  alerts; a failure found by a person looking is a finding in itself (AGENTS.md → Observability
+  Rules). Every project has a budget with alerts at 50%, 90% and 100%, routed with an owner and a
+  runbook (03_InfrastructureZone/05_Cost.md §3).
+- **Problem:** Three times, GitHub refused to start any private-repository Actions job, CI and the
+  runner scaler included, so the factory could not verify or deliver anything:
+  1. 2026-11-20 10:34Z to 2026-11-23 15:29Z (about 3 days). GitHub Pro's 3,000 included minutes ran
+  out with a $0 spending limit. The runner scaler failed about 550 times in a row. No alert reached
+  the owner. 2. 2026-11-25 05:56Z and 06:01Z: two event-triggered runner-scaler runs (45557017664,
+  45557549470) refused with the same billing annotation, found afterwards in run history
+  (2026-11-26). 3. 2026-11-26 from 10:20Z, still open at 17:39Z. Every scheduled runner-scaler run
+  since 10:20Z failed (8 runs); the last success was 09:20Z. GitHub's annotation on each: "The job
+  was not started because recent account payments have failed or your spending limit needs to be
+  increased."
+- **Detection:** 1. A person: the owner, after about 3 days. 2. A control: the scaler-silence alert
+  added by sovereign-vpc-gcp #66 ("CI: the runner scaler has written no data for 120 minutes",
+  condition "no queued-age data") emailed the owner at 11:26Z, about 2 hours after the last good
+  run. That alert detects the outage after it starts; nothing warns before it.
+- **Root cause (DRAFT):** Actions spend has no budget and no warning: the account runs on the plan's
+  included minutes with a $0 spending limit, and no signal reports minutes used or a failed payment
+  before GitHub refuses jobs. The scaler and gate jobs that run on GitHub-hosted runners consume
+  those minutes, so the limit is reached as part of normal operation.
+- **Correction (DRAFT):** The owner fixes billing (the failed payment, or a spending limit above $0)
+  and confirms by a green runner-scaler run and the scaler-silence incident closing. Billing
+  settings are the owner's; the agent changed none.
+- **Preventive action (DRAFT):** A spend warning before the cutoff, in line with Cost §3: alerts on
+  Actions usage at 50%, 90% and 100% of the included minutes or the chosen limit, routed to the
+  owner. The smallest form is GitHub's own billing budget and usage email, set by the owner, with no
+  new service. Separately, the scale-to-zero assessment (Product Owner PBI, 2026-11-26) reduces the
+  hosted minutes the scaler spends while idle. The scaler-silence alert stays as the detection after
+  the fact.
+- **Verification (DRAFT):** Pending: billing resolved; a green runner-scaler run and the
+  scaler-silence incident closed (restored operation); native GitHub spend notifications at 50%, 90%
+  and 100% configured, read back, and shown to notify (or why one can't be triggered, recorded).
+  Remaining risk recorded at closure. Ticket KAN-127.
+- **Evidence:**
+  [Drecoder/Engineering_Excellence_Playbook#131](https://github.com/Drecoder/Engineering_Excellence_Playbook/issues/131)
+  (the finding); - 2026-11-26: runner-scaler runs 45800334969 (10:20Z, first failure) through
+  45866643860 (17:18Z), each with the billing annotation above and 0 steps run; run 45791097613
+  (09:20Z, last success); the Cloud Monitoring scaler-silence incident, start 2026-11-26 11:26Z,
+  project sovereign-vpc-488522, pool apply.
+  - 2026-11-20 to 23: the owner's billing fix; runner-scaler green from run #1029; sovereign-vpc-gcp
+    #66 (hourly sweep, silence alert 30 to 120 min); Software Factory project doc
+    claude/handoff-2026-11-23.md.
+  - Ticket KAN-127.
+- **Status:** open.

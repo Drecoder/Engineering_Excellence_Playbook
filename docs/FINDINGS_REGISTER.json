@@ -2034,6 +2034,31 @@
       },
       "ticket": "KAN-118",
       "issue": "Drecoder/Engineering_Excellence_Playbook#117"
+    },
+    {
+      "id": "F-0131",
+      "journal": "## 2026-11-23: GitHub Actions billing stopped every private-repository job twice in one week, and nothing warns before the included minutes or the spending limit run out",
+      "category": "reliability",
+      "severity": "high",
+      "detected_by": "person",
+      "found": "2026-11-23",
+      "due": "2026-12-23",
+      "status": "open",
+      "refs": {
+        "rule_ids": [
+          "AGENTS.md#Observability Rules",
+          "AGENTS.md#CI Rules"
+        ],
+        "components": [
+          "sovereign-vpc-gcp",
+          "gcp-ci-project"
+        ],
+        "fingerprints": [
+          "actions-billing-blocked",
+          "no-spend-warning"
+        ]
+      },
+      "issue": "Drecoder/Engineering_Excellence_Playbook#131"
     }
   ],
   "controls": [
