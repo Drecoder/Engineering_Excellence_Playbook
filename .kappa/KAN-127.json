@@ -1,0 +1,146 @@
+{
+  "schema_version": "kappa_learning.v1",
+  "agent": "builder",
+  "work": {
+    "ticket": "KAN-127",
+    "repository": "Drecoder/Engineering_Excellence_Playbook",
+    "problem": "CAPA issue #131 is missing from the EEP proof journal and findings register."
+  },
+  "kappa": {
+    "status": "consulted",
+    "register_sha256": "364c7195f7e3539fe96dedecba0b6c572a363339192423b5853c2e968401a63a",
+    "journal_sha256": "d3ce916c9ccab0154a4cbdb0313f181eff0f111a2ffc3bdb6c5667380065a3f9"
+  },
+  "query": {
+    "component": "playbook",
+    "rule_ids": [
+      "AGENTS.md#Observability Rules"
+    ],
+    "fingerprints": [
+      "actions-billing-blocked",
+      "no-spend-warning"
+    ]
+  },
+  "result": "matches",
+  "classification": "related",
+  "findings": [
+    {
+      "id": "F-0014",
+      "relation": "related",
+      "applies": true,
+      "reason": "Existing projection check detects issues missing from the register.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0017",
+      "relation": "related",
+      "applies": true,
+      "reason": "Projector computes the high-severity deadline using the existing rubric.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0019",
+      "relation": "related",
+      "applies": true,
+      "reason": "Preserve the issue's person attribution for the incident series.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0022",
+      "relation": "related",
+      "applies": true,
+      "reason": "The issue and register use their existing field contracts.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0029",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "No Builder specification or price-table changes.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0030",
+      "relation": "related",
+      "applies": true,
+      "reason": "Validate the generated row against the existing register contract.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0035",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "No vendored contract or version pin changes.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0037",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "No vendor synchronization changes.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0047",
+      "relation": "related",
+      "applies": true,
+      "reason": "The projected record keeps remediation open.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0060",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "No governance baseline change.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0087",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "No dependency or central CI changes.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0089",
+      "relation": "related",
+      "applies": true,
+      "reason": "Use the existing projector to preserve the issue's evidence text.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0098",
+      "relation": "related",
+      "applies": true,
+      "reason": "Check the projector's missing and already-projected outcomes.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0099",
+      "relation": "related",
+      "applies": true,
+      "reason": "KAN-127 tracks this incident and its remaining work.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0100",
+      "relation": "related",
+      "applies": true,
+      "reason": "Existing issue-to-row links remain intact.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0112",
+      "relation": "related",
+      "applies": true,
+      "reason": "The projector records the canonical issue reference on the new row.",
+      "reuses_correction": false
+    }
+  ],
+  "lessons": [
+    "Project the existing CAPA issue into both records using the canonical projector."
+  ],
+  "uncertainty": [
+    "Spend notification configuration and delivery remain unverified."
+  ]
+}
