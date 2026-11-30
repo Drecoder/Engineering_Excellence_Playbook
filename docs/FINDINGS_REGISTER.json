@@ -2059,6 +2059,128 @@
         ]
       },
       "issue": "Drecoder/Engineering_Excellence_Playbook#131"
+    },
+    {
+      "id": "F-0122",
+      "journal": "## 2026-11-24: Genesis's GCP governance module declares two org policies twice",
+      "category": "governance",
+      "severity": "high",
+      "detected_by": "person",
+      "found": "2026-11-24",
+      "due": "2026-12-24",
+      "status": "open",
+      "refs": {
+        "rule_ids": [
+          "AGENTS.md#Governance Rules",
+          "AGENTS.md#IaC Rules"
+        ],
+        "components": [
+          "genesis"
+        ],
+        "fingerprints": [
+          "duplicate-policy-resource",
+          "governance-hand-written-not-generated"
+        ]
+      },
+      "issue": "Drecoder/Engineering_Excellence_Playbook#122"
+    },
+    {
+      "id": "F-0123",
+      "journal": "## 2026-11-24: Genesis's required checks pass with no SAST and without the Gates verdict",
+      "category": "ci",
+      "severity": "high",
+      "detected_by": "person",
+      "found": "2026-11-24",
+      "due": "2026-12-24",
+      "status": "open",
+      "refs": {
+        "rule_ids": [
+          "AGENTS.md#CI Rules"
+        ],
+        "components": [
+          "genesis",
+          "sovereign-vpc-gcp"
+        ],
+        "fingerprints": [
+          "required-check-skipped-as-pass",
+          "verdict-not-required"
+        ]
+      },
+      "issue": "Drecoder/Engineering_Excellence_Playbook#123"
+    },
+    {
+      "id": "F-0124",
+      "journal": "## 2026-11-24: Three agent pull requests were opened under the owner's account",
+      "category": "governance",
+      "severity": "medium",
+      "detected_by": "person",
+      "found": "2026-11-24",
+      "due": "2027-02-22",
+      "status": "open",
+      "refs": {
+        "rule_ids": [
+          "AGENTS.md#Agent Rules",
+          "AGENTS.md#Security Rules"
+        ],
+        "components": [
+          "playbook",
+          "genesis",
+          "agent-ddi-harness"
+        ],
+        "fingerprints": [
+          "agent-acts-as-person"
+        ],
+        "recurs": [
+          "F-0046"
+        ]
+      },
+      "issue": "Drecoder/Engineering_Excellence_Playbook#124"
+    },
+    {
+      "id": "F-0125",
+      "journal": "## 2026-11-25: DDI harness pull request CI omits changed-module mutation evaluation by the Policy Engine",
+      "category": "ci",
+      "severity": "high",
+      "detected_by": "person",
+      "found": "2026-11-25",
+      "due": "2026-12-25",
+      "status": "open",
+      "refs": {
+        "rule_ids": [
+          "AGENTS.md#Test Quality Rules"
+        ],
+        "components": [
+          "agent-ddi-harness",
+          "sovereign-vpc-gcp"
+        ],
+        "fingerprints": [
+          "missing-pr-module-mutation-policy"
+        ]
+      },
+      "issue": "Drecoder/Engineering_Excellence_Playbook#125"
+    },
+    {
+      "id": "F-0129",
+      "journal": "## 2026-11-26: Copies of the shared agent skills drifted from their canonical source",
+      "category": "reuse",
+      "severity": "low",
+      "detected_by": "person",
+      "found": "2026-11-26",
+      "due": "2027-05-25",
+      "status": "open",
+      "refs": {
+        "rule_ids": [
+          "AGENTS.md#Reuse Rules",
+          "AGENTS.md#Work Tracking Rules"
+        ],
+        "components": [
+          "playbook"
+        ],
+        "fingerprints": [
+          "skill-copy-drifted"
+        ]
+      },
+      "issue": "Drecoder/Engineering_Excellence_Playbook#129"
     }
   ],
   "controls": [
