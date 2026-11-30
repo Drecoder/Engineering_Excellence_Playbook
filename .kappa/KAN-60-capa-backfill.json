@@ -1,0 +1,127 @@
+{
+  "schema_version": "kappa_learning.v1",
+  "agent": "builder",
+  "work": {
+    "ticket": "KAN-60",
+    "repository": "Drecoder/Engineering_Excellence_Playbook",
+    "problem": "After KAN-60 slice 4 (EEP #135) merged, 35 open register rows have no ticket, so intake is incomplete. The owner approved a one-time backfill (2026-11-29) that links each to a Jira ticket: an existing ticket where its acceptance criteria cover the corrective action, otherwise one of five new tickets."
+  },
+  "kappa": {
+    "status": "consulted",
+    "register_sha256": "372fde958c526cb376908a04c03691911d90b77a1859e3cafa1500512e20e11a",
+    "journal_sha256": "9898943bb2866f49f3dd009fbb5210ca752f9c91bf97a7027cb4ebd8998cf2e9"
+  },
+  "query": {
+    "component": "playbook",
+    "rule_ids": [
+      "AGENTS.md#Work Tracking Rules"
+    ],
+    "fingerprints": [
+      "finding-board-drift"
+    ]
+  },
+  "result": "matches",
+  "classification": "related",
+  "findings": [
+    {
+      "id": "F-0014",
+      "relation": "related",
+      "applies": true,
+      "reason": "Linking writes only the register's `ticket` field; no journal entry is edited, so the append-only check must pass unchanged.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0019",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "No detection attribution or control-catch metric changes.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0022",
+      "relation": "related",
+      "applies": true,
+      "reason": "Linked to KAN-14, whose Jira-adapter parsing contract is its correction; its row stays open.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0029",
+      "relation": "related",
+      "applies": true,
+      "reason": "Linked to KAN-59 (DoD step 2 needs a schema-valid builder.spec.v1); the price-table half stays open under this finding. KAN-59's description is not edited because the adapter parses it.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0030",
+      "relation": "related",
+      "applies": true,
+      "reason": "Linked to KAN-60, which now carries its field-check acceptance criterion; no entry is edited.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0035",
+      "relation": "related",
+      "applies": true,
+      "reason": "Linked to KAN-89 by the owner's decision, with KAN-86 as a dependency; neither alone closes it.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0037",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Already linked (KAN-89); not touched.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0046",
+      "relation": "related",
+      "applies": true,
+      "reason": "This PR is opened under the owner's credentials, the public EEP's accepted exception (owner, 2026-11-24); its Agent-authored commits keep attribution.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0047",
+      "relation": "related",
+      "applies": true,
+      "reason": "Linked to KAN-77, which already names it and closes it only at 300 events.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0060",
+      "relation": "related",
+      "applies": true,
+      "reason": "Linked to KAN-76, which now carries its dry-run contract test; separate from F-0054 and F-0122.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0099",
+      "relation": "same",
+      "applies": true,
+      "reason": "This is the backfill F-0099's preventive action makes visible: every open row names its ticket. The slice-4 check (register.py, capa_project.py --check) is reused unchanged.",
+      "reuses_correction": true,
+      "revalidation": "Re-checked at aa459c4: the register's v2 `ticket` field takes KAN-NN keys, capa_project.py refuses an issue naming a different ticket than its row, and only missing tickets are filled. Every link here fills a missing field and changes no existing one."
+    },
+    {
+      "id": "F-0124",
+      "relation": "related",
+      "applies": true,
+      "reason": "Linked to new ticket KAN-133 (agent PR callers). The owner authorized their Atlassian identity for this one-time backfill only, so no agent fell back to the owner's account without approval.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0129",
+      "relation": "related",
+      "applies": true,
+      "reason": "Linked to KAN-123, where its correction landed; stays parked post-G1.",
+      "reuses_correction": false
+    }
+  ],
+  "lessons": [
+    "A finding that names a ticket is not linked to it: KAN-57 and KAN-68 named findings their acceptance criteria do not fix, so each link was checked against the ticket's AC, not text matches.",
+    "Several findings share one ticket only when one corrective change closes all of them; otherwise a new ticket is created."
+  ],
+  "uncertainty": [
+    "CI checks the key format only; whether each Jira ticket exists and carries its finding was verified in Jira on 2026-11-29 and is re-checked by the read-only reconciliation (KAN-94).",
+    "Some linked fixes may already be merged (F-0021, F-0023, F-0038, F-0099); closing those rows needs their own verification and is not part of this change."
+  ]
+}
