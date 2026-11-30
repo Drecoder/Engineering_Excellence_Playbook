@@ -8,16 +8,19 @@ The real register is checked against the real playbook in test_register.py.
 """
 
 import copy
+import io
 import json
 import sys
 import tempfile
 import unittest
+from contextlib import redirect_stdout
 from datetime import date
+from unittest import mock
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from register import V1_ACCEPTED_UNTIL, check, check_refs, headings  # noqa: E402
+from register import V1_ACCEPTED_UNTIL, check, check_refs, headings, main, summary  # noqa: E402
 
 TEXT = """# Journal
 
@@ -180,6 +183,75 @@ class Versions(unittest.TestCase):
         after = date.fromordinal(V1_ACCEPTED_UNTIL.toordinal() + 1)
         self.assertTrue(any("migrate the register" in e for e in check(TEXT, v1, after)["errors"]))
 
+
+
+JOURNAL_TEXT = "# Journal\n\n## 2026-10-28: An earlier finding\n\n## 2026-11-08: A later finding\n"
+ON_TIME = date(2026, 11, 9)
+
+
+class Tickets(unittest.TestCase):
+    """KAN-60 slice 4 (F-0099): an open finding names its ticket; a row without one is intake
+    incomplete, reported, warned on a pull request and failed on the daily run, never refused."""
+
+    @classmethod
+    def setUpClass(cls):
+        Refs.setUpClass.__func__(cls)
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.tmp.cleanup()
+
+    def result(self, mutate=None):
+        reg = copy.deepcopy(BASE)
+        if mutate:
+            mutate(reg)
+        return check(JOURNAL_TEXT, reg, ON_TIME, self.root)
+
+    def test_an_open_finding_without_a_ticket_is_intake_incomplete(self):
+        r = self.result()
+        self.assertEqual([u.split(" ")[0] for u in r["unlinked"]], ["F-0002"])
+        self.assertEqual(r["metrics"]["unlinked"], 1)
+        self.assertEqual(r["errors"], [], "intake incomplete is reported, never refused")
+
+    def test_a_linked_open_finding_passes_and_a_closed_one_needs_no_ticket(self):
+        r = self.result(lambda reg: reg["findings"][1].update(ticket="KAN-7"))
+        self.assertEqual((r["unlinked"], r["metrics"]["unlinked"]), ([], 0))
+
+    def test_a_ticket_shared_by_open_findings_is_listed_for_the_owner(self):
+        def two_on_one(reg):
+            third = copy.deepcopy(reg["findings"][1])
+            third.update(id="F-0003", journal="## 2026-11-08: A third finding", ticket="KAN-7")
+            third["refs"].pop("recurs")
+            reg["findings"][1]["ticket"] = "KAN-7"
+            reg["findings"].append(third)
+        r = check(JOURNAL_TEXT + "\n## 2026-11-08: A third finding\n", _apply(two_on_one), ON_TIME, self.root)
+        self.assertEqual(r["shared"], {"KAN-7": ["F-0002", "F-0003"]})
+        self.assertIn("Shared ticket KAN-7: F-0002, F-0003", summary(r))
+
+    def test_unlinked_warns_on_a_pull_request_and_fails_the_daily_run(self):
+        with tempfile.TemporaryDirectory() as d:
+            j, r = Path(d) / "j.md", Path(d) / "r.json"
+            j.write_text(JOURNAL_TEXT, encoding="utf-8")
+            outs = {}
+            for name, reg in (("unlinked", BASE), ("linked", _apply(lambda g: g["findings"][1].update(ticket="KAN-7")))):
+                r.write_text(json.dumps(reg), encoding="utf-8")
+                for mode in ("pr", "scheduled"):
+                    out = io.StringIO()
+                    with redirect_stdout(out), mock.patch("register.check", lambda *a: check(*a[:3], self.root)):
+                        code = main(["x", str(j), str(r), "--mode", mode, "--today", "2026-11-09"])
+                    outs[(name, mode)] = (code, out.getvalue())
+        self.assertEqual(outs[("unlinked", "pr")][0], 0)
+        self.assertIn("::warning::CAPA register: no ticket (intake incomplete): F-0002", outs[("unlinked", "pr")][1])
+        self.assertEqual(outs[("unlinked", "scheduled")][0], 1)
+        self.assertIn("::error::CAPA register: no ticket (intake incomplete): F-0002", outs[("unlinked", "scheduled")][1])
+        self.assertEqual((outs[("linked", "pr")][0], outs[("linked", "scheduled")][0]), (0, 0))
+        self.assertIn("| Open findings with no ticket (intake incomplete) | 0 of 1 |", outs[("linked", "scheduled")][1])
+
+
+def _apply(mutate):
+    reg = copy.deepcopy(BASE)
+    mutate(reg)
+    return reg
 
 if __name__ == "__main__":
     unittest.main()

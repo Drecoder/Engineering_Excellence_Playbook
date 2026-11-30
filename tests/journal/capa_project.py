@@ -7,13 +7,20 @@ from the issue, and a field is never cut (F-0089).
 The issue number is the finding's ID (F-NNNN), and each row names its issue (`issue`,
 owner/repo#N). Projection only appends: an issue whose ID is already in the register, or that a
 row names (KAN-114: #103 was journaled by hand as F-0100), is left alone, so running it twice adds
-nothing. Input that does not fit
+nothing.
+
+The form's Ticket section links the finding to its Jira ticket (KAN-60 slice 4, F-0099): the
+projector writes it to the row as `ticket`. A finding can be recorded before its ticket exists, so
+a projected row whose issue gains a Ticket later is linked on the next run; a row's ticket is only
+ever filled, never changed, and an issue naming another ticket than its row is refused. A new
+finding that shares a fingerprint with an open one is reported as a possible duplicate, for the
+owner to decide before merging. Input that does not fit
 the form (a missing required section, an unknown choice, a malformed date) is refused, never
 repaired.
 
     gh api 'repos/OWNER/REPO/issues?labels=capa&state=all&per_page=100' > issues.json
     python tests/journal/capa_project.py issues.json            # writes both files
-    python tests/journal/capa_project.py issues.json --check    # exits 1 if anything is unprojected
+    python tests/journal/capa_project.py issues.json --check    # exits 1 if anything is unprojected or unlinked
 
 Standard library only: it runs in the same pinned python image as the journal checks.
 """
@@ -35,10 +42,10 @@ class ProjectionError(ValueError):
 # capa.yml fails test_every_form_label_is_known_to_the_projector.
 FORM_LABELS = (
     "Journal heading", "Category", "Severity", "Detected by", "Found", "Rules", "Components",
-    "Fingerprints", "Recurs", "Rule", "Problem", "Detection", "Root cause", "Correction",
+    "Fingerprints", "Recurs", "Ticket", "Rule", "Problem", "Detection", "Root cause", "Correction",
     "Preventive action", "Verification", "Evidence", "Drafts for the owner",
 )
-OPTIONAL = {"Recurs", "Drafts for the owner"}
+OPTIONAL = {"Recurs", "Ticket", "Drafts for the owner"}
 
 # The journal entry's CAPA fields, in entry order. "Status" follows them, set by the projector.
 ENTRY_FIELDS = ("Rule", "Problem", "Detection", "Root cause", "Correction", "Preventive action",
@@ -57,6 +64,7 @@ NO_RESPONSE = "_No response_"
 WIDTH = 100
 SECTION = re.compile(r"^### (.+?)\s*$", re.M)
 FINDING_ID = re.compile(r"^F-\d{4}$")
+TICKET = re.compile(r"^[A-Z][A-Z0-9]+-[0-9]+$")  # findings_register.v2 `ticket`
 ISSUE_URL = re.compile(r"^https://github\.com/([^/]+/[^/]+)/issues/(\d+)$")
 
 
@@ -192,6 +200,17 @@ def _split(text):
     return _lines(text)
 
 
+def issue_ticket(issue):
+    """The ticket key the issue's Ticket section names, or None. Read without validating the rest of
+    the form, so an issue from before the form can still be linked."""
+    text = parse_form(issue.get("body")).get("Ticket", "").strip()
+    if not text:
+        return None
+    if not TICKET.match(text):
+        raise ProjectionError(f"#{issue.get('number')}: Ticket {text!r} is not a ticket key (KAN-NN)")
+    return text
+
+
 def project_row(issue):
     """The issue's register row (findings_register.v2)."""
     form = _form(issue)
@@ -204,7 +223,7 @@ def project_row(issue):
         if bad:
             raise ProjectionError(f"#{issue.get('number')}: Recurs {', '.join(bad)} is not a finding ID (F-NNNN)")
         refs["recurs"] = recurs
-    return {
+    row = {
         "id": f"F-{int(issue['number']):04d}",
         "journal": f"## {form['Found']}: {form['Journal heading']}",
         "category": form["Category"],
@@ -216,11 +235,44 @@ def project_row(issue):
         "refs": refs,
         "issue": issue_ref(issue),
     }
+    ticket = issue_ticket(issue)
+    if ticket:
+        row["ticket"] = ticket
+    return row
 
 
 def _is_capa(issue):
     return "pull_request" not in issue and any(
         (label.get("name") if isinstance(label, dict) else label) == "capa" for label in issue.get("labels", []))
+
+
+def possible_duplicates(row, register):
+    """Open findings sharing a fingerprint with a new row: possibly the same finding, to be updated
+    rather than recorded again. Reported, never refused; the owner decides."""
+    mine = set(row["refs"]["fingerprints"])
+    return [f["id"] for f in register["findings"]
+            if f["status"] == "open" and f["id"] != row["id"] and mine & set(f.get("refs", {}).get("fingerprints", []))]
+
+
+def link(issues, register):
+    """Fill the missing `ticket` of every projected row whose issue now names one. Returns the IDs
+    linked. A row's ticket is never changed: an issue naming another ticket is refused."""
+    by_issue = {row["issue"]: row for row in register["findings"] if "issue" in row}
+    by_id = {row["id"]: row for row in register["findings"]}
+    linked = []
+    for issue in sorted((i for i in issues if _is_capa(i)), key=lambda i: int(i["number"])):
+        row = by_issue.get(issue_ref(issue)) or by_id.get(f"F-{int(issue['number']):04d}")
+        if row is None:
+            continue
+        ticket = issue_ticket(issue)
+        if not ticket or row.get("ticket") == ticket:
+            continue
+        if row.get("ticket"):
+            raise ProjectionError(f"#{issue['number']}: names ticket {ticket}, but {row['id']} is linked to "
+                                  f"{row['ticket']}; a row's ticket is never changed by projection")
+        row["ticket"] = ticket
+        linked.append(row["id"])
+    return linked
 
 
 def project(issues, journal, register):
@@ -235,6 +287,9 @@ def project(issues, journal, register):
             continue  # already projected; an issue from before the form is never parsed
         row = project_row(issue)
         entry = project_entry(issue)
+        for dup in possible_duplicates(row, register):
+            print(f"::warning::{row['id']} shares a fingerprint with open {dup}: if it is the same finding, "
+                  f"update {dup} instead of recording it again")
         journal = journal.rstrip("\n") + "\n\n" + entry + "\n"
         register["findings"].append(row)
         known.add(row["id"])
@@ -254,20 +309,30 @@ def main(argv=None):
     journal = journal_path.read_text(encoding="utf-8")
     register = json.loads(register_path.read_text(encoding="utf-8"))
     try:
+        linked = link(issues, register)
         journal, register, added = project(issues, journal, register)
     except ProjectionError as e:
         print(f"::error::{e}")
         return 1
+    # Intake is complete only when the finding names its ticket; until then it is kept and reported.
+    unlinked = [row["id"] for row in register["findings"] if row["id"] in added and not row.get("ticket")]
+    for fid in unlinked:
+        print(f"::warning::{fid} has no ticket yet: intake incomplete until its issue's Ticket section names one")
     if args.check:
+        status = 0
         if added:
             print(f"::error::unprojected capa issue(s): {', '.join(added)}")
-            return 1
-        print("every capa issue is projected")
-        return 0
-    if added:
+            status = 1
+        if linked:
+            print(f"::error::unlinked ticket(s) on projected row(s): {', '.join(linked)}")
+            status = 1
+        if not status:
+            print("every capa issue is projected and its ticket, if named, is linked")
+        return status
+    if added or linked:
         journal_path.write_text(journal, encoding="utf-8")
         register_path.write_text(json.dumps(register, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"projected {', '.join(added)}" if added else "nothing to project")
+    print(f"projected {', '.join(added) or 'nothing'}; linked {', '.join(linked) or 'nothing'}")
     return 0
 
 

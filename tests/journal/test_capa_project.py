@@ -26,6 +26,7 @@ from capa_project import (  # noqa: E402
     FORM_LABELS,
     ProjectionError,
     entry_fields,
+    link,
     parse_form,
     project,
     project_entry,
@@ -252,6 +253,79 @@ class Check(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             self.assertEqual(self.run_check([issue(87, ISSUE_87), issue(103, "hand-journaled")], Path(d)), 0)
 
+
+
+def with_ticket(body: str, ticket: str) -> str:
+    return body.replace("### Recurs\n\n_No response_", f"### Recurs\n\n_No response_\n\n### Ticket\n\n{ticket}")
+
+
+class Tickets(unittest.TestCase):
+    """KAN-60 slice 4 (F-0099): the form's Ticket section becomes the row's `ticket`, at intake or
+    on a later run; a row's ticket is filled, never changed."""
+
+    def setUp(self):
+        self.journal = (ROOT / "docs" / "POC_JOURNAL.md").read_text()
+        self.register = json.loads((ROOT / "docs" / "FINDINGS_REGISTER.json").read_text())
+
+    def test_the_row_carries_the_ticket_the_form_names(self):
+        self.assertEqual(project_row(issue(87, with_ticket(ISSUE_87, "KAN-7")))["ticket"], "KAN-7")
+        self.assertNotIn("ticket", project_row(issue(87, ISSUE_87)))
+
+    def test_a_malformed_ticket_is_refused_not_repaired(self):
+        for bad in ("kan-7", "KAN 7", "https://example.atlassian.net/browse/KAN-7"):
+            with self.assertRaises(ProjectionError, msg=bad):
+                project_row(issue(87, with_ticket(ISSUE_87, bad)))
+
+    def test_the_ticket_leaves_the_journal_entry_unchanged(self):
+        self.assertEqual(project_entry(issue(87, with_ticket(ISSUE_87, "KAN-7"))), project_entry(issue(87, ISSUE_87)))
+
+    def test_a_projected_row_is_linked_when_its_issue_names_a_ticket_later(self):
+        reg = copy.deepcopy(self.register)
+        row = next(r for r in reg["findings"] if r["id"] == "F-0087")
+        row.pop("ticket", None)
+        self.assertEqual(link([issue(87, with_ticket(ISSUE_87, "KAN-7"))], reg), ["F-0087"])
+        self.assertEqual(row["ticket"], "KAN-7")
+        self.assertEqual(link([issue(87, with_ticket(ISSUE_87, "KAN-7"))], reg), [], "linking twice adds nothing")
+
+    def test_an_issue_naming_another_ticket_than_its_row_is_refused(self):
+        reg = copy.deepcopy(self.register)
+        next(r for r in reg["findings"] if r["id"] == "F-0087")["ticket"] = "KAN-5"
+        with self.assertRaises(ProjectionError):
+            link([issue(87, with_ticket(ISSUE_87, "KAN-7"))], reg)
+
+    def test_a_new_finding_sharing_a_fingerprint_with_an_open_one_is_reported(self):
+        import contextlib
+        import io
+        open_fp = next(r for r in self.register["findings"] if r["status"] == "open")
+        body = ISSUE_87.replace("Dependabot cannot read the private central CI, so its run on main fails",
+                                "A finding like an open one").replace(
+            "dependabot-private-reusable-workflow", open_fp["refs"]["fingerprints"][0])
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            _, _, added = project([issue(9001, body)], self.journal, copy.deepcopy(self.register))
+        self.assertEqual(added, ["F-9001"], "reported, never refused")
+        self.assertIn(f"F-9001 shares a fingerprint with open {open_fp['id']}", out.getvalue())
+
+    def test_check_fails_on_a_ticket_not_yet_linked_and_changes_nothing(self):
+        import contextlib
+        import io
+        import tempfile
+        reg = copy.deepcopy(self.register)
+        next(r for r in reg["findings"] if r["id"] == "F-0087").pop("ticket", None)
+        with tempfile.TemporaryDirectory() as d:
+            tmp = Path(d)
+            (tmp / "issues.json").write_text(json.dumps([issue(87, with_ticket(ISSUE_87, "KAN-7")), issue(103, "hand")]))
+            (tmp / "j.md").write_text(self.journal)
+            (tmp / "r.json").write_text(json.dumps(reg))
+            before = (tmp / "r.json").read_text()
+            out = io.StringIO()
+            from capa_project import main
+            with contextlib.redirect_stdout(out):
+                code = main([str(tmp / "issues.json"), "--check", "--journal", str(tmp / "j.md"),
+                             "--register", str(tmp / "r.json")])
+            self.assertEqual(code, 1)
+            self.assertIn("unlinked ticket(s) on projected row(s): F-0087", out.getvalue())
+            self.assertEqual((tmp / "r.json").read_text(), before)
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,0 +1,159 @@
+{
+  "schema_version": "kappa_learning.v1",
+  "agent": "builder",
+  "work": {
+    "ticket": "KAN-60",
+    "repository": "Drecoder/Engineering_Excellence_Playbook",
+    "problem": "CAPA intake records a finding without its Jira ticket: the capa form has no ticket field, the projector never writes `ticket`, and nothing checks that an open register row names one (KAN-60 slice 4; F-0099's preventive action)."
+  },
+  "kappa": {
+    "status": "consulted",
+    "register_sha256": "047527957f2291b53bd2028927c53da4e0ebed84df2155ab9b60d1e0c9d7b2fe",
+    "journal_sha256": "6309e871b7c622d720bab334a779789730efe37f44a026265801e5790adb63b1"
+  },
+  "query": {
+    "component": "playbook",
+    "rule_ids": [
+      "AGENTS.md#Work Tracking Rules",
+      "AGENTS.md#Observability Rules"
+    ],
+    "fingerprints": [
+      "finding-board-drift",
+      "rule-without-control"
+    ]
+  },
+  "result": "matches",
+  "classification": "recurring",
+  "findings": [
+    {
+      "id": "F-0014",
+      "relation": "related",
+      "applies": true,
+      "reason": "The backfill appends journal entries only through the projector; the append-only check must pass on the change unchanged, so no existing entry is edited.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0017",
+      "relation": "related",
+      "applies": true,
+      "reason": "Deadlines and severity stay as the register computes them; the ticket check adds a linkage exception beside the overdue one and changes no due date.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0019",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "No control-catch metric or attribution changes; the new count is reported separately.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0022",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "The Jira ticket format and its parser are not changed; only the key's syntax is checked in CI.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0027",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "No design record or its gate is touched.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0029",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "No Builder spec or price-table contract changes.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0030",
+      "relation": "related",
+      "applies": true,
+      "reason": "Same fingerprint, rule-without-control: the linkage rule (Work Tracking Rules) had no control. The new check is shown failing on a row without a ticket before it counts.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0035",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "No playbook pin or vendored-contracts check changes.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0037",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "No sync workflow or its PR text changes.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0047",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "No autonomy policy or class level changes.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0060",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "No governance baseline changes.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0087",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "No Dependabot or central CI change; related only through F-0089.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0089",
+      "relation": "related",
+      "applies": true,
+      "reason": "The projector must never cut a field. The new Ticket section is written to the register row only and leaves the projected journal entry byte-identical, which the existing projection tests check.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0098",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "No harness conformance case changes; the new checks get their own designed-to-fail tests.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0099",
+      "relation": "same",
+      "applies": true,
+      "reason": "This work is F-0099's preventive action: every open register row names its ticket, checked deterministically in the journal workflow. Its Problem recurs today (36 of 44 open rows carry no ticket; F-0131 was projected on 2026-11-30 without KAN-127).",
+      "reuses_correction": true,
+      "revalidation": "Re-checked at e62dcd4: findings_register.v2 already defines an optional `ticket` (KAN-60 slice 4), so the v3 the preventive action assumed is not needed; adding a check, not a field, keeps the contract unedited. The status-agreement half needs Jira, which CI may not call (KAN-60, KAN-57), so it stays with the read-only KAN-94 reconciliation."
+    },
+    {
+      "id": "F-0100",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Related only through F-0112's ID history; the inference identity is not touched. Its missing ticket link is reported as an exception, not changed here.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0112",
+      "relation": "related",
+      "applies": true,
+      "reason": "The projector's dedupe (an issue a row names is projected) and its --check are reused unchanged; the ticket link extends the same projection rather than adding a second intake path.",
+      "reuses_correction": true,
+      "revalidation": "Re-checked at e62dcd4: project() still skips an issue whose F-id is known or that a row names, register.py still refuses two rows naming one issue, and journal.yml still runs capa_project.py --check. The ticket link only fills a missing `ticket` and never re-projects."
+    }
+  ],
+  "lessons": [
+    "A linkage rule without a control drifts: F-0099 named the check on 2026-11-16, and the register still lost KAN-127 on the next projection.",
+    "Link at intake, in the projector that already owns the row, so there is one intake path and no second writer.",
+    "CI checks presence and format only; whether a ticket exists and agrees with the row needs Jira and belongs to the read-only reconciliation (KAN-94)."
+  ],
+  "uncertainty": [
+    "No agent Jira identity exists in this session; ticket creation for unlinked findings waits for the orchestrator's writer (KAN-60 slice 2) or the owner.",
+    "Whether one ticket's several findings are closed by one change is a judgment the check cannot make; shared tickets are listed for the owner instead."
+  ]
+}

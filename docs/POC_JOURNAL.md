@@ -1947,3 +1947,139 @@ Status: open.
     claude/handoff-2026-11-23.md.
   - Ticket KAN-127.
 - **Status:** open.
+
+## 2026-11-24: Genesis's GCP governance module declares two org policies twice
+
+- **Rule:** Each org-policy constraint is set once per scope, and governance is generated from the
+  vendored baseline, not hand-written (`AGENTS.md` → Governance Rules).
+- **Problem:** `modules/governance/gcp` sets `constraints/gcp.resourceLocations` twice
+  (`data_residency`, `location_restriction`) and `constraints/gcp.restrictNonCmekServices` twice
+  (`restrict_non_cmek_services`, `require_cmek`). One org or folder holds one policy per constraint,
+  so an apply would collide or the last write would silently win.
+- **Detection:** a person: the agent, reading the module while fixing its TFLint failure on Genesis
+  #7 (commit 663650f). KAN-76's 11-16 audit also named the duplicate `resourceLocations`.
+- **Root cause (DRAFT):** The policies were hand-written across files with literal constraint
+  strings, and nothing checks that a constraint appears once per module.
+- **Correction (DRAFT):** None yet. One resource per constraint, chosen from the vendored baseline,
+  in its own reviewed change, dry run first (KAN-76).
+- **Preventive action (DRAFT):** A deterministic check that fails when two
+  `google_organization_policy` resources in one module share a constraint. Since 663650f every
+  policy reads the registry locals, which makes the check simple.
+- **Verification (DRAFT):** The check fails on the current module and passes after the correction.
+- **Evidence:**
+  [Drecoder/Engineering_Excellence_Playbook#122](https://github.com/Drecoder/Engineering_Excellence_Playbook/issues/122)
+  (the finding); Drecoder/Genesis#7 at 663650f:
+  `modules/governance/gcp/org_policy_data_protection.tf`, `org_policy_security_baseline.tf`. Ticket
+  KAN-76.
+- **Status:** open.
+
+## 2026-11-24: Genesis's required checks pass with no SAST and without the Gates verdict
+
+- **Rule:** A required check proves its control ran, and a merge needs the gates' overall verdict
+  (`AGENTS.md` → CI Rules; `00_UniversalStandards/15_Central_CI.md`).
+- **Problem:** Genesis ruleset 26828926 requires only `Secret scanning (SEC-010)`, `SAST (Semgrep)`
+  and `HCL gates`, not `Gates verdict`, so a PR can merge with the Go and Trivy gates red (run
+  45513890489). The central Semgrep job runs only for TypeScript or Python stacks, so on a Go and
+  HCL repository it is skipped, and GitHub counts a skipped required check as passed: Genesis's
+  required SAST passes with no SAST run.
+- **Detection:** a person: the agent, reading the ruleset and the check runs of Genesis #7 on
+  2026-11-24.
+- **Root cause (DRAFT):** The ruleset's required checks predate the Gates verdict job; Semgrep's
+  stack condition doesn't cover Go or HCL; nothing flags a required check that was skipped.
+- **Correction (DRAFT):** None yet. Owner: require `Gates verdict` in the Genesis ruleset. For SAST
+  on Go and HCL repositories, run Semgrep for those stacks or make the verdict fail when a required
+  control was skipped.
+- **Preventive action (DRAFT):** A consumer check, in the same sweep as `rulesets-f0038.sh`, that
+  every factory ruleset requires the verdict.
+- **Verification (DRAFT):** A Genesis PR with any gate red cannot merge.
+- **Evidence:**
+  [Drecoder/Engineering_Excellence_Playbook#123](https://github.com/Drecoder/Engineering_Excellence_Playbook/issues/123)
+  (the finding); `GET /repos/Drecoder/Genesis/rulesets/26828926`; sovereign-vpc-gcp `gates.yml` at
+  d4a57a5 (the `semgrep:` job); Drecoder/Genesis#7 run 45513890489. Ticket KAN-71.
+- **Status:** open.
+
+## 2026-11-24: Three agent pull requests were opened under the owner's account
+
+- **Rule:** Agents open pull requests as their own GitHub App, never the owner's account, so every
+  agent PR reaches the owner for review (KAN-69; F-0046, F-0096).
+- **Problem:** On 2026-11-24 the agent opened Drecoder/Engineering_Excellence_Playbook#121 (and the
+  superseded #120), Drecoder/Genesis#18 and Drecoder/private-agent-ddi-harness#1 over REST with the
+  owner's credentials, labelled Agent-authored, because those repositories cannot use the
+  ddi-factory caller. Earlier precedent was treated as authorization. The owner's decision:
+  precedent is not authorization, so the exceptions are recorded and need explicit human acceptance.
+- **Detection:** a person: the owner, reviewing the KAN-83 item 6 summary on 2026-11-24.
+- **Root cause (DRAFT):** F-0046's residual is still open in three places: the public Playbook can't
+  call the private agent-pr workflow, Genesis's caller PR #9 isn't merged, and
+  private-agent-ddi-harness has no caller. When the agent met an uncovered repository, it fell back
+  to the owner's identity.
+- **Correction (DRAFT):** The three PRs stay open, unmerged, until the owner accepts or rejects each
+  exception. If rejected, they are closed and reopened through the App once the repository has a
+  caller.
+- **Preventive action (DRAFT):** The agent stops at an uncovered repository and asks, instead of
+  falling back. Callers for Genesis (merge #9) and private-agent-ddi-harness; for the public
+  Playbook, an owner decision on how agent PRs reach it.
+- **Verification (DRAFT):** Every agent PR in the 14 factory repositories is authored by
+  ddi-factory[bot], or carries a recorded owner acceptance.
+- **Evidence:**
+  [Drecoder/Engineering_Excellence_Playbook#124](https://github.com/Drecoder/Engineering_Excellence_Playbook/issues/124)
+  (the finding); Drecoder/Engineering_Excellence_Playbook#120, #121; Drecoder/Genesis#18;
+  Drecoder/private-agent-ddi-harness#1; KAN-83 comment 10221. Tickets KAN-83, KAN-69.
+- **Status:** open.
+
+## 2026-11-25: DDI harness pull request CI omits changed-module mutation evaluation by the Policy Engine
+
+- **Rule:** EEP Test Quality §3 requires changed-module mutation measurement and Policy Engine
+  evaluation on PRs, with whole-repository measurement on its own schedule.
+- **Problem:** Ordinary DDI harness PR CI runs tests, demos, and negative fixtures. Its full
+  mutation job runs on schedule, manual dispatch, or a labeled PR. The whole-repo summary reports
+  mutation counts without evaluating changed modules against their merge-base baseline through the
+  Policy Engine.
+- **Detection:** Inspection of the harness PR workflow and the shared gates.
+- **Root cause:** The harness workflow does not connect its Python measurements to the shared Policy
+  Engine. The current central gate normalizer and mutation jobs are TypeScript-specific.
+- **Correction:** Supply pinned, validated Python candidate and merge-base measurements to the
+  existing Policy Engine. Use the same shared gate from each authorized harness consumer and leave
+  all existing thresholds intact.
+- **Preventive action:** Require the shared changed-module verdict on ordinary PRs. Keep the full
+  mutation run and existing harness gates.
+- **Verification:** Independent CI must demonstrate a passing changed-module verdict and rejection
+  of missing evidence and regressed mutation for the exact PR candidate and merge base. Confirm the
+  harness required checks enforce the resulting verdict.
+- **Evidence:**
+  [Drecoder/Engineering_Excellence_Playbook#125](https://github.com/Drecoder/Engineering_Excellence_Playbook/issues/125)
+  (the finding); [Public harness CI
+  workflow](https://github.com/Drecoder/agent-ddi-harness/blob/main/.github/workflows/ci.yml) and
+  [EEP Test Quality
+  §3](https://github.com/Drecoder/Engineering_Excellence_Playbook/blob/main/00_UniversalStandards/14_Test_Quality.md).
+- **Status:** open.
+
+## 2026-11-26: Copies of the shared agent skills drifted from their canonical source
+
+- **Rule:** Say each thing once, in the right place; drift is corrected where it is found (KAN-123).
+- **Problem:** The seven shared agent skills had more than one copy. The account-level Factory
+  Handoff skill lacked four changes merged in the private specs repository (the PR Hygiene step, the
+  Communication Efficiency rule, the usage section, Skill Application in the starter prompt). Owner
+  Summary existed only at account level and was missing from Skill Application's table. The specs
+  README listed three of six skills.
+- **Detection:** a person: the agent (Claude), comparing every copy during the KAN-123 skill
+  assessment the owner requested on 2026-11-25 (US Central). No control compares skill copies.
+- **Root cause (DRAFT):** Skills were copied into each place an agent loads them from, with no
+  single canonical copy and no pin, so an update to one copy did not reach the others.
+- **Correction (DRAFT):** The playbook becomes the one canonical home of all seven skills
+  (Engineering_Excellence_Playbook#128). software-factory-specs keeps only private bindings pinned
+  by commit SHA and drops its copies (software-factory-specs#27). The account-level copies become
+  pointers to the pinned copies.
+- **Preventive action (DRAFT):** Consumers read the skills only at the pinned commit (Skill
+  Application step 3: never from an unpinned, local or synced copy) and repin through a reviewed PR.
+  No new check is added; account-level copies remain outside any control.
+- **Verification:** 2026-11-26 (CT), read on main: Engineering_Excellence_Playbook#128 merged with a
+  merge commit (7c3cdca), so the pin 24ad373 is reachable; the seven skills under
+  06_AgentZone/skills/ are unchanged since the pin. software-factory-specs#27 merged (06046b6) after
+  its Gates verdict passed on head c38235d (run 45888498172, attempt 2); skills/ on main now holds
+  only BINDINGS.md. The claude.ai owner-summary and factory-handoff skills are pointers to the
+  pinned copies, read back in a session on 2026-11-26. The account copies are outside any control,
+  so this last step is a person's check, not CI evidence.
+- **Evidence:**
+  [Drecoder/Engineering_Excellence_Playbook#129](https://github.com/Drecoder/Engineering_Excellence_Playbook/issues/129)
+  (the finding); Engineering_Excellence_Playbook#128; KAN-123 comment 10270.
+- **Status:** open.

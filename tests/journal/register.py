@@ -9,7 +9,13 @@ The contract test validates the register's shape; this checks what the schema ca
   low 180;
 - a closed finding was closed on or after it was found;
 - an open finding past its due date is overdue: a warning on pull requests, a failure on the daily
-  run (--mode scheduled), so a deadline cannot pass silently.
+  run (--mode scheduled), so a deadline cannot pass silently;
+- an open finding names its ticket (`ticket`, a KAN key; KAN-60 slice 4, F-0099). A row without one
+  is intake incomplete: reported, never refused, so a finding recorded while Jira is unavailable is
+  kept. Like an overdue finding it warns on pull requests and fails the daily run. Several open
+  findings may share a ticket only when one change closes them all; the check cannot judge that, so
+  it lists every shared ticket for the owner. Whether a ticket exists and agrees with its row needs
+  Jira, which CI never calls; the read-only daily reconciliation (KAN-94) checks that.
 
 For findings_register.v2 it also resolves every reference the CAPA graph will read
 (06_AgentZone/10_CAPA_Graph_and_Risk_Weighted_Learning.md §4), and rejects one that does not:
@@ -29,7 +35,7 @@ critical or high finding in the security or governance category is open.
     python tests/journal/register.py JOURNAL REGISTER [--mode pr|scheduled] [--today YYYY-MM-DD]
 
 Prints the metrics as Markdown (also appended to $GITHUB_STEP_SUMMARY when set). Exits 1 on an
-error, or on an overdue finding in scheduled mode.
+error, or on an overdue or unlinked open finding in scheduled mode.
 """
 
 import json
@@ -143,7 +149,8 @@ def check(journal_text: str, register: dict, today: date, root: Path = ROOT) -> 
             errors.append(f"{V1} was accepted until {V1_ACCEPTED_UNTIL}; migrate the register to {V2}")
     else:
         errors.append(f"unsupported register version {version!r}; expected {V2} (or {V1} until {V1_ACCEPTED_UNTIL})")
-        return {"errors": errors, "overdue": [], "metrics": {}, "production_ready": False, "blockers": []}
+        return {"errors": errors, "overdue": [], "unlinked": [], "shared": {}, "metrics": {},
+                "production_ready": False, "blockers": []}
     headings = [h for h, _ in entries(journal_text)]
     findings = register["findings"]
     rows = {}
@@ -180,6 +187,15 @@ def check(journal_text: str, register: dict, today: date, root: Path = ROOT) -> 
             closed_days.append((closed - found).days)
 
     open_rows = [f for f in findings if f["status"] == "open"]
+    # KAN-60 slice 4: an open finding names its ticket. Presence only: CI never calls Jira.
+    # The ticket is a findings_register.v2 field; v1 rows have none to check.
+    unlinked = [f"{f['id']} ({f['severity']} {f['category']}): {f['journal'][3:]}"
+                for f in open_rows if version == V2 and not f.get("ticket")]
+    shared = {}
+    for f in open_rows:
+        if f.get("ticket"):
+            shared.setdefault(f["ticket"], []).append(f["id"])
+    shared = {t: ids for t, ids in sorted(shared.items()) if len(ids) > 1}
     blockers = [f for f in open_rows if f["severity"] in BLOCKING and f["category"] in GOVERNED]
     controls = register.get("controls", [])
     proven = sum(1 for c in controls if c["proven"])
@@ -187,6 +203,8 @@ def check(journal_text: str, register: dict, today: date, root: Path = ROOT) -> 
     return {
         "errors": errors,
         "overdue": overdue,
+        "unlinked": unlinked,
+        "shared": shared,
         "metrics": {
             "findings": len(findings),
             "open": len(open_rows),
@@ -196,6 +214,7 @@ def check(journal_text: str, register: dict, today: date, root: Path = ROOT) -> 
             "detected_by_control": by_control,
             "mean_days_to_close": round(sum(closed_days) / len(closed_days), 1) if closed_days else None,
             "overdue": len(overdue),
+            "unlinked": len(unlinked),
         },
         "production_ready": not blockers,
         "blockers": [f"{f['id']} ({f['severity']} {f['category']}): {f['journal'][3:]}" for f in blockers],
@@ -218,10 +237,13 @@ def summary(result: dict) -> str:
         f"| Findings recorded as caught by a control (attribution set by hand, not verified) | {m['detected_by_control']} of {m['findings']} ({pct(m['detected_by_control'], m['findings'])}) |",
         f"| Mean days from found to closed | {m['mean_days_to_close']} |",
         f"| Overdue | {m['overdue']} |",
+        f"| Open findings with no ticket (intake incomplete) | {m['unlinked']} of {m['open']} |",
         f"| Production ready | {'yes' if result['production_ready'] else 'no'} |",
     ]
     for b in result["blockers"]:
         lines.append(f"\nBlocks production: {b}")
+    for t, ids in result["shared"].items():
+        lines.append(f"\nShared ticket {t}: {', '.join(ids)} (one change must close them all)")
     return "\n".join(lines) + "\n"
 
 
@@ -248,7 +270,9 @@ def main(argv: list[str]) -> int:
     level = "error" if mode == "scheduled" else "warning"
     for o in result["overdue"]:
         print(f"::{level}::CAPA register: overdue: {o}")
-    if result["errors"] or (mode == "scheduled" and result["overdue"]):
+    for u in result["unlinked"]:
+        print(f"::{level}::CAPA register: no ticket (intake incomplete): {u}")
+    if result["errors"] or (mode == "scheduled" and (result["overdue"] or result["unlinked"])):
         return 1
     return 0
 
