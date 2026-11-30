@@ -22,6 +22,8 @@ Where your bindings make writing a handoff a standing authorized operation, read
 
 ## Before writing
 
+Use the [Skill Application intake](../skill-application/SKILL.md#context-acquisition) to retrieve earlier handoffs and relevant CAPA relationships before drafting.
+
 1. Read the three most recent handoffs across every agent's folder in the handoff store on the default branch, ordered by date, then suffix (or all of them if there are fewer than three). Read the roadmap the bindings name too.
 2. Establish the trajectory across those handoffs: completed work, evolving priorities, architectural decisions, recurring blockers and intended direction.
 3. Reconcile the latest recorded state against the authoritative sources your bindings name (standards, identity and permissions, work tracker, code host, CI and status inventory). Historical handoffs provide context, not authority. Use [PR Hygiene](../pr-hygiene/SKILL.md) to reconcile pull requests.
@@ -34,6 +36,8 @@ Where your bindings make writing a handoff a standing authorized operation, read
 `<handoff store>/<agent>/handoff-YYYY-MM-DD.md`, one folder per agent; `handoff-YYYY-MM-DD-b.md`, `-c` ... for later sessions the same day. An agent writes only its own folder. Never edit, rename or delete an earlier handoff, yours or another agent's.
 
 Commit it under the agent's own commit identity, cite the session's ticket in the message, and submit it through the change route. Never push to the default branch. Until the PR merges, the next session reads it from that branch.
+
+After the handoff reaches the authoritative store, refresh the authorized provider and verify that the new handoff and its relevant relationships are retrievable. Record any pending merge or incomplete verification.
 
 If the store's folder doesn't exist on the default branch yet, write the handoff where the previous one was (the fallback location in your bindings) and say so in the handoff.
 
