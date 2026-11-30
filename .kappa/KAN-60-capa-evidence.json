@@ -1,0 +1,119 @@
+{
+    "schema_version":  "kappa_learning.v1",
+    "agent":  "builder",
+    "work":  {
+                 "problem":  "Record append-only follow-up evidence against existing CAPA findings and update PR Hygiene.",
+                 "repository":  "Drecoder/Engineering_Excellence_Playbook",
+                 "ticket":  "KAN-60"
+             },
+    "kappa":  {
+                  "register_sha256":  "9a2502d0a65ea2c3a392ec515f92f6fd4ce93eeda653425c6209233dd9f7d065",
+                  "status":  "consulted",
+                  "journal_sha256":  "9898943bb2866f49f3dd009fbb5210ca752f9c91bf97a7027cb4ebd8998cf2e9"
+              },
+    "query":  {
+                  "component":  "playbook",
+                  "rule_ids":  [
+                                   "AGENTS.md#Work Tracking Rules",
+                                   "AGENTS.md#Reuse Rules"
+                               ],
+                  "fingerprints":  [
+                                       "finding-board-drift"
+                                   ]
+              },
+    "result":  "matches",
+    "classification":  "related",
+    "findings":  [
+                     {
+                         "reuses_correction":  false,
+                         "reason":  "Reuse the journal append-only comparison for evidence while preserving original entries.",
+                         "applies":  true,
+                         "id":  "F-0014",
+                         "relation":  "related"
+                     },
+                     {
+                         "reuses_correction":  false,
+                         "reason":  "Evidence observations do not change detection attribution or control metrics.",
+                         "applies":  false,
+                         "id":  "F-0019",
+                         "relation":  "not_applicable"
+                     },
+                     {
+                         "reuses_correction":  false,
+                         "reason":  "Jira remains the owner of remediation and its parser is untouched.",
+                         "applies":  false,
+                         "id":  "F-0022",
+                         "relation":  "not_applicable"
+                     },
+                     {
+                         "reuses_correction":  false,
+                         "reason":  "No pricing or KAN-59 contract changes are involved.",
+                         "applies":  false,
+                         "id":  "F-0029",
+                         "relation":  "not_applicable"
+                     },
+                     {
+                         "reuses_correction":  false,
+                         "reason":  "Validate required evidence fields independently of original CAPA fields.",
+                         "applies":  true,
+                         "id":  "F-0030",
+                         "relation":  "related"
+                     },
+                     {
+                         "reuses_correction":  false,
+                         "reason":  "No shared workflow pin or automated dependency change is needed.",
+                         "applies":  false,
+                         "id":  "F-0035",
+                         "relation":  "not_applicable"
+                     },
+                     {
+                         "reuses_correction":  false,
+                         "reason":  "This change does not modify baseline execution or remediation controls.",
+                         "applies":  false,
+                         "id":  "F-0037",
+                         "relation":  "not_applicable"
+                     },
+                     {
+                         "reuses_correction":  false,
+                         "reason":  "Use the existing EEP review route and retain human merge control.",
+                         "applies":  true,
+                         "id":  "F-0046",
+                         "relation":  "related"
+                     },
+                     {
+                         "reuses_correction":  false,
+                         "reason":  "No permission, identity, or repository settings change is needed.",
+                         "applies":  false,
+                         "id":  "F-0047",
+                         "relation":  "not_applicable"
+                     },
+                     {
+                         "reuses_correction":  false,
+                         "reason":  "No cloud policy mode or control semantics change.",
+                         "applies":  false,
+                         "id":  "F-0060",
+                         "relation":  "not_applicable"
+                     },
+                     {
+                         "reuses_correction":  false,
+                         "reason":  "Resolve evidence finding IDs to the register and preserve the existing Jira link.",
+                         "applies":  true,
+                         "id":  "F-0099",
+                         "relation":  "related"
+                     },
+                     {
+                         "reuses_correction":  false,
+                         "reason":  "Use agent commit attribution and the existing public EEP review route.",
+                         "applies":  true,
+                         "id":  "F-0124",
+                         "relation":  "related"
+                     },
+                     {
+                         "reuses_correction":  false,
+                         "reason":  "Update the canonical skill only. Promotion remains a separate reviewed pin change.",
+                         "applies":  true,
+                         "id":  "F-0129",
+                         "relation":  "related"
+                     }
+                 ]
+}
