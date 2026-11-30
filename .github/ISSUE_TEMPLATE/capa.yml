@@ -78,6 +78,15 @@ body:
     attributes:
       label: Recurs
       description: An earlier finding with the same fingerprint that was closed (F-NNNN), if any.
+  - type: input
+    id: ticket
+    attributes:
+      label: Ticket
+      description: >-
+        The Jira ticket that carries the correction (KAN-NN), found by searching the board for this
+        finding first. Share one ticket only when one change closes every finding on it. Leave empty
+        only when the ticket cannot be created yet: the finding is still recorded, and intake stays
+        incomplete (reported daily) until this section names its ticket.
   - type: textarea
     id: rule
     attributes:
