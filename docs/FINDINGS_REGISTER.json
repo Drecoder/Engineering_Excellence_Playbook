@@ -658,7 +658,8 @@
         "fingerprints": [
           "surviving-mutant-critical-path"
         ]
-      }
+      },
+      "ticket": "KAN-14"
     },
     {
       "id": "F-0022",
@@ -681,7 +682,8 @@
         "fingerprints": [
           "boundary-without-contract"
         ]
-      }
+      },
+      "ticket": "KAN-14"
     },
     {
       "id": "F-0023",
@@ -703,7 +705,8 @@
         "fingerprints": [
           "sli-on-unemitted-metric"
         ]
-      }
+      },
+      "ticket": "KAN-49"
     },
     {
       "id": "F-0024",
@@ -728,7 +731,8 @@
         "antipattern_ids": [
           "AP-TG-001"
         ]
-      }
+      },
+      "ticket": "KAN-52"
     },
     {
       "id": "F-0025",
@@ -801,7 +805,8 @@
         "fingerprints": [
           "rule-without-control"
         ]
-      }
+      },
+      "ticket": "KAN-55"
     },
     {
       "id": "F-0028",
@@ -829,7 +834,8 @@
         "recurs": [
           "F-0011"
         ]
-      }
+      },
+      "ticket": "KAN-54"
     },
     {
       "id": "F-0029",
@@ -852,7 +858,8 @@
         "fingerprints": [
           "boundary-without-contract"
         ]
-      }
+      },
+      "ticket": "KAN-59"
     },
     {
       "id": "F-0030",
@@ -877,7 +884,8 @@
         "recurs": [
           "F-0014"
         ]
-      }
+      },
+      "ticket": "KAN-60"
     },
     {
       "id": "F-0033",
@@ -953,7 +961,8 @@
         "fingerprints": [
           "sync-runs-after-its-check"
         ]
-      }
+      },
+      "ticket": "KAN-89"
     },
     {
       "id": "F-0036",
@@ -974,7 +983,8 @@
         "fingerprints": [
           "dependency-range-not-pinned"
         ]
-      }
+      },
+      "ticket": "KAN-130"
     },
     {
       "id": "F-0037",
@@ -1025,7 +1035,8 @@
         "fingerprints": [
           "no-branch-protection"
         ]
-      }
+      },
+      "ticket": "KAN-129"
     },
     {
       "id": "F-0039",
@@ -1048,7 +1059,8 @@
         "fingerprints": [
           "control-not-running-on-main"
         ]
-      }
+      },
+      "ticket": "KAN-29"
     },
     {
       "id": "F-0040",
@@ -1071,7 +1083,8 @@
         "fingerprints": [
           "apply-without-approval"
         ]
-      }
+      },
+      "ticket": "KAN-71"
     },
     {
       "id": "F-0041",
@@ -1092,7 +1105,8 @@
         "fingerprints": [
           "file-content-replaced-by-path"
         ]
-      }
+      },
+      "ticket": "KAN-76"
     },
     {
       "id": "F-0042",
@@ -1115,7 +1129,8 @@
         "fingerprints": [
           "gate-requirement-unmet"
         ]
-      }
+      },
+      "ticket": "KAN-71"
     },
     {
       "id": "F-0043",
@@ -1137,7 +1152,8 @@
         "fingerprints": [
           "critical-cve-in-dependency"
         ]
-      }
+      },
+      "ticket": "KAN-71"
     },
     {
       "id": "F-0044",
@@ -1241,7 +1257,8 @@
         "fingerprints": [
           "promotion-below-evidence-target"
         ]
-      }
+      },
+      "ticket": "KAN-77"
     },
     {
       "id": "F-0048",
@@ -1359,7 +1376,8 @@
         "fingerprints": [
           "runner-installs-at-every-boot"
         ]
-      }
+      },
+      "ticket": "KAN-119"
     },
     {
       "id": "F-0053",
@@ -1408,7 +1426,8 @@
           "guardrail-not-implemented",
           "governance-hand-written-not-generated"
         ]
-      }
+      },
+      "ticket": "KAN-76"
     },
     {
       "id": "F-0055",
@@ -1453,7 +1472,8 @@
         "fingerprints": [
           "per-repo-ci-outside-factory"
         ]
-      }
+      },
+      "ticket": "KAN-71"
     },
     {
       "id": "F-0057",
@@ -1476,7 +1496,8 @@
           "security-updates-not-enabled",
           "hand-written-repo-list"
         ]
-      }
+      },
+      "ticket": "KAN-129"
     },
     {
       "id": "F-0058",
@@ -1549,7 +1570,8 @@
         "fingerprints": [
           "baseline-legacy-constraint-no-dry-run"
         ]
-      }
+      },
+      "ticket": "KAN-76"
     },
     {
       "id": "F-0084",
@@ -1598,7 +1620,8 @@
           "apply-pipeline-disabled-unalerted",
           "declared-live-drift"
         ]
-      }
+      },
+      "ticket": "KAN-31"
     },
     {
       "id": "F-0086",
@@ -1619,7 +1642,8 @@
         "fingerprints": [
           "assumed-cause-from-code"
         ]
-      }
+      },
+      "ticket": "KAN-119"
     },
     {
       "id": "F-0087",
@@ -1713,7 +1737,8 @@
         "fingerprints": [
           "workflow-merged-never-run"
         ]
-      }
+      },
+      "ticket": "KAN-131"
     },
     {
       "id": "F-0093",
@@ -1734,7 +1759,8 @@
         "fingerprints": [
           "runner-os-assumed-ubuntu"
         ]
-      }
+      },
+      "ticket": "KAN-66"
     },
     {
       "id": "F-0094",
@@ -1755,7 +1781,8 @@
         "fingerprints": [
           "unverified-platform-assumption"
         ]
-      }
+      },
+      "ticket": "KAN-88"
     },
     {
       "id": "F-0095",
@@ -1776,7 +1803,8 @@
         "fingerprints": [
           "set-e-ignored-in-condition"
         ]
-      }
+      },
+      "ticket": "KAN-132"
     },
     {
       "id": "F-0096",
@@ -1823,7 +1851,8 @@
         "fingerprints": [
           "diagnosis-from-latest-failure-only"
         ]
-      }
+      },
+      "ticket": "KAN-29"
     },
     {
       "id": "F-0098",
@@ -1869,7 +1898,8 @@
         "fingerprints": [
           "finding-board-drift"
         ]
-      }
+      },
+      "ticket": "KAN-60"
     },
     {
       "id": "F-0100",
@@ -1892,7 +1922,8 @@
           "workload-on-runner-identity"
         ]
       },
-      "issue": "Drecoder/Engineering_Excellence_Playbook#103"
+      "issue": "Drecoder/Engineering_Excellence_Playbook#103",
+      "ticket": "KAN-30"
     },
     {
       "id": "F-0110",
@@ -2092,7 +2123,8 @@
           "governance-hand-written-not-generated"
         ]
       },
-      "issue": "Drecoder/Engineering_Excellence_Playbook#122"
+      "issue": "Drecoder/Engineering_Excellence_Playbook#122",
+      "ticket": "KAN-76"
     },
     {
       "id": "F-0123",
@@ -2116,7 +2148,8 @@
           "verdict-not-required"
         ]
       },
-      "issue": "Drecoder/Engineering_Excellence_Playbook#123"
+      "issue": "Drecoder/Engineering_Excellence_Playbook#123",
+      "ticket": "KAN-129"
     },
     {
       "id": "F-0124",
@@ -2144,7 +2177,8 @@
           "F-0046"
         ]
       },
-      "issue": "Drecoder/Engineering_Excellence_Playbook#124"
+      "issue": "Drecoder/Engineering_Excellence_Playbook#124",
+      "ticket": "KAN-133"
     },
     {
       "id": "F-0125",
@@ -2191,7 +2225,8 @@
           "skill-copy-drifted"
         ]
       },
-      "issue": "Drecoder/Engineering_Excellence_Playbook#129"
+      "issue": "Drecoder/Engineering_Excellence_Playbook#129",
+      "ticket": "KAN-123"
     }
   ],
   "controls": [
