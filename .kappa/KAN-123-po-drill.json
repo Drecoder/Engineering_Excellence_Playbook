@@ -74,7 +74,7 @@
                      },
                      {
                          "reuses_correction":  false,
-                         "reason":  null,
+                         "reason":  "Use the existing EEP proposal route and preserve Owner-controlled merge authority.",
                          "applies":  false,
                          "id":  "F-0046",
                          "relation":  "not_applicable"
