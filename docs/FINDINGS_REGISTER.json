@@ -289,7 +289,8 @@
         "fingerprints": [
           "telemetry-setup-copied"
         ]
-      }
+      },
+      "ticket": "KAN-7"
     },
     {
       "id": "F-0007",
@@ -440,7 +441,8 @@
         "fingerprints": [
           "project-outside-organization"
         ]
-      }
+      },
+      "ticket": "KAN-3"
     },
     {
       "id": "F-0013",
@@ -512,7 +514,8 @@
         "fingerprints": [
           "source-build-tracked-by-version-only"
         ]
-      }
+      },
+      "ticket": "KAN-5"
     },
     {
       "id": "F-0016",
@@ -535,7 +538,8 @@
         "fingerprints": [
           "prevention-is-detection-only"
         ]
-      }
+      },
+      "ticket": "KAN-2"
     },
     {
       "id": "F-0017",
@@ -606,7 +610,8 @@
         "fingerprints": [
           "metric-counts-attribution-not-evidence"
         ]
-      }
+      },
+      "ticket": "KAN-4"
     },
     {
       "id": "F-0020",
@@ -921,7 +926,8 @@
         "fingerprints": [
           "scale-to-zero-without-trigger"
         ]
-      }
+      },
+      "ticket": "KAN-119"
     },
     {
       "id": "F-0035",
@@ -991,7 +997,8 @@
         "fingerprints": [
           "provenance-mislabeled"
         ]
-      }
+      },
+      "ticket": "KAN-89"
     },
     {
       "id": "F-0038",
@@ -1567,7 +1574,8 @@
           "scale-to-zero-without-trigger",
           "queued-job-age-unalerted"
         ]
-      }
+      },
+      "ticket": "KAN-119"
     },
     {
       "id": "F-0085",
@@ -1683,7 +1691,8 @@
         "fingerprints": [
           "scale-in-while-busy"
         ]
-      }
+      },
+      "ticket": "KAN-119"
     },
     {
       "id": "F-0092",
@@ -2058,6 +2067,7 @@
           "no-spend-warning"
         ]
       },
+      "ticket": "KAN-127",
       "issue": "Drecoder/Engineering_Excellence_Playbook#131"
     },
     {
@@ -2157,6 +2167,7 @@
           "missing-pr-module-mutation-policy"
         ]
       },
+      "ticket": "KAN-125",
       "issue": "Drecoder/Engineering_Excellence_Playbook#125"
     },
     {
