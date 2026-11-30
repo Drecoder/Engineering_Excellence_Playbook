@@ -247,6 +247,7 @@ Telemetry ships with the first line of code, not after the feature works (see
 - **Every failure and near miss gets an incident record** in the affected repo's `docs/incidents/`,
   in the post-mortem format (`00_UniversalStandards/03_Post_Mortem_Template.md`), with checkable
   evidence pointers (run IDs, log queries, trace IDs, PRs).
+- **Reconcile CAPA context.** Use the [Skill Application intake](06_AgentZone/skills/skill-application/SKILL.md#context-acquisition) before creating or updating a finding. Start from the affected work, incident or control and look for related findings, recurring incidents, root causes and corrective actions. Reconcile against the journal, register and work tracker before creating a record. After an authorized change lands, refresh the authorized provider and verify that the record and its relevant relationships are retrievable.
 - **Every finding is journaled.** A defect, a gap between a written rule and what runs, or a check
   shown to work gets a dated entry in the proof journal (`docs/POC_JOURNAL.md`), written as a
   compact post-mortem in CAPA form: rule, problem, detection, root cause, correction, preventive

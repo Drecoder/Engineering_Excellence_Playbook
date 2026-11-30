@@ -34,7 +34,7 @@ A binding may add environment-specific requirements; it never weakens a skill. T
 
 ## Procedure
 
-1. **Intake:** identify the objective, scope and constraints from the prompt, its ticket and the relevant shared context. Hydrate that context from your configured context provider where one exists; otherwise read the sources directly.
+1. **Intake:** identify the objective, scope, constraints and subject from the prompt. Resolve the authorized context provider through the environment bindings and follow [Context Acquisition](#context-acquisition) before other task-specific retrieval, analysis or execution.
 2. **Select:** the always-on skills plus each conditional skill whose description matches.
 3. **Load:** read the selected skills at the version your bindings pin, never from an unpinned, local or synced copy. Then read your bindings.
 4. **Compose:** apply every selected skill. Skills hold no rank among themselves. When two conflict and neither text settles it, escalate through the existing route (Owner Summary's Decision needed, or Session Handoff's Owner decisions open); don't resolve it yourself.
@@ -42,6 +42,15 @@ A binding may add environment-specific requirements; it never weakens a skill. T
 6. **Reassess:** when the task or its context changes (a new PR, a failed check, a handoff, new shared context, a document to reconcile), repeat steps 1 and 2.
 7. **Validate:** check adherence before delivery. An agent's self-check is a claim, not independent evidence. Existing CI gates and the owner-controlled merge stay mandatory. Review by another agent is advisory by default. It blocks only when existing authoritative governance explicitly requires it, or when an unresolved material discrepancy prevents approval. Existing requirements for shared contracts, protected changes and risk escalation are unchanged. Unless a cross-agent review is mandatory, describe a PR as "ready for owner review after required checks", and share review findings through the handoff and the findings record.
 8. **Feedback:** preserve material findings through the existing shared context (the handoff store, and the findings record for findings), and route a material deviation through your existing corrective-action procedure.
+
+## Context Acquisition
+
+1. If the environment authorizes a provider, start with one bounded retrieval for the task, ticket, incident, component or handoff. Discover relevant relationships and source revisions without requiring known finding IDs. Retrieve only context that bears on the task.
+2. Reuse that context for the task. Retrieve again only when relevant revisions change or a new question requires more evidence.
+3. Check material decisions, current facts and verification claims against their authoritative sources. Context retrieval helps locate evidence.
+4. If the authorized provider fails or returns empty, truncated or incomplete results, disclose the limitation and reconcile directly. Such a result is inconclusive about whether related records exist. If the environment authorizes no provider, use its documented direct-source path as normal. Report retrieval only when it was executed.
+
+Use the existing workflow procedures for their specific evidence needs and any verification after publication.
 
 ## Known limitation
 
