@@ -115,5 +115,12 @@
                          "id":  "F-0129",
                          "relation":  "related"
                      }
-                 ]
+                 ],
+    "lessons":  [
+                    "A follow-up observation can reference an existing finding without changing its sealed journal entry or adding a register row.",
+                    "Reuse the existing append-only comparison and validate references separately from remediation and closure."
+                ],
+    "uncertainty":  [
+                        "The validator checks evidence-link structure and finding IDs. Reviewers still confirm that the linked CI supports the observation."
+                    ]
 }
