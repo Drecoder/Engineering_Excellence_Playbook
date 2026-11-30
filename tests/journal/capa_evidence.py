@@ -11,11 +11,11 @@ from journal_append_only import entries, violations
 
 GITHUB_REPO = r"https://github\.com/[\w.-]+/[\w.-]+"
 ENTRY = re.compile(
-    r"## (?P<date>\d{4}-\d{2}-\d{2}): (?P<finding>F-\d{4})\n\n"
-    rf"- PR: {GITHUB_REPO}/pull/[1-9]\d*\n"
+    r"## (?P<date>\d{4}-\d{2}-\d{2}): (?P<finding>F-\d{4}) — \S[^\n]*\n\n"
+    rf"- PR: <{GITHUB_REPO}/pull/[1-9]\d*>\n"
     r"- Revision: [0-9a-f]{40}\n"
-    rf"- CI: {GITHUB_REPO}/actions/runs/[1-9]\d*"
-    r"(?:/(?:attempts|job)/[1-9]\d*)?\n"
+    rf"- CI: <{GITHUB_REPO}/actions/runs/[1-9]\d*"
+    r"(?:/(?:attempts|job)/[1-9]\d*)?>\n"
     r"- Observation: \S[^\n]*"
 )
 TITLE = "# CAPA evidence history"

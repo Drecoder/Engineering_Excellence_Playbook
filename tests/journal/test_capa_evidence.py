@@ -5,10 +5,10 @@ from capa_evidence import TITLE, validate
 
 def observation(finding="F-0043", run=123, day="2026-11-29"):
     return (
-        f"\n\n## {day}: {finding}\n\n"
-        "- PR: https://github.com/example/repo/pull/7\n"
+        f"\n\n## {day}: {finding} — Scan {run}\n\n"
+        "- PR: <https://github.com/example/repo/pull/7>\n"
         f"- Revision: {'a' * 40}\n"
-        f"- CI: https://github.com/example/repo/actions/runs/{run}/job/456\n"
+        f"- CI: <https://github.com/example/repo/actions/runs/{run}/job/456>\n"
         "- Observation: The dependency scan failed.\n"
     )
 
@@ -37,7 +37,7 @@ class EvidenceHistory(unittest.TestCase):
 
     def test_rejects_unknown_finding(self):
         errors = validate(self.first, self.first + observation("F-9999"), self.ids)
-        self.assertIn("## 2026-11-29: F-9999: unknown CAPA finding", errors)
+        self.assertIn("## 2026-11-29: F-9999 — Scan 123: unknown CAPA finding", errors)
 
     def test_rejects_invalid_or_incomplete_evidence(self):
         for invalid in (
