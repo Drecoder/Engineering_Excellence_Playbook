@@ -1909,7 +1909,7 @@
       "detected_by": "person",
       "found": "2026-11-03",
       "due": "2026-12-03",
-      "status": "open",
+      "status": "fixed",
       "refs": {
         "rule_ids": [
           "AGENTS.md#Security Rules",
@@ -1923,7 +1923,10 @@
         ]
       },
       "issue": "Drecoder/Engineering_Excellence_Playbook#103",
-      "ticket": "KAN-30"
+      "ticket": "KAN-30",
+      "closed": "2026-12-01",
+      "verification": "The owner destroyed live/dev/gcp/inference by hand from sovereign-vpc-gcp main at f25dc8e, using a reviewed saved plan (terragrunt plan -destroy -out=destroy.tfplan: 0 to add, 0 to change, 5 to destroy; then terragrunt apply destroy.tfplan). That destroyed the template ollama-inference-20261023185414177600000001, which ran as ci-runner-vm, together with its instance group, backend service, health check and ingress firewall. Afterwards `gcloud compute instance-templates list --filter=\"name~^ollama-\"` and the managed-group list for ollama-inference returned nothing, which is this finding's written verification. SEC-014 is wired into every unit's plan (sovereign-vpc-gcp #78, merged 41c9b67). Its F-0100 fixture and a units-wiring case fail when the check or its wiring is removed (tests/gates/sec-014/cases.sh in the gates self-test). The inference module defaults to min_size 0 (#79, merged f25dc8e). Before the destroy, on 2026-12-01: no inference VM, target size 0, no autoscaler, and no inference instance created since 2026-11-15, after the key rotation of 2026-11-16",
+      "residual": "Until sovereign-vpc-gcp #80 merges, main still defines the inference unit. A future apply would re-create it on ollama-inference, not on ci-runner-vm (#78; SEC-014 refuses the runner identity), and apply.yml stays disabled. Whether the key was read before the 2026-11-16 rotation cannot be shown, because secret read logging was off. Inference deployment is deferred by owner decision (KAN-140), not part of this closure"
     },
     {
       "id": "F-0110",

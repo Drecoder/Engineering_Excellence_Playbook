@@ -1,0 +1,179 @@
+{
+  "schema_version": "kappa_learning.v1",
+  "agent": "builder",
+  "work": {
+    "ticket": "KAN-30",
+    "repository": "Drecoder/Engineering_Excellence_Playbook",
+    "problem": "Owner directive 2026-12-01: complete F-0100's closure through the CAPA process, using the verified destruction of the inference unit as evidence. Inference is Won't Have for G1. Its deployment is deferred to KAN-140 and is not part of this closure."
+  },
+  "kappa": {
+    "status": "consulted",
+    "register_sha256": "9a2502d0a65ea2c3a392ec515f92f6fd4ce93eeda653425c6209233dd9f7d065",
+    "journal_sha256": "9898943bb2866f49f3dd009fbb5210ca752f9c91bf97a7027cb4ebd8998cf2e9"
+  },
+  "query": {
+    "component": "playbook",
+    "rule_ids": [
+      "AGENTS.md#Security Rules",
+      "SEC-014",
+      "AGENTS.md#Observability Rules"
+    ],
+    "fingerprints": [
+      "workload-on-runner-identity"
+    ]
+  },
+  "result": "matches",
+  "classification": "related",
+  "findings": [
+    {
+      "id": "F-0014",
+      "relation": "related",
+      "applies": true,
+      "reason": "The journal is append-only: this change adds no journal text and edits none. Closure goes in the register row, and the evidence goes as a new entry in CAPA_EVIDENCE.md, both append-only.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0017",
+      "relation": "related",
+      "applies": true,
+      "reason": "F-0100 keeps its severity (high) and due date (2026-12-03). Only status, closed, verification and residual are added, and closed falls before the due date.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0019",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Control-catch attribution. F-0100 was detected by a person and stays so.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0022",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Board ticket format. KAN-30 is unchanged by this PR.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0025",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Branch-protection incident journaling. No ruleset is touched.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0029",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "builder.spec.v1 and the price-table contracts are not touched.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0030",
+      "relation": "related",
+      "applies": true,
+      "reason": "The journal's CAPA fields: F-0100's journal entry is not edited. Its status line stays as written, because the journal is append-only, and the register row carries the closure.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0035",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Playbook pin bumps. No vendored contract changes.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0037",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "The playbook sync source. Not touched.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0046",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "PR authorship. This Playbook PR is opened by the owner, as Playbook agent PRs still are, under F-0124's open residual.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0047",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Autonomy promotion of dependency_patch. Not touched.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0060",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Governance baseline dry-run staging. Not touched.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0087",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Dependabot's access to central CI. Not touched.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0089",
+      "relation": "related",
+      "applies": true,
+      "reason": "A hand projection once cut journal text. This change adds no journal text and touches only F-0100's register row and a new evidence entry.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0098",
+      "relation": "related",
+      "applies": true,
+      "reason": "A control counts only with a designed-to-fail case. F-0100's preventive check (SEC-014) has one: the F-0100 fixture and the units-wiring case, shown failing with the wiring removed, run in sovereign-vpc-gcp's gates self-test. The verification cites it.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0099",
+      "relation": "related",
+      "applies": true,
+      "reason": "Every change cites its ticket, and a ticket is never Done over an open finding: F-0100's ticket is KAN-30, and KAN-30 moves to Done only after this row is closed on main and sovereign-vpc-gcp #80 is merged.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0100",
+      "relation": "same",
+      "applies": true,
+      "reason": "This change closes F-0100. Its written verification is met: the owner destroyed the inference unit from a reviewed saved plan (5 destroyed), and the ollama-* template list and the ollama-inference group list then returned nothing. SEC-014 (#78) and min_size 0 (#79) are merged.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0112",
+      "relation": "related",
+      "applies": true,
+      "reason": "F-0100 is the row journaled by hand under an ID that does not match its issue (#103). This change keeps its issue reference and ID unchanged. capa_project.py --check leaves it alone.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0124",
+      "relation": "related",
+      "applies": true,
+      "reason": "Agent PRs opened under the owner's account: this Playbook PR is opened by the owner's connection because the Playbook has no agent-pr caller. That is F-0124's open condition, which this change neither fixes nor worsens.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0129",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Shared skill copies. Not touched.",
+      "reuses_correction": false
+    }
+  ],
+  "lessons": [
+    "Close on the evidence the finding's own verification names: the live template list, read by the owner after the change, not the merged code alone.",
+    "Removing an unused workload closed the exposure more completely than rolling out a corrected one, with no compute started.",
+    "Keep closure in the register and the evidence history. The journal stays append-only."
+  ],
+  "uncertainty": [
+    "The destruction and the empty listings are the owner's own command output, pasted into the session. No CI attester has signed them.",
+    "Until sovereign-vpc-gcp #80 merges, main still defines the inference unit. A future apply would re-create it on ollama-inference, not on ci-runner-vm (#78 and SEC-014), so F-0100 would not recur. apply.yml stays disabled.",
+    "Whether the runner GitHub App key was read before the 2026-11-16 rotation cannot be shown, because secret read logging was off. The rotation is the containment."
+  ]
+}
