@@ -34,3 +34,23 @@
 - Revision: bcebc90add9771780d49563c96ae54c68f7a6ea6
 - CI: <https://github.com/Drecoder/sovereign-vpc-gcp/actions/runs/46714146881/job/142890015987>
 - Observation: The PR's Plan (dev) ran SEC-014 on every unit and allow-listed the inference template's replacement onto ollama-inference. The owner then destroyed live/dev/gcp/inference from main at f25dc8e, using a reviewed saved plan (0 to add, 0 to change, 5 to destroy). Afterwards the ollama-* instance-template list and the ollama-inference managed-group list returned nothing. sovereign-vpc-gcp #80 removes the unit from code.
+
+## 2026-12-02: F-0028, F-0040, F-0043, F-0056 — Genesis delivery merged
+
+- PR: <https://github.com/Drecoder/Genesis/pull/20> (carries Genesis #7 and #19)
+- Revision: 6d54a2fe2183614645cf973f0cf4aec203e12d54 (merged as 7372e70f6c620edd0dba9f36d666239264780a1d; main's tree 07aee87 equals the head's)
+- CI: <https://github.com/Drecoder/Genesis/actions/runs/46959672719>
+- Observation: Every applicable mandatory gate passed on the exact head: secret scanning, SAST (Semgrep) with Go rules, HCL gates with SEC-*, Trivy (no critical or KEV finding), Go vet, build, tests and govulncheck (0 findings), Features Map and Gates verdict. The shared gates are pinned to the full SHA d1857be (F-0028); main's `.github/workflows` holds only `gates.yml` and `agent-pr-caller.yml`, so no repository plan or apply workflow remains (F-0040, F-0056); go-getter 1.8.6 and gRPC 1.83.2 cleared the critical CVEs (F-0043). Plans are credential-free configuration evidence; nothing was applied.
+
+## 2026-12-02: F-0123 — Genesis SAST half
+
+- PR: <https://github.com/Drecoder/sovereign-vpc-gcp/pull/82> (merged as d1857bef8b029281b4e5d5dc91792a5eb8deaafa), repinned by <https://github.com/Drecoder/Genesis/pull/20>
+- CI: <https://github.com/Drecoder/sovereign-vpc-gcp/actions/runs/46953901203/job/143722637404> (self-test: a seeded Go flaw is blocked by Go rules; clean Go passes); <https://github.com/Drecoder/Genesis/actions/runs/46959672719/job/143744090440> (Genesis SAST ran with Go rules, 0 findings)
+- Observation: SAST now runs on Go repositories and the verdict requires it, so Genesis's required SAST check no longer passes by skipping. Still open: the Genesis ruleset does not yet require `Gates verdict` (owner action, KAN-129).
+
+## 2026-12-02: F-0152 — Acceptance tests aligned with approved scope
+
+- PR: <https://github.com/Drecoder/Genesis/pull/20> (KAN-149)
+- Revision: 6d54a2fe2183614645cf973f0cf4aec203e12d54
+- CI: <https://github.com/Drecoder/Genesis/actions/runs/46959672719/job/143744090510>
+- Observation: The three empty `apps/gcp` scaffolds and their test were removed after a consumer check, and the acceptance tests now cover only built modules (AWS networking and compute, GCP compute); all passed. The factory-wide rule landed in EEP #153 (5bf118f).
