@@ -12,7 +12,7 @@ The one procedure for using the playbook's shared agent skills. It adds no autho
 | Applies | Skill |
 | --- | --- |
 | Every task, throughout | [Prevent Drift](../prevent-drift/SKILL.md), [Communication Efficiency](../communication-efficiency/SKILL.md) |
-| When its description matches the task | [Session Handoff](../session-handoff/SKILL.md), [PR Hygiene](../pr-hygiene/SKILL.md), [Documentation Reconciliation](../documentation-reconciliation/SKILL.md), [Owner Summary](../owner-summary/SKILL.md), [Product Owner Reasoning Drill](../product-owner-reasoning-drill/SKILL.md) |
+| When its description matches the task | [Session Handoff](../session-handoff/SKILL.md), [PR Hygiene](../pr-hygiene/SKILL.md), [Documentation Reconciliation](../documentation-reconciliation/SKILL.md), [Owner Summary](../owner-summary/SKILL.md), [Product Owner Reasoning Drill](../product-owner-reasoning-drill/SKILL.md), [OSS Contribution Discovery](../oss-contribution-discovery/SKILL.md) |
 
 ## Bindings
 
