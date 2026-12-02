@@ -136,6 +136,10 @@ One factory for every repository's gates (rationale in `00_UniversalStandards/15
   the test of each consumer's own code.
 - **Read every red check's log.** A failure that looks like the expected one is still read; an
   assumed cause hides the real one.
+- **Keep the protected branch green.** Protected branches maintain a passing baseline for every
+  applicable mandatory verification control. A failed or skipped mandatory check is never passing
+  evidence, and an explanation of a failure does not substitute for independent verification.
+  Resolve root causes without suppressing controls, weakening tests or accepting exceptions.
 
 ## Supply Chain Rules
 
@@ -163,6 +167,14 @@ A passing suite counts only if its tests could fail (rationale in
 
 - **No committed `.only` or `.skip`, and every test asserts**; expected failures are asserted
   precisely.
+- **Acceptance tests cover approved, built work.** A mandatory acceptance test maps to an approved
+  requirement and implemented code. A test for a new capability is committed failing in the same
+  pull request that implements it, never left failing on the protected branch for roadmap work,
+  which stays in its ticket. A placeholder test without a meaningful assertion is not committed, a
+  test made redundant by stronger equivalent coverage is removed, and deferring or retiring an
+  acceptance criterion cites the approved product decision. None of this may weaken regression
+  coverage or a security control to get green; recurring exceptions caused by test design are
+  remediated at the root through CAPA (EEP #152).
 - **Changed-line coverage is reported** on every pull request and each repository holds its
   coverage floor; **mutation score** is tracked with a floor. The floors live in each repository's
   `.ci/quality.v1.json` (`schemas/quality.v1.schema.json`); a missing file fails the gate closed.
