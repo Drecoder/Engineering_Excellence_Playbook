@@ -136,6 +136,10 @@ One factory for every repository's gates (rationale in `00_UniversalStandards/15
   the test of each consumer's own code.
 - **Read every red check's log.** A failure that looks like the expected one is still read; an
   assumed cause hides the real one.
+- **Keep the protected branch green.** Protected branches maintain a passing baseline for every
+  applicable mandatory verification control. A failed or skipped mandatory check is never passing
+  evidence, and an explanation of a failure does not substitute for independent verification.
+  Resolve root causes without suppressing controls, weakening tests or accepting exceptions.
 
 ## Supply Chain Rules
 
