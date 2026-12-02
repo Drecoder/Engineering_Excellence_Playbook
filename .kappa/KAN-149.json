@@ -1,0 +1,134 @@
+{
+  "schema_version": "kappa_learning.v1",
+  "agent": "builder",
+  "work": {
+    "ticket": "KAN-149",
+    "repository": "Drecoder/Engineering_Excellence_Playbook",
+    "problem": "Owner request 2026-12-02: promote the acceptance-test lifecycle correction from CAPA intake EEP #152 into a factory-wide rule by extending the existing Test Quality Rules (AGENTS.md) and 14_Test_Quality.md, without a new standard. Genesis applies it through its own AGENTS.md under KAN-149."
+  },
+  "kappa": {
+    "status": "consulted",
+    "register_sha256": "e8eb86f13d7662ad16d7b8d5bdac0acf3e7e1ea70f6c1b9d1d6decefba2e8799",
+    "journal_sha256": "9898943bb2866f49f3dd009fbb5210ca752f9c91bf97a7027cb4ebd8998cf2e9"
+  },
+  "query": {
+    "component": "playbook",
+    "rule_ids": [
+      "AGENTS.md#Test Quality Rules"
+    ],
+    "fingerprints": [
+      "work-without-ticket",
+      "placeholder-test"
+    ]
+  },
+  "result": "matches",
+  "classification": "related",
+  "findings": [
+    {
+      "id": "F-0014",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Journal append-only; this change adds no journal entry.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0019",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Control-catch metric; untouched.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0022",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Board ticket contract; untouched.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0029",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "builder.spec.v1 and price table contracts; untouched.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0030",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Journal CAPA field checks; untouched.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0035",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Pin-bump vendored-contracts check; this edits AGENTS.md text only, which consumers vendor at their own pin.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0037",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Sync PR naming; untouched.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0046",
+      "relation": "related",
+      "applies": true,
+      "reason": "EEP has no agent-pr caller, so this PR is opened under the owner-account exception, disclosed in the PR.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0047",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Autonomy policy; untouched.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0060",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Governance baseline; untouched.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0098",
+      "relation": "related",
+      "applies": true,
+      "reason": "Same rule (Test Quality): tests that could not fail on their defect. The new rule extends 'every test asserts' to acceptance tests with no meaningful assertion and to tests for unbuilt work, which fail for no defect.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0099",
+      "relation": "related",
+      "applies": true,
+      "reason": "Work Tracking: the new rule keeps unbuilt requirements in tickets and requires a product decision for deferring or retiring an acceptance criterion, so tests never stand in for untracked work (EEP #152).",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0124",
+      "relation": "related",
+      "applies": true,
+      "reason": "Same owner-account route as F-0046; disclosed.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0129",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Shared skill copies; untouched.",
+      "reuses_correction": false
+    }
+  ],
+  "lessons": [
+    "Extend the existing Test Quality rule rather than add a standard (Reuse Rules: say each thing once).",
+    "An acceptance test for unbuilt work fails for no defect, like F-0098's tests that could not fail on theirs: both make CI evidence meaningless."
+  ],
+  "uncertainty": [
+    "EEP #152 is intake only; its register row and F-number come through the projection and are not invented here.",
+    "Consumers get the rule when they repin .playbook/; Genesis vendors no .playbook, so its AGENTS.md links the rule at the merge commit."
+  ]
+}
