@@ -1,0 +1,122 @@
+{
+  "schema_version": "kappa_learning.v1",
+  "agent": "builder",
+  "work": {
+    "ticket": "KAN-147",
+    "repository": "Drecoder/Engineering_Excellence_Playbook",
+    "problem": "Add an approved read-only OSS discovery skill for the sub-factory discovery rollout."
+  },
+  "kappa": {
+    "status": "consulted",
+    "register_sha256": "e8eb86f13d7662ad16d7b8d5bdac0acf3e7e1ea70f6c1b9d1d6decefba2e8799",
+    "journal_sha256": "9898943bb2866f49f3dd009fbb5210ca752f9c91bf97a7027cb4ebd8998cf2e9"
+  },
+  "query": {
+    "component": "playbook",
+    "rule_ids": [
+      "AGENTS.md#Reuse Rules"
+    ],
+    "fingerprints": []
+  },
+  "result": "matches",
+  "classification": "related",
+  "findings": [
+    {
+      "id": "F-0014",
+      "reason": "Leave the source journal append-only.",
+      "applies": false,
+      "relation": "not_applicable",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0019",
+      "reason": "A shortlist carries evidence status without changing attribution metrics.",
+      "applies": false,
+      "relation": "not_applicable",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0022",
+      "reason": "Discovery does not create or change board tickets.",
+      "applies": false,
+      "relation": "not_applicable",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0029",
+      "reason": "No Builder spec or price contract changes.",
+      "applies": false,
+      "relation": "not_applicable",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0030",
+      "reason": "Keep original CAPA fields and closure in the authoritative record.",
+      "applies": true,
+      "relation": "related",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0035",
+      "reason": "Use the existing pin review after independent verification.",
+      "applies": true,
+      "relation": "related",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0037",
+      "reason": "References retain their authoritative source and revision.",
+      "applies": true,
+      "relation": "related",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0046",
+      "reason": "No fallback to the owner's identity for agent publication.",
+      "applies": true,
+      "relation": "related",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0047",
+      "reason": "No autonomy class or promotion threshold changes.",
+      "applies": false,
+      "relation": "not_applicable",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0060",
+      "reason": "No cloud governance control changes.",
+      "applies": false,
+      "relation": "not_applicable",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0099",
+      "reason": "Discovery does not create, move, or close findings or tickets.",
+      "applies": false,
+      "relation": "not_applicable",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0124",
+      "reason": "Use an approved publication route and retain Owner merge authority.",
+      "applies": true,
+      "relation": "related",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0129",
+      "reason": "Keep one canonical shared skill and use a reviewed activation pin.",
+      "applies": true,
+      "relation": "related",
+      "reuses_correction": false
+    }
+  ],
+  "lessons": [
+    "Reuse authorized context acquisition, preserve source provenance, and publish one canonical skill."
+  ],
+  "uncertainty": [
+    "Independent CI and reviewed Factory activation are pending."
+  ]
+}
