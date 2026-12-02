@@ -41,15 +41,18 @@ and change things only through DEV (`01_Software_Factory.md` §5).
 | :--- | :--- | :--- | :--- |
 | **Sprint** | One calendar month | Everyone | The Sprint's folder in the shared-intelligence repository |
 | **Sprint Planning** | First weekday | The owner, with an agent | `planning.md`: Sprint Goal and criteria, backlog keys, environment assignments, observation objectives |
-| **Daily Standup Summary** | Every day, by an existing scheduled task | An agent | `daily/YYYY-MM-DD.md`: progress, Sprint Goal criteria, verified work, blockers, owner decisions, evidence |
+| **Daily Standup Summary** | Every day, by an existing scheduled task | An agent; the owner decides in the same session | `daily-scrum/YYYY-MM-DD/`: the engineering report, the Product Owner evaluation, the owner's decisions, and the prioritized to-do list |
 | **Backlog refinement** | Continuous | The owner and the agents | Refinement candidates in each daily record; changes on the board |
 | **Sprint Review** | Last weekday | The owner, with an agent | `review.md`: each criterion met or not, a written re-grade, roadmap adaptation |
 | **Sprint Retrospective** | Last weekday, after the Review | The owner, with an agent | `retrospective.md`: systemic improvements and candidate actions |
 
 - **Agent reports are not records until approved.** A daily record is an agent report until the
   owner merges it to the default branch; until then it is cited as pending.
-- **The Daily is a report, not a meeting.** It reconciles the board, the repositories, CI and the
-  CAPA register, and notifies the owner only when a human decision is needed.
+- **The Daily is a report and a decision, not a meeting.** It reconciles the board, the
+  repositories, CI and the CAPA register, evaluates technical debt and priorities, and notifies the
+  owner only when a human decision is needed. The owner decides in the same session, one question at
+  a time (the Product Owner Reasoning Drill's decision mode), and the session ends with a prioritized
+  to-do list. Nothing is executed until the owner acts on it.
 - **Retrospectives read evidence.** For the Sprint's dates, they read the CAPA register, the
   board's history, pull requests and CI runs, and the agents' handoffs, and look for systemic
   causes: recurring defect fingerprints, blocked chains, rework. Actions go to existing tickets or
@@ -77,7 +80,7 @@ and change things only through DEV (`01_Software_Factory.md` §5).
 | :--- | :--- | :--- |
 | Product Owner and Scrum Master are separate accountabilities, usually different people | One person holds both, and approves every merge | There is one human |
 | Developers are people | The Developers are two AI agents, directed by the owner | Execution is delegated; judgment and approval are not |
-| The Daily Scrum is a 15-minute event of the Developers | An asynchronous, evidence-linked report | The agents work in sessions, not in shared time |
+| The Daily Scrum is a 15-minute event of the Developers | An asynchronous, evidence-linked report, then the owner's decisions in the same session | The agents work in sessions, not in shared time |
 | Sprint Goals are commitments the Scrum Team crafts | The owner sets them, with measurable criteria; when a full goal is not realistic, a Sprint-level step toward it is chosen instead | Honest forecasting over arbitrary deadlines |
 | Teams commonly track Sprints on a Scrum board | A Kanban board, with the Sprint Backlog listed in the planning record | One workflow for development and CAPA work |
 
@@ -91,7 +94,7 @@ and change things only through DEV (`01_Software_Factory.md` §5).
 | The CAPA journal and register | Implemented |
 | Shared handoffs between the agents | Implemented |
 | Agents opening pull requests under their own GitHub App identity | Implemented and verified |
-| The daily reconciliation task | Implemented; its standup output and records are proposed |
+| The daily reconciliation task | Implemented; the Daily Scrum session and its records are proposed until demonstrated (KAN-94) |
 | Monthly Planning, Review and Retrospective records | Proposed; first Sprint December 2026 |
 | A dedicated Scrum calendar | Proposed; not connected |
 | Environment enforcement by Genesis | Proposed (§5 of `01_Software_Factory.md`) |
