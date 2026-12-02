@@ -17,6 +17,13 @@ done. This standard covers how good that evidence is. File-level test anti-patte
   (`AP-TEST-002`).
 - **Expected failures are asserted precisely:** `pytest.raises` with `match=` or a specific type,
   never an assertion inside `except`, never `assert False` (`AP-TEST-004`–`006`).
+- **Acceptance tests follow the work, not the roadmap.** A test for unbuilt work fails for no defect,
+  so a protected branch that carries one is red by design and every merge needs an exception. A
+  capability's acceptance test is committed failing in the pull request that builds it; until then
+  the requirement lives in its ticket. A test made redundant by a stronger one is removed, and a
+  deferred or retired criterion links the product decision behind it. Found in Genesis, where
+  empty-module checks for future clouds and unticketed apps kept `main` red
+  ([EEP #152](https://github.com/Drecoder/Engineering_Excellence_Playbook/issues/152)).
 
 ## 2️⃣ Coverage: a Floor, Not a Goal
 
