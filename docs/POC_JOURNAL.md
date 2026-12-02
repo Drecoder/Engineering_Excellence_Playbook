@@ -2165,7 +2165,7 @@ Status: open.
   [Drecoder/Engineering_Excellence_Playbook#145](https://github.com/Drecoder/Engineering_Excellence_Playbook/issues/145)
   (the finding); Restricted. The full record is preserved in a private evidence record in the
   affected repository:
-  https://github.com/Drecoder/sovereign-vpc-gcp/issues/15#issuecomment-7305083507
+  <https://github.com/Drecoder/sovereign-vpc-gcp/issues/15#issuecomment-7305083507>
 - **Status:** open.
 
 ## 2026-12-02: The central gates label CKV_GCP_26 (VPC flow logs) as SEC-001/007 encryption, and no SEC-* policy names flow logs
