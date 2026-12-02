@@ -2230,6 +2230,143 @@
       },
       "issue": "Drecoder/Engineering_Excellence_Playbook#129",
       "ticket": "KAN-123"
+    },
+    {
+      "id": "F-0143",
+      "journal": "## 2026-11-30: The metric index names a CI queue-age metric that nothing writes, and omits the one the runner scaler writes and an alert reads",
+      "category": "ci",
+      "severity": "low",
+      "detected_by": "person",
+      "found": "2026-11-30",
+      "due": "2027-05-29",
+      "status": "open",
+      "refs": {
+        "rule_ids": [
+          "AGENTS.md#Observability Rules"
+        ],
+        "components": [
+          "playbook",
+          "sovereign-vpc-gcp"
+        ],
+        "fingerprints": [
+          "metric-not-indexed"
+        ]
+      },
+      "issue": "Drecoder/Engineering_Excellence_Playbook#143"
+    },
+    {
+      "id": "F-0144",
+      "journal": "## 2026-11-30: Three sovereign-vpc-gcp jobs, two of them on the runner pools, have no timeout-minutes",
+      "category": "ci",
+      "severity": "medium",
+      "detected_by": "person",
+      "found": "2026-11-30",
+      "due": "2027-02-28",
+      "status": "open",
+      "refs": {
+        "rule_ids": [
+          "AGENTS.md#CI Rules"
+        ],
+        "components": [
+          "sovereign-vpc-gcp"
+        ],
+        "fingerprints": [
+          "job-without-timeout"
+        ]
+      },
+      "issue": "Drecoder/Engineering_Excellence_Playbook#144"
+    },
+    {
+      "id": "F-0145",
+      "journal": "## 2026-11-30: A time-limited CI exception expired without warning, and the gate then blocked every pull request in the affected repository",
+      "category": "ci",
+      "severity": "medium",
+      "detected_by": "person",
+      "found": "2026-11-30",
+      "due": "2027-02-28",
+      "status": "open",
+      "refs": {
+        "rule_ids": [
+          "AGENTS.md#Security Rules",
+          "AGENTS.md#Observability Rules"
+        ],
+        "components": [
+          "sovereign-vpc-gcp"
+        ],
+        "fingerprints": [
+          "exception-expired-unwarned"
+        ]
+      },
+      "issue": "Drecoder/Engineering_Excellence_Playbook#145"
+    },
+    {
+      "id": "F-0150",
+      "journal": "## 2026-12-02: The central gates label CKV_GCP_26 (VPC flow logs) as SEC-001/007 encryption, and no SEC-* policy names flow logs",
+      "category": "security",
+      "severity": "low",
+      "detected_by": "person",
+      "found": "2026-12-02",
+      "due": "2027-05-31",
+      "status": "open",
+      "refs": {
+        "rule_ids": [
+          "00_UniversalStandards/07_Security_In_Depth.md#🔟 Enforced as Code"
+        ],
+        "components": [
+          "sovereign-vpc-gcp"
+        ],
+        "fingerprints": [
+          "sec-check-misclassified"
+        ]
+      },
+      "issue": "Drecoder/Engineering_Excellence_Playbook#150",
+      "ticket": "KAN-74"
+    },
+    {
+      "id": "F-0151",
+      "journal": "## 2026-11-24: The scheduled cleanup that the IaC standard requires for ephemeral units does not exist",
+      "category": "governance",
+      "severity": "high",
+      "detected_by": "person",
+      "found": "2026-11-24",
+      "due": "2026-12-24",
+      "status": "open",
+      "refs": {
+        "rule_ids": [
+          "AGENTS.md#IaC Rules"
+        ],
+        "components": [
+          "genesis"
+        ],
+        "fingerprints": [
+          "missing-ephemeral-sweep"
+        ]
+      },
+      "issue": "Drecoder/Engineering_Excellence_Playbook#151",
+      "ticket": "KAN-148"
+    },
+    {
+      "id": "F-0152",
+      "journal": "## 2026-12-02: Genesis carries acceptance tests for three GCP applications that no ticket or roadmap item defines",
+      "category": "governance",
+      "severity": "medium",
+      "detected_by": "person",
+      "found": "2026-12-02",
+      "due": "2027-03-02",
+      "status": "open",
+      "refs": {
+        "rule_ids": [
+          "AGENTS.md#Work Tracking Rules"
+        ],
+        "components": [
+          "genesis"
+        ],
+        "fingerprints": [
+          "work-without-ticket"
+        ]
+      },
+      "issue": "Drecoder/Engineering_Excellence_Playbook#152",
+      "ticket": "KAN-149"
     }
   ],
   "controls": [
