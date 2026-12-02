@@ -1,0 +1,172 @@
+{
+  "schema_version": "kappa_learning.v1",
+  "agent": "builder",
+  "work": {
+    "ticket": "KAN-94",
+    "repository": "Drecoder/Engineering_Excellence_Playbook",
+    "problem": "Governed workflows need a reusable CAPA failure procedure. This branch records learning before reapplying the approved skill and Skill Application link. The earlier two-file draft was prepared without a Kappa-first commit and is retained separately."
+  },
+  "kappa": {
+    "status": "consulted",
+    "register_sha256": "e8eb86f13d7662ad16d7b8d5bdac0acf3e7e1ea70f6c1b9d1d6decefba2e8799",
+    "journal_sha256": "9898943bb2866f49f3dd009fbb5210ca752f9c91bf97a7027cb4ebd8998cf2e9"
+  },
+  "query": {
+    "component": "playbook",
+    "rule_ids": [
+      "AGENTS.md#Observability Rules",
+      "AGENTS.md#Reuse Rules"
+    ],
+    "fingerprints": []
+  },
+  "result": "matches",
+  "classification": "related",
+  "findings": [
+    {
+      "id": "F-0014",
+      "relation": "related",
+      "applies": true,
+      "reason": "Reuse append-only history. The register records a failing edit and a passing main check. The candidate directs intake through that existing history and makes no journal changes.",
+      "reuses_correction": true,
+      "revalidation": "Reuse append-only history. The register records a failing edit and a passing main check. The candidate directs intake through that existing history and makes no journal changes."
+    },
+    {
+      "id": "F-0017",
+      "relation": "related",
+      "applies": true,
+      "reason": "Reuse the risk ranking and deadline rubric verified by the register and contract runs. The candidate links to that rubric without redefining thresholds.",
+      "reuses_correction": true,
+      "revalidation": "Reuse the risk ranking and deadline rubric verified by the register and contract runs. The candidate links to that rubric without redefining thresholds."
+    },
+    {
+      "id": "F-0019",
+      "relation": "related",
+      "applies": true,
+      "reason": "Detection attribution remains open. A CLI fixture or agent claim is not a control-catch metric. Independent runtime evidence is missing.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0022",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "The open Jira contract gap is outside the skill. Jira is a reconciliation source and the candidate defines no Jira payload.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0029",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "The open Builder-spec and pricing contract finding has no changed interface here.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0030",
+      "relation": "related",
+      "applies": true,
+      "reason": "The CAPA field-check finding is open. The skill uses the existing intake contract and leaves schema enforcement and its missing proof to the owning work.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0035",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "The open vendored-contract check finding is outside this documentation change. A later Specs repin remains separately gated.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0037",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "The open sync attribution finding concerns the sync action. This change does not modify that action or its source.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0046",
+      "relation": "related",
+      "applies": true,
+      "reason": "The App author correction has documented evidence in its supported repositories. The public Playbook has no caller and uses the Owner-opened route with Codex commit authorship.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0047",
+      "relation": "related",
+      "applies": true,
+      "reason": "The prior premature promotion remains open. A skill and mock results do not authorize promotion. Exact-revision CI and independent QA still need evidence.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0060",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "The open dry-run guardrail finding concerns the governance baseline. The skill authorizes neither execution nor deployment.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0087",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "The recorded Dependabot pin correction is outside this documentation change. This branch changes no dependency or central CI reference.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0089",
+      "relation": "related",
+      "applies": true,
+      "reason": "Reuse the existing projector rather than a hand projection. Playbook #99 and its regression fixture verify full-field projection. The candidate points to existing intake and adds no projector.",
+      "reuses_correction": true,
+      "revalidation": "Reuse the existing projector rather than a hand projection. Playbook #99 and its regression fixture verify full-field projection. The candidate points to existing intake and adds no projector."
+    },
+    {
+      "id": "F-0098",
+      "relation": "related",
+      "applies": true,
+      "reason": "The prior correction uses cases that fail on injected defects. Isolated tests must distinguish failure from success here. The present document branch supplies no independent runner test.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0099",
+      "relation": "related",
+      "applies": true,
+      "reason": "The open work-tracking drift finding makes Jira provenance and unresolved carry-forward relevant. The skill leaves tracker writes and status authority in place.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0100",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "The recorded infrastructure correction and independent planning check stay on their owning work. This change touches no live infrastructure.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0112",
+      "relation": "related",
+      "applies": true,
+      "reason": "Reuse existing issue-to-register projection and duplicate checks. The register documents issue linkage and the projector check. The skill routes through existing intake and imposes no new record format.",
+      "reuses_correction": true,
+      "revalidation": "Reuse existing issue-to-register projection and duplicate checks. The register documents issue linkage and the projector check. The skill routes through existing intake and imposes no new record format."
+    },
+    {
+      "id": "F-0124",
+      "relation": "related",
+      "applies": true,
+      "reason": "The agent attribution finding is open. The public change keeps Codex commit authorship and requires an Owner-opened PR. The App exception does not extend to private repos.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0129",
+      "relation": "related",
+      "applies": true,
+      "reason": "Reuse one canonical source and reviewed pins. The base has no CAPA exception skill and the candidate adds one canonical entry with a selector reference. No downstream pin is changed.",
+      "reuses_correction": true,
+      "revalidation": "Reuse one canonical source and reviewed pins. The base has no CAPA exception skill and the candidate adds one canonical entry with a selector reference. No downstream pin is changed."
+    }
+  ],
+  "lessons": [
+    "Separate incident recording from authorized finding registration.",
+    "Reuse the current projection, severity, append-only and reviewed pin procedures."
+  ],
+  "uncertainty": [
+    "The two-file draft and fixture reasoning do not establish autonomous operation. Independent exact-head CI and runtime QA remain pending.",
+    "The isolated process-launch failure and original publication failure have no independently verified root cause. Private intake and provisional severity remain pending."
+  ]
+}
