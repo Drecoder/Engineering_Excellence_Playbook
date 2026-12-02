@@ -1,0 +1,162 @@
+{
+  "schema_version": "kappa_learning.v1",
+  "agent": "builder",
+  "work": {
+    "ticket": "KAN-71",
+    "repository": "Drecoder/Engineering_Excellence_Playbook",
+    "problem": "Owner request 2026-12-02: after Genesis #20 and #9 merged (verified on main 7372e70 and 0011821), close the carried findings whose correction is verified there (F-0028, F-0040, F-0043, F-0056), project the unprojected capa issues (F-0143 to F-0145, F-0150 to F-0152), and close F-0152, whose correction (KAN-149) merged in Genesis #20."
+  },
+  "kappa": {
+    "status": "consulted",
+    "register_sha256": "e8eb86f13d7662ad16d7b8d5bdac0acf3e7e1ea70f6c1b9d1d6decefba2e8799",
+    "journal_sha256": "9898943bb2866f49f3dd009fbb5210ca752f9c91bf97a7027cb4ebd8998cf2e9"
+  },
+  "query": {
+    "component": "genesis",
+    "rule_ids": [
+      "AGENTS.md#CI Rules",
+      "AGENTS.md#Supply Chain Rules",
+      "AGENTS.md#Work Tracking Rules",
+      "AGENTS.md#Observability Rules"
+    ],
+    "fingerprints": []
+  },
+  "result": "matches",
+  "classification": "related",
+  "findings": [
+    {
+      "id": "F-0011",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Public repository calling the private gate; fixed, untouched.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0024",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "AWS Terragrunt root and state backend (KAN-52); untouched, stays open.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0028",
+      "relation": "same",
+      "applies": true,
+      "reason": "Closed here: Genesis #20 pinned the shared gates to a full SHA (d1857be); verified on main 7372e70.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0040",
+      "relation": "same",
+      "applies": true,
+      "reason": "Closed here: Genesis #20 removed terraform-plan.yml and terraform-apply.yml; main has only gates.yml and agent-pr-caller.yml.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0041",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Governance module content (KAN-76); untouched, stays open.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0042",
+      "relation": "related",
+      "applies": true,
+      "reason": "Stays open: the coverage-floor file awaits the owner's decision; the gates enforce no Go floor yet.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0043",
+      "relation": "same",
+      "applies": true,
+      "reason": "Closed here: the go-getter and gRPC upgrades in Genesis #20; Trivy passed on 6d54a2f with no critical finding.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0046",
+      "relation": "related",
+      "applies": true,
+      "reason": "Genesis caller merged (#9); the residual's runtime proof waits for the first App-opened Genesis PR (KAN-69).",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0048",
+      "relation": "related",
+      "applies": true,
+      "reason": "Same class as F-0123 (a skipped required check counted as passed); F-0123's SAST half is corrected by sovereign-vpc-gcp #82, the Gates-verdict half stays open.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0049",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Ruleset contexts that never report; fixed, untouched.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0054",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "GOV-002 in Genesis (KAN-76); untouched.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0055",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Go toolchain version; proven, untouched.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0056",
+      "relation": "same",
+      "applies": true,
+      "reason": "Closed here: Genesis #20 removed its own plan and apply workflows; CI runs only through the central gates.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0057",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Dependabot security updates (KAN-129); untouched.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0060",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Baseline dry-run staging (KAN-76); untouched.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0122",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Duplicate org policies in the GCP governance module (KAN-76); not verified here, stays open.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0123",
+      "relation": "related",
+      "applies": true,
+      "reason": "Stays open: SAST now runs on Go (sovereign-vpc-gcp #82, repinned in Genesis #20), but the Genesis ruleset does not yet require Gates verdict.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0124",
+      "relation": "related",
+      "applies": true,
+      "reason": "Owner-account PRs: Genesis #20 and EEP #153 were opened under the owner-account exception, disclosed; Genesis #9 is now merged.",
+      "reuses_correction": false
+    }
+  ],
+  "lessons": [
+    "Close a finding only on evidence from the default branch: here main's tree equals the CI-verified PR head.",
+    "Project from issues, never write rows by hand (F-0087, F-0112)."
+  ],
+  "uncertainty": [
+    "F-0122 (duplicate org policies) was not re-checked against main and stays open.",
+    "F-0143 to F-0145 are projected as intake from other sessions; their content is not re-verified here."
+  ]
+}

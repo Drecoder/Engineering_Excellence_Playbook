@@ -2083,3 +2083,177 @@ Status: open.
   [Drecoder/Engineering_Excellence_Playbook#129](https://github.com/Drecoder/Engineering_Excellence_Playbook/issues/129)
   (the finding); Engineering_Excellence_Playbook#128; KAN-123 comment 10270.
 - **Status:** open.
+
+## 2026-11-30: The metric index names a CI queue-age metric that nothing writes, and omits the one the runner scaler writes and an alert reads
+
+- **Rule:** New metrics are added to `metrics/promql/MASTER_INDEX.md` (AGENTS.md → Observability
+  Rules; 02_BackendZone/04_Telemetry_Standards.md).
+- **Problem:** `metrics/promql/MASTER_INDEX.md` §5 (CI Health), row "Stuck Apply Jobs", queries
+  `ci_job_queue_age_seconds{workflow="apply"}`. No component writes that metric. The runner scaler
+  (sovereign-vpc-gcp `scripts/ci/runner_scaler.py`, KAN-67) writes
+  `custom.googleapis.com/ci_queued_job_age_seconds` labelled `pool`, and `modules/observability`
+  alerts on it; it is not in the index. The index row and the running metric disagree in name and
+  label.
+- **Detection:** A person: found while checking the metric-index rule for KAN-127, which adds
+  `ci_runner_outstanding_jobs`. No check reads the index, so nothing flagged it.
+- **Root cause (DRAFT):** The rule has no check: nothing compares the metrics written or alerted on
+  with the index, so the row written ahead of the build was never reconciled with what was built.
+- **Correction (DRAFT):** One Playbook change to §5: replace the "Stuck Apply Jobs" row with the
+  metric that runs (`ci_queued_job_age_seconds` by `pool`), and add `ci_runner_outstanding_jobs`
+  (KAN-127).
+- **Preventive action (DRAFT):** None proposed beyond the correction; a new check would be a new
+  mechanism. Reconsider if the defect recurs.
+- **Verification (DRAFT):** The index rows name only metrics that a component writes, checked
+  against the sovereign-vpc-gcp metric descriptors in `modules/observability/main.tf`.
+- **Evidence:**
+  [Drecoder/Engineering_Excellence_Playbook#143](https://github.com/Drecoder/Engineering_Excellence_Playbook/issues/143)
+  (the finding); - metrics/promql/MASTER_INDEX.md §5 at EEP main 816c892
+  - sovereign-vpc-gcp modules/observability/main.tf
+    (`google_monitoring_metric_descriptor.queued_job_age`) at 8574727
+  - sovereign-vpc-gcp scripts/ci/runner_scaler.py (`AGE_METRIC`) at 8574727
+- **Status:** open.
+
+## 2026-11-30: Three sovereign-vpc-gcp jobs, two of them on the runner pools, have no timeout-minutes
+
+- **Rule:** Every job is bounded by `timeout-minutes` (AGENTS.md → CI Rules;
+  00_UniversalStandards/15_Central_CI.md).
+- **Problem:** In sovereign-vpc-gcp, `plan.yml` job `plan` ("Plan (dev)", runs on the
+  `sovereign-plan` pool when `PLAN_RUNS_ON` is set), `apply.yml` job `apply` (the `sovereign-apply`
+  pool), and `apply.yml` job `report` set no `timeout-minutes`, so GitHub's 360-minute default
+  applies. The pooled jobs can hold a VM for six hours, and a run that chains the single gates job
+  (245) and `Plan (dev)` can take about ten hours.
+- **Detection:** A person: found while sizing the KAN-127 outstanding-work alert window against the
+  configured job limits.
+- **Root cause (DRAFT):** The rule is checked only by review; the central gates do not lint caller
+  workflows for a missing `timeout-minutes`.
+- **Correction (DRAFT):** Add `timeout-minutes` to the three jobs, sized from measured run times
+  (`Plan (dev)` median 2.1, max 4.3 minutes; design record §4). A protected workflow change,
+  owner-reviewed.
+- **Preventive action (DRAFT):** None proposed beyond the correction; the factory-gate lint is a
+  separate decision.
+- **Verification (DRAFT):** Each of the three jobs declares `timeout-minutes`; a plan run on the
+  pool passes.
+- **Evidence:**
+  [Drecoder/Engineering_Excellence_Playbook#144](https://github.com/Drecoder/Engineering_Excellence_Playbook/issues/144)
+  (the finding); - sovereign-vpc-gcp .github/workflows/plan.yml job `plan`,
+  .github/workflows/apply.yml jobs `apply` and `report`, at 8574727
+  - sovereign-vpc-gcp docs/design/2026-11-16-elastic-plan-pool.md §4 (measured run times)
+- **Status:** open.
+
+## 2026-11-30: A time-limited CI exception expired without warning, and the gate then blocked every pull request in the affected repository
+
+- **Rule:** Exceptions live in a reviewed policy file with an owner and an expiry (AGENTS.md →
+  Security Rules). The platform instruments itself: a failure found by a person looking is a finding
+  in itself (AGENTS.md → Observability Rules).
+- **Problem:** A reviewed, time-limited exception in a private infrastructure repository expired on
+  2026-11-25. The gate failed closed, as designed, and every pull request in that repository failed
+  its gates until the exception was renewed through a reviewed change on 2026-12-01. Nothing warned
+  before the expiry, and the blocked pull requests went unnoticed for days. Resource-level details
+  are restricted and kept in a private evidence record.
+- **Detection:** A person, on 2026-11-30, by reading a red check. No signal warned before the expiry
+  or reported the blocked pull requests.
+- **Root cause (DRAFT):** Nothing reports an exception approaching expiry, and the remediation that
+  would remove the need for the exception was not done by the expiry date. The gate's fail-closed
+  behaviour is correct.
+- **Correction (DRAFT):** The owner renewed the exception through a reviewed change, pending the
+  underlying remediation (tracked privately).
+- **Preventive action (DRAFT):** None proposed beyond the correction; a warning before expiry would
+  be a new mechanism. Reconsider if an exception expires unnoticed again.
+- **Verification (DRAFT):** Pull requests in the affected repository pass their gates again; closure
+  waits for the underlying remediation, verified privately.
+- **Evidence:**
+  [Drecoder/Engineering_Excellence_Playbook#145](https://github.com/Drecoder/Engineering_Excellence_Playbook/issues/145)
+  (the finding); Restricted. The full record is preserved in a private evidence record in the
+  affected repository:
+  <https://github.com/Drecoder/sovereign-vpc-gcp/issues/15#issuecomment-7305083507>
+- **Status:** open.
+
+## 2026-12-02: The central gates label CKV_GCP_26 (VPC flow logs) as SEC-001/007 encryption, and no SEC-* policy names flow logs
+
+- **Rule:** `SEC-*` policies are checkov check IDs run hard-fail by the central gates; each check
+  maps to the written policy it enforces (07_Security_In_Depth.md §10; AGENTS.md Security Rules
+  "Enforced as code").
+- **Problem:** `gates.yml` hard-fails `CKV_GCP_26`, which checkov names "Ensure that VPC Flow Logs
+  is enabled for every subnet in a VPC Network". The comment above `SEC_CHECKS` files it under
+  "SEC-001/007 encryption and versioning". No `SEC-*` policy in 07_Security_In_Depth.md names
+  network flow logs, so a blocking control enforces a rule that is not written, under the wrong
+  policy ID. The AWS equivalent (CKV2_AWS_11) is not in the list at all, so GCP and AWS differ.
+- **Detection:** A person: found while assessing the advisory CKV2_AWS_11 finding on Genesis #19
+  (KAN-74).
+- **Root cause (DRAFT):** The check-to-policy mapping is a hand-written comment, checked only by
+  review; nothing verifies a check ID against the policy it is filed under.
+- **Correction (DRAFT):** Owner decision: either write a SEC policy for network flow logs (or extend
+  SEC-009 detection and audit) and relabel CKV_GCP_26 under it, or remove CKV_GCP_26 from the
+  hard-fail list. A protected gates and playbook change, owner-reviewed. AWS parity (CKV2_AWS_11)
+  follows the same decision.
+- **Preventive action (DRAFT):** None proposed beyond the correction; a generated check-to-policy
+  map is a separate decision.
+- **Verification (DRAFT):** Every check ID in `SEC_CHECKS` is filed under a written SEC policy whose
+  text matches the checkov check name.
+- **Evidence:**
+  [Drecoder/Engineering_Excellence_Playbook#150](https://github.com/Drecoder/Engineering_Excellence_Playbook/issues/150)
+  (the finding); - sovereign-vpc-gcp .github/workflows/gates.yml lines 168-172 at 8574727
+  - checkov 3.2.469 `CKV_GCP_26` name: "Ensure that VPC Flow Logs is enabled for every subnet in a
+    VPC Network"
+  - 07_Security_In_Depth.md §10 SEC-001..SEC-014 (no flow-log policy)
+  - Genesis #19 (KAN-74), where AWS flow logs to S3 were added under option A
+- **Status:** open.
+
+## 2026-11-24: The scheduled cleanup that the IaC standard requires for ephemeral units does not exist
+
+- **Rule:** Every Deployment Unit declares a class: `persistent` or `ephemeral`. Ephemeral units
+  carry a TTL label, are destroyed only through the apply pipeline, and are swept by a scheduled
+  cleanup (AGENTS.md IaC Rules; 03_InfrastructureZone/01_IaC_Standards.md).
+- **Problem:** No scheduled cleanup exists for ephemeral units in Genesis or sovereign-vpc-gcp. A
+  control the standard requires silently does not run, so an expired or orphaned ephemeral unit (NAT
+  gateway, Network Firewall endpoint, interface endpoints, public IPv4) would keep billing
+  undetected.
+- **Detection:** A person: found during the 2026-11-24 G1 ephemeral-lifecycle assessment. It was
+  drafted as a finding on KAN-74 (comment, 2026-11-24) and never filed. Filed now, carried over to
+  KAN-148 when KAN-74 was narrowed on 2026-12-02.
+- **Root cause:** Unknown. The rule was written before any ephemeral unit existed, and no ticket
+  implemented the sweep until KAN-74/KAN-148.
+- **Correction (DRAFT):** KAN-148's ephemeral-lifecycle acceptance criteria: its own `ephemeral`
+  unit with a `ttl` label, teardown only through the apply pipeline, and a scheduled detection job
+  that alerts and deletes nothing.
+- **Preventive action (DRAFT):** An independent inventory check under CI's identity, with a
+  designed-to-fail case that catches a resource left behind (KAN-148).
+- **Verification (DRAFT):** The detection job runs on schedule and alerts on a deliberately expired
+  test resource. The post-teardown inventory run is linked on KAN-148.
+- **Evidence:**
+  [Drecoder/Engineering_Excellence_Playbook#151](https://github.com/Drecoder/Engineering_Excellence_Playbook/issues/151)
+  (the finding); - KAN-74 comment 10215 (2026-11-24): the drafted finding (severity high, due
+  2026-12-24)
+  - Genesis main `667eb1b` and sovereign-vpc-gcp `d4a57a5`: no sweep
+  - KAN-148: the carried-over criteria
+- **Status:** open.
+
+## 2026-12-02: Genesis carries acceptance tests for three GCP applications that no ticket or roadmap item defines
+
+- **Rule:** All work is a board ticket, and the ticket exists before the work starts; every change
+  cites its ticket (AGENTS.md Work Tracking Rules).
+- **Problem:** `tests/terratest/apps/gcp_apps_test.go` (`TestGCPAppsTDDMatrix`) requires non-empty
+  plans for `apps/gcp/data-refiner`, `apps/gcp/vuln-detector` and `apps/gcp/scan-engine`, whose
+  `main.tf` and `app.yaml` are empty. No Jira ticket, Sprint criterion or roadmap item defines these
+  applications. The three rows fail on every run and are part of the cycle that blocks Genesis #7
+  (KAN-71), so unowned work blocks G1-scope delivery.
+- **Detection:** A person: found while reconciling the remaining Genesis acceptance failures against
+  the roadmap on 2026-12-02.
+- **Root cause:** Unknown. The scaffold and its tests reached main without a ticket. Nothing checks
+  that an acceptance test maps to a ticket.
+- **Correction (DRAFT):** Owner decision: assign the three applications to a roadmap ticket with
+  requirements, or retire them as out of scope through a reviewed change that names this finding.
+  Until then the tests stay, run and are reported.
+- **Preventive action:** None proposed beyond the correction.
+- **Verification (DRAFT):** Each of the three test rows maps to a ticket in Jira, or their removal
+  is merged by an owner-reviewed change citing this finding.
+- **Evidence:**
+  [Drecoder/Engineering_Excellence_Playbook#152](https://github.com/Drecoder/Engineering_Excellence_Playbook/issues/152)
+  (the finding); - Genesis main: `tests/terratest/apps/gcp_apps_test.go`, `apps/gcp/*/main.tf` (0
+  bytes)
+  - Genesis #7 run 46936483203 and #19 run 46945581725: the three rows fail with "resulted in an
+    empty plan"
+  - specs `roadmap/software-factory-roadmap.md` and `sprints/2026-12/planning.md` on main: no GCP
+    application requirement
+  - KAN-71 (scope narrowed 2026-12-02)
+- **Status:** open.
