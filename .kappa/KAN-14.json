@@ -1,0 +1,149 @@
+{
+  "schema_version": "kappa_learning.v1",
+  "agent": "builder",
+  "work": {
+    "ticket": "KAN-14",
+    "repository": "Drecoder/Engineering_Excellence_Playbook",
+    "problem": "Owner request 2026-12-02: integrate the findings of CAPA intake EEP #155 (mutation testing of factory-orchestrator could not finish inside the CRAP job) into the existing standards: cohesive module boundaries, focused mutation scope, efficient test execution that keeps isolation and detection, investigating inefficiency before adding CI capacity, and structural refactors delivered separately from behaviour. No new framework, size thresholds, CI gates or mandated experimental runtime features."
+  },
+  "kappa": {
+    "status": "consulted",
+    "register_sha256": "6b541ac6ab8e883052eaa296c68520f37bcd1d5eadb6c62ed4ae02f7ce1035a8",
+    "journal_sha256": "3b3ce7a7bf36af507ecc7ebe2c103aaf7d3aa0529231da039bf88f27d5400d0f"
+  },
+  "query": {
+    "component": "playbook",
+    "rule_ids": [
+      "AGENTS.md#Test Quality Rules",
+      "AGENTS.md#CI Rules",
+      "AGENTS.md#Application Architecture Rules"
+    ],
+    "fingerprints": [
+      "mutation-per-mutant-process-overhead"
+    ]
+  },
+  "result": "matches",
+  "classification": "related",
+  "findings": [
+    {
+      "id": "F-0014",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Journal append-only; this change adds no journal entry.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0019",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Control-catch metric; untouched.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0022",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Board ticket contract; untouched.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0029",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "builder.spec.v1 and price table contracts; untouched.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0030",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Journal CAPA field checks; untouched.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0035",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Pin-bump vendored-contracts check; AGENTS.md text only, vendored at each consumer's pin.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0037",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Sync PR naming; untouched.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0045",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Image download retries; untouched.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0046",
+      "relation": "related",
+      "applies": true,
+      "reason": "EEP has no agent-pr caller, so this PR is opened under the owner-account exception, disclosed.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0047",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Autonomy policy; untouched.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0060",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Governance baseline; untouched.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0098",
+      "relation": "related",
+      "applies": true,
+      "reason": "Same rule family (Test Quality): the new efficiency rule keeps detection as the constraint, so a faster suite must still fail on the defects its tests name.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0099",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Work tracking; the change cites KAN-14 and EEP #155.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0124",
+      "relation": "related",
+      "applies": true,
+      "reason": "Same owner-account route as F-0046; disclosed.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0129",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Shared skill copies; untouched.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0143",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "CI queue-age metric naming; untouched.",
+      "reuses_correction": false
+    }
+  ],
+  "lessons": [
+    "Measure where verification time goes before buying capacity: in EEP #155 the tests took 0.49 s of a 6.1 s run.",
+    "State an efficiency claim's evidence level: locally demonstrated, projected, or verified in independent CI."
+  ],
+  "uncertainty": [
+    "EEP #155 is intake only; its register row comes through the projection and is not referenced by F-number here.",
+    "The orchestrator's CI speedup is not yet verified in independent CI; factory-orchestrator #16 is blocked by an unrelated base-image CVE."
+  ]
+}
