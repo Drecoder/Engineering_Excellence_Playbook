@@ -44,6 +44,24 @@ done. This standard covers how good that evidence is. File-level test anti-patte
   to its baseline and to the zones (`17_Quality_Policy_Engine.md`), and nightly on a whole
   repository, where the **mutation score** is a metric with a floor.
 - Surviving mutants on critical paths (authorization, money, data deletion) are findings.
+- **Cost is mutants × the cost of one test run.** Mutation testing reruns the tests once per mutant,
+  so two levers matter, and they multiply: how many mutants a change touches (module boundaries:
+  a cohesive module keeps a change's mutation scope to what it changed) and what one run costs
+  (process start-up, imports and repeated set-up, often far more than the tests themselves).
+  Measure both before raising a timeout or adding runners (`AGENTS.md` CI Rules).
+- **State the evidence level of an efficiency claim:** locally demonstrated, projected, or verified
+  in independent CI. Only the last counts as evidence (`AGENTS.md` Agent Rules: agents produce
+  claims). From [EEP #155](https://github.com/Drecoder/Engineering_Excellence_Playbook/issues/155),
+  factory-orchestrator, 2026-12-02:
+
+  | Change | Result | Evidence level |
+  | --- | --- | --- |
+  | Run the suite in one process instead of one per test file | 8 min 53 s → 55 s for 123 mutants; same 122 killed, same line coverage | Locally demonstrated |
+  | Split `orchestrator.ts` along its responsibilities | About 485 → 180 mutants for the change in PR #14 | Projected from a dry run |
+  | Either, in the central gates | Pending | Not yet verified |
+
+  The single-process run also found three rethrow paths no test reached, which the per-file run had
+  reported as covered: a change to how tests run is checked against coverage both ways.
 
 ## 3️⃣a CRAP and the Policy Engine
 

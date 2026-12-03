@@ -55,6 +55,12 @@ How services are shaped (rationale in `02_BackendZone/05_Application_Architectur
 - **Start as a modular monolith.** Split a module into its own service only for a measured reason
   (independent scaling, failure isolation, ownership, a different runtime or security boundary),
   recorded in the change that splits it.
+- **Each module has one cohesive responsibility and a clear boundary.** A module that mixes
+  responsibilities makes every change to one of them re-verify all of them, mutation testing
+  included. Split it along its responsibilities when the evidence shows that cost (no size
+  threshold), as pure structural moves in their own pull requests, separate from behavioural
+  changes and each independently verified (`00_UniversalStandards/06_Module_Refactor_Framework.md`;
+  [EEP #155](https://github.com/Drecoder/Engineering_Excellence_Playbook/issues/155)).
 - **Each service owns its data.** No other service reads or writes its store; data crosses
   boundaries only through versioned APIs or events.
 - **No network call inside a database transaction.** Connection pools are sized with Little's Law
@@ -127,6 +133,11 @@ One factory for every repository's gates (rationale in `00_UniversalStandards/15
   so it needs a reviewed reason.
 - **Every job is bounded** by `timeout-minutes`. A job's timeout does not cover time waiting in the
   queue, so queued-job age needs its own alert.
+- **Find the inefficiency before buying capacity.** A job that outgrows its timeout or its runner is
+  first measured: where the time goes, and whether the code's structure or the way tests run causes
+  it. A timeout or capacity increase needs that measurement and a reviewed reason; it never stands
+  in for an architectural or execution fix
+  ([EEP #155](https://github.com/Drecoder/Engineering_Excellence_Playbook/issues/155)).
 - **Write each gate's script once.** A gate's script is shared by every job shape. On a runner pool
   that starts a fresh VM per job, the gates run as one job (`single-job`); on hosted runners they
   run as parallel jobs per stack.
@@ -191,6 +202,13 @@ A passing suite counts only if its tests could fail (rationale in
 - **Only the owner lifts a quarantine,** by a fix or an expiring `ci_exceptions.v1` entry; evidence
   rules are never excepted.
 - **A flaky test is a defect:** rerun once at most, then fixed or quarantined with an owner.
+- **Verification is efficient without losing detection.** A suite avoids redundant process start-up
+  and repeated work, since mutation testing multiplies every second of it by the number of mutants.
+  Any change to how tests run keeps their isolation from shared state, their coverage and the
+  mutants they kill, shown by comparing both ways before adoption; the floors never move to save
+  time. A runtime feature still marked experimental may be adopted per repository with that
+  evidence, never required across repositories
+  ([EEP #155](https://github.com/Drecoder/Engineering_Excellence_Playbook/issues/155)).
 
 ## Anti-Pattern Rules
 
