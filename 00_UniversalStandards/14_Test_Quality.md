@@ -57,8 +57,8 @@ done. This standard covers how good that evidence is. File-level test anti-patte
   | Change | Result | Evidence level |
   | --- | --- | --- |
   | Run the suite in one process instead of one per test file | 8 min 53 s → 55 s for 123 mutants; same 122 killed, same line coverage | Locally demonstrated |
+  | The same change in the central gates (PR #14 after PR #16) | 485 mutants: 49 min 20 s (Nov 30) → 6 min 8 s, and the merge base's 480 in 6 min 0 s in the same job; CRAP job cancelled at 90 min → 13 min 22 s; mutation 91.91% against the 0.74 floor | Verified in independent CI ([run 47008591368](https://github.com/Drecoder/factory-orchestrator/actions/runs/47008591368)), one run |
   | Split `orchestrator.ts` along its responsibilities | About 485 → 180 mutants for the change in PR #14 | Projected from a dry run |
-  | Either, in the central gates | Pending | Not yet verified |
 
   The single-process run also found three rethrow paths no test reached, which the per-file run had
   reported as covered: a change to how tests run is checked against coverage both ways.
