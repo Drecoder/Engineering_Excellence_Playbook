@@ -14,7 +14,8 @@ platform map, trust boundaries, and status of every stage are in `ARCHITECTURE.m
 each bench are in the standard it links to. The patterns the factory attaches to every platform it
 builds (DataOps, FinOps, MLOps, SecOps), and the runs that build them, are in
 `02_Platform_Patterns.md`. How the owner and the agents plan, inspect and improve the work each
-month is in `03_Agentic_Scrum.md`.
+month is in `03_Agentic_Scrum.md`. For OSS project onboarding and delivery evidence, see the
+[OSS Sub-Factory Delivery Baseline](04_OSS_Sub_Factory_Delivery_Baseline.md).
 
 ---
 
