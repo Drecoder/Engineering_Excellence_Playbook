@@ -55,12 +55,18 @@ How services are shaped (rationale in `02_BackendZone/05_Application_Architectur
 - **Start as a modular monolith.** Split a module into its own service only for a measured reason
   (independent scaling, failure isolation, ownership, a different runtime or security boundary),
   recorded in the change that splits it.
-- **Each module has one cohesive responsibility and a clear boundary.** A module that mixes
-  responsibilities makes every change to one of them re-verify all of them, mutation testing
-  included. Split it along its responsibilities when the evidence shows that cost (no size
-  threshold), as pure structural moves in their own pull requests, separate from behavioural
-  changes and each independently verified (`00_UniversalStandards/06_Module_Refactor_Framework.md`;
-  [EEP #155](https://github.com/Drecoder/Engineering_Excellence_Playbook/issues/155)).
+- **Module cohesion and separation of concerns.** Each module has a cohesive responsibility, a
+  clearly defined boundary and explicit dependencies. Related behaviour stays together; unrelated
+  responsibilities are separated, so each part can be understood, tested, reviewed, maintained and
+  changed independently. Boundaries follow responsibility and behaviour, never file length,
+  mutation counts or CI cost, and a split adds no abstraction its responsibilities do not need.
+  Refactoring an existing module preserves its observable behaviour and contracts, in incremental
+  structural pull requests that are independently verified and kept apart from functional changes
+  (`00_UniversalStandards/06_Module_Refactor_Framework.md`). Smaller mutation scope, smaller change
+  impact and steadier CI time are expected consequences of sound modular design, not the criteria
+  that justify it. This applies within the modular monolith and never by itself makes a module a
+  separately deployed service
+  ([EEP #155](https://github.com/Drecoder/Engineering_Excellence_Playbook/issues/155)).
 - **Each service owns its data.** No other service reads or writes its store; data crosses
   boundaries only through versioned APIs or events.
 - **No network call inside a database transaction.** Connection pools are sized with Little's Law
