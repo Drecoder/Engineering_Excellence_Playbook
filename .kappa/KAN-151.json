@@ -1,0 +1,130 @@
+{
+  "schema_version": "kappa_learning.v1",
+  "agent": "builder",
+  "work": {
+    "ticket": "KAN-151",
+    "repository": "Drecoder/Engineering_Excellence_Playbook",
+    "problem": "Add one shared skill for dispositioning blockers and continuing eligible work under existing governance."
+  },
+  "kappa": {
+    "status": "consulted",
+    "register_sha256": "6b541ac6ab8e883052eaa296c68520f37bcd1d5eadb6c62ed4ae02f7ce1035a8",
+    "journal_sha256": "3b3ce7a7bf36af507ecc7ebe2c103aaf7d3aa0529231da039bf88f27d5400d0f"
+  },
+  "query": {
+    "component": "playbook",
+    "rule_ids": [
+      "AGENTS.md#Reuse Rules",
+      "AGENTS.md#Work Tracking Rules"
+    ],
+    "fingerprints": []
+  },
+  "result": "matches",
+  "classification": "related",
+  "findings": [
+    {
+      "id": "F-0014",
+      "reason": "The proposal leaves authoritative journal history untouched.",
+      "applies": false,
+      "relation": "not_applicable",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0019",
+      "reason": "Preserve attribution and distinguish a blocked attempt from verified delivery.",
+      "applies": true,
+      "relation": "related",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0022",
+      "reason": "Use existing authorized ticket transitions without adding tracker automation.",
+      "applies": false,
+      "relation": "not_applicable",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0029",
+      "reason": "The skill changes no Builder request or pricing contract.",
+      "applies": false,
+      "relation": "not_applicable",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0030",
+      "reason": "Reconcile qualifying findings in the authoritative register and retain closure evidence.",
+      "applies": true,
+      "relation": "related",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0035",
+      "reason": "Skill adoption retains independent exact-head verification and reviewed environment pins.",
+      "applies": true,
+      "relation": "related",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0037",
+      "reason": "Carry links and revision evidence into the authorized handoff.",
+      "applies": true,
+      "relation": "related",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0046",
+      "reason": "Preserve change authorship and use the approved publication route.",
+      "applies": true,
+      "relation": "related",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0047",
+      "reason": "Continue to apply the published approval and promotion requirements.",
+      "applies": true,
+      "relation": "related",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0060",
+      "reason": "The document does not change published governance or cloud controls.",
+      "applies": false,
+      "relation": "not_applicable",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0099",
+      "reason": "Create no duplicate record and preserve the authority of existing board transitions.",
+      "applies": true,
+      "relation": "related",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0124",
+      "reason": "Use the published review route and preserve human merge authority.",
+      "applies": true,
+      "relation": "related",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0129",
+      "reason": "The baseline links canonical skills and avoids distributing project-specific copies.",
+      "applies": true,
+      "relation": "related",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0143",
+      "reason": "The skill uses recorded limits and adds no metric or telemetry contract.",
+      "applies": true,
+      "relation": "related",
+      "reuses_correction": false
+    }
+  ],
+  "lessons": [
+    "Reuse canonical selection, CAPA, work-tracking and handoff procedures."
+  ],
+  "uncertainty": [
+    "Independent CI and approved QA observation are pending."
+  ]
+}
