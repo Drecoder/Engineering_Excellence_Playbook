@@ -73,6 +73,10 @@ Publish through the existing shared operation only when the environment bindings
 
 Validate the first approved reporting destination before enabling another. Each destination requires its own authorized identity, path and evidence checks.
 
+## Content evaluation at report completion
+
+When an operational report or meaningful stage completes, invoke the approved [Article and Carousel Creation](../article-and-carousel-creation/SKILL.md) skill to evaluate it. Load it at the environment pin and use the report and artifact permissions already in force. Run this after the report is available and independently of publication. Use the same hook for existing and future report producers. Skip generated content artifacts to prevent recursion. Unavailable pins, unsuitable subjects or content failures leave engineering, CAPA, handoff and publication results intact. Record skips or material blockers through the existing authorized route.
+
 ## Context Acquisition
 
 1. If the environment authorizes a provider, start with one bounded retrieval for the task, ticket, incident, component or handoff. Discover relevant relationships and source revisions without requiring known finding IDs. Retrieve only context that bears on the task.
