@@ -62,6 +62,19 @@ and change things only through DEV (`01_Software_Factory.md` §5).
 
 ---
 
+### Daily Scrum execution contract
+
+Apply to the parent Factory and each sub-factory, regardless of agent. Load the approved environment pin through [Skill Application](../06_AgentZone/skills/skill-application/SKILL.md). Environment bindings and the authorized operating procedure own schedules, connectors, permissions, record locations, and the reporting mechanics.
+
+1. **Engineering Intelligence.** Reconcile operational scans, work records, exact-revision verification, handoffs, and CAPA evidence. Apply Fowler's Technical Debt Quadrant only when the decision context is supported. Assess principal and interest separately and surface missing estimates. Record every processed opportunity, including unsuccessful investigations. Capture the repository and issue, problem, investigation, evidence, proposed solution or its absence, blocker, applicable CAPA reference, resume condition, disposition, and next eligible opportunity. Distinguish a complete empty scan, no viable solution, blocked execution, and successful verification of a stated scope. A report can be complete with zero pull requests.
+2. **Product Owner Intelligence.** Use [Product Owner Reasoning Drill](../06_AgentZone/skills/product-owner-reasoning-drill/SKILL.md) to apply MoSCoW for the named timebox and RICE only when inputs are evidenced. Preserve dependencies, deadlines and authorized WIP.
+3. **Owner decisions.** Use the drill's decision mode. Ask only material questions, one at a time, and retain the final answers and unresolved decisions.
+4. **Prioritized actions.** Consolidate the evidence and Owner decisions into the existing to-do list, including ownership, dependencies, and authorization. Report pending or blocked actions without executing them.
+
+Use the pinned [Blocker Disposition and Continuation skill](../06_AgentZone/skills/blocker-disposition-and-continuation/SKILL.md) where available. Execution handles a qualifying blocker at the affected stage. Daily Scrum consumes that disposition and reconciles unresolved or missed ones within its existing authority. Reuse [CAPA Exception Handling](../06_AgentZone/skills/capa-exception-handling/SKILL.md) for qualifying failures or near misses. A report grants no execution, publication, or tracker authority.
+
+---
+
 ## 4️⃣ Continuous Improvement and Shared Intelligence
 
 - **CAPA is the corrective memory.** Every finding is journaled, ranked and tracked to closure in
@@ -94,12 +107,15 @@ and change things only through DEV (`01_Software_Factory.md` §5).
 | The CAPA journal and register | Implemented |
 | Shared handoffs between the agents | Implemented |
 | Agents opening pull requests under their own GitHub App identity | Implemented and verified |
-| The daily reconciliation task | Implemented; the Daily Scrum session and its records are proposed until demonstrated (KAN-94) |
+| Daily reconciliation task | Implemented (KAN-94). |
+| Four-stage Daily Scrum and its records | Demonstrated in interactive QA. The reviewed record and independent verification evidence are retained in the authorized shared-intelligence store. |
+| Structured OSS opportunity dispositions | Documented in the operating procedure. The procedure change passed independent CI. Normal-run behavior with the updated format remains pending observation. |
+| Blocker-aware continuation | The shared skill is active in QA. Interactive continuation has been observed. Unattended invocation and scheduled Daily Scrum reconciliation remain unverified. |
 | Monthly Planning, Review and Retrospective records | Proposed; first Sprint December 2026 |
 | A dedicated Scrum calendar | Proposed; not connected |
 | Environment enforcement by Genesis | Proposed (§5 of `01_Software_Factory.md`) |
 
-Results are added here only after a Sprint Review, and only with their evidence.
+Sprint results are added after a Sprint Review with supporting evidence. Capability status updates cite the level of evidence actually achieved.
 
 ---
 
