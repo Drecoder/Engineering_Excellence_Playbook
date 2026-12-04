@@ -9,6 +9,8 @@ Use authorized shared context (through your context provider where one is config
 
 ## Before opening or correcting a PR
 
+Apply [Merge review and authorization](../../../00_UniversalStandards/08_Governance_Guardrails.md#merge-review-and-authorization). Record the lane and justification, exact PR head, affected work package, material dependencies, evidence maturity, and approval or blocker. Separate the implementer's assessment from independent evidence and reassess when the head or material dependencies change. A report-only PR has its own eligibility, independent of the risk and merge authority of the implementation it assesses.
+
 Search the target repository for open and recently closed PRs by ticket, branch, and scope. Check the existing PR's diff and history. Default to updating the same PR when the branch can carry the correction. Diagnose failed checks and rerun the existing independent CI on the corrected head.
 
 Replace a PR only when its existing branch cannot carry the authorized correction or a documented workflow requirement requires a fresh branch. Record why, link the original and replacement in both directions, and carry forward relevant review, CI evidence, and unresolved decisions. Resolve the obsolete PR under existing authorization. If closing it needs owner action, leave it open, mark it superseded in the handoff, and record the action needed.

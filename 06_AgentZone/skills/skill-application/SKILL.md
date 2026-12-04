@@ -44,6 +44,35 @@ A binding may add environment-specific requirements; it never weakens a skill. T
 7. **Validate:** check adherence before delivery. An agent's self-check is a claim, not independent evidence. Existing CI gates and the owner-controlled merge stay mandatory. Review by another agent is advisory by default. It blocks only when existing authoritative governance explicitly requires it, or when an unresolved material discrepancy prevents approval. Existing requirements for shared contracts, protected changes and risk escalation are unchanged. Unless a cross-agent review is mandatory, describe a PR as "ready for owner review after required checks", and share review findings through the handoff and the findings record.
 8. **Feedback:** preserve material findings through the existing shared context (the handoff store, and the findings record for findings), and route a material deviation through your existing corrective-action procedure.
 
+## Merge assessment
+
+Use [Merge review and authorization](../../../00_UniversalStandards/08_Governance_Guardrails.md#merge-review-and-authorization) through PR Hygiene. Explicitly invoke the pinned [upstream Blast Radius skill](../blast-radius/SKILL.md) for behavioral, contract, infrastructure, IAM, security boundary, executable instruction, governance behavior, and mixed changes. For dependency changes, invoke it when compatibility and executable evidence leave material safety assumptions unresolved. Use deterministic scope checks for eligible report-only and ordinary non-behavioral changes. Record the invocation decision and evidence. Preserve upstream frontmatter and output. If companion capabilities are unavailable or unapproved, record the gap and preserve human review.
+
+## Operational report publication
+
+When a skill finishes an operational report or a completed report stage that the environment authorizes for persistent publication, invoke the shared publication operation. The environment bindings supply the approved reporting identity, destination repository and branch, permitted paths, record identity, and publication authority. A skill that only reports in chat or prepares evidence inherits that scope. Missing or conflicting authorization leaves the report pending.
+
+1. Validate identity, destination, exact revision, and the complete diff against the approved scope. A reporting-only exception accepts only new records under the approved paths. Corrections and interrupted sessions append or resume under the destination's existing identity policy.
+2. Use the existing governed PR route and independent CI. Preserve human review and merge where required. Where the Owner has approved and activated a reporting-only exception, merge only the exact validated head after all required checks pass and repository protections allow it. An updated head needs fresh validation. Mixed changes and unverified checks remain pending.
+3. Read the records back from the destination branch and verify their content and provenance. Record the submitted SHA, CI run, PR, and destination commit. A merge records persistence. Independently verified claims, Owner decisions, and authority to execute each require their own evidence.
+4. If publication fails, preserve completed work in the authorized location and report the specific blocker. Invoke CAPA Exception Handling for a qualifying failure. Keep pending decisions and incomplete stages available to the next session. Use the same identity on retry to prevent duplicate records or PRs.
+
+Report-producing skills define their report content and call this procedure through Skill Application. Environment-specific schedules, connectors, destinations and rollout rules stay in the bindings.
+
+### CAPA report eligibility
+
+Reuse CAPA Exception Handling, authorized intake and existing projections. Before publication, reconcile the owning finding, affected control, component and fingerprint against the register, journal, evidence and work tracker. Reuse the existing finding for matching evidence and carry incomplete deduplication as pending. Never invent an ID, duplicate an intake, or publish private evidence to a public destination.
+
+After an environment explicitly enables CAPA report publication, eligible projections may record new findings, append supporting evidence and root-cause analysis, and record proposed corrective and preventive actions. Cite source revisions and independent evidence where available. Mark hypotheses and proposals as such. Use the existing append-only journal and evidence rules and the approved register projection contract. A new register entry is eligible only as the authorized projection of intake. Updates to status, risk acceptance, closure, deadlines or execution authority stay on the human approval route. A merge records the CAPA report and grants no authority to execute its proposals. Code, policy, permissions and governance changes retain normal approval.
+
+### Blast Radius report eligibility
+
+Register the pinned upstream Blast Radius skill as a report producer. Preserve its report body and headings unchanged. Record the assessed repository, PR link, full submitted SHA and supporting verification links in the publication PR or authorized record metadata outside the upstream report body. Preserve the evidence maturity and unresolved assumptions as reported. If the assessed head changes, keep the prior report as historical evidence and append a new assessment where required.
+
+Publish through the existing shared operation only when the environment bindings authorize the destination and a deterministic Green Lane control covers the report path. A report can be eligible for automatic persistence even when it records significant risks or unproven assumptions. Its report-only PR does not invoke Blast Radius. A mixed PR follows the behavioral change's assessment route. The report merge evidences persistence only. The assessed PR keeps its own review lane, independent verification, and merge authorization.
+
+Validate the first approved reporting destination before enabling another. Each destination requires its own authorized identity, path and evidence checks.
+
 ## Context Acquisition
 
 1. If the environment authorizes a provider, start with one bounded retrieval for the task, ticket, incident, component or handoff. Discover relevant relationships and source revisions without requiring known finding IDs. Retrieve only context that bears on the task.

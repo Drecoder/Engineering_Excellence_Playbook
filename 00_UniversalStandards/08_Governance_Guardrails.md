@@ -10,6 +10,22 @@ machine-readable baseline is `schemas/governance_baseline.v1.json`.
 
 ---
 
+## Merge review and authorization
+
+Assess blast radius, behavioral complexity, potential damage, reversibility, and uncertainty separately for each PR and its complete work package. Reassess when the submitted head or a material dependency changes. Keep implementation claims separate from independent evidence. All lanes retain applicable independent checks and repository protections.
+
+| Lane | Review and authorization |
+| --- | --- |
+| Green | Automatic merge only for explicitly authorized low-risk scope. Deterministic controls verify eligible reports, ordinary documentation, and dependency changes. Material behavioral safety assumptions require Level 4 executable evidence or higher on the upstream Blast Radius evidence ladder. Unknown risk is ineligible. |
+| Yellow | Human PR review for bounded behavioral changes, including features, fixes, refactors, and material compatibility concerns. |
+| Red | Human specification, plan, and PR review for changes to governance, IAM, security boundaries, production infrastructure, merge controls, or changes with significant damage, irreversible effects, or unresolved material uncertainty. |
+
+Use Skill Application for invocation and publication and PR Hygiene for evidence and merge readiness. Green Lane only operates within Genesis authorization and the Owner-approved environment bindings. Report-only persistence is independent of the assessed implementation's lane. Dependabot eligibility requires verified bot identity, authorized dependency paths, compatibility and existing security, licensing and supply-chain checks on the exact head. Version numbers alone establish no safety.
+
+KAN-94 is the first reporting pilot. Verify unattended execution and prior-record consumption before expanding authorization by the existing DEV → QA → PROD route. Measure outcomes through existing reporting, CAPA and FinOps, including lane volumes, review time, regressions, CI and model costs. Link evidence and leave unavailable measurements unknown.
+
+The [original Blast Radius skill](https://github.com/cursor/plugins/blob/d7f9a4db02589a37cfc3dabb231ce9375fa9e32f/pstack/skills/blast-radius/SKILL.md) is vendored with its MIT notice from PStack v0.9.2, copyright Lauren Tan. The exact skill SHA-256 is `b060df3ca85803eabbce9fab53f5cc024ca8d784bdde5513c1c1a784947523f8`. Companion compatibility and explicit invocation require QA evidence before activation.
+
 ## 1️⃣ Where Governance Sits
 
 ```text
