@@ -48,9 +48,15 @@ A binding may add environment-specific requirements; it never weakens a skill. T
 
 Use [Merge review and authorization](../../../00_UniversalStandards/08_Governance_Guardrails.md#merge-review-and-authorization) through PR Hygiene. Explicitly invoke the pinned [upstream Blast Radius skill](../blast-radius/SKILL.md) for behavioral, contract, infrastructure, IAM, security boundary, executable instruction, governance behavior, and mixed changes. For dependency changes, invoke it when compatibility and executable evidence leave material safety assumptions unresolved. Use deterministic scope checks for eligible report-only and ordinary non-behavioral changes. Record the invocation decision and evidence. Preserve upstream frontmatter and output. If companion capabilities are unavailable or unapproved, record the gap and preserve human review.
 
+## Session Closure
+
+Select [Session Closure](../session-closure/SKILL.md) at the approved environment pin for an explicit `/session-closure`, an Owner-directed end, or an authorized session boundary. A pending required Owner answer leaves the checkpoint pending and blocks the validated closing handoff.
+
+In environments whose bindings authorize direct local Shared Intelligence, the report-completion operation saves informational outputs there and verifies independent read-back before claiming persistence. Preserve record identity and prior records. A missing destination or failed write stays pending through the existing blocker route. Use no Git fallback for these reports. Governance, engineering changes and register updates keep their existing approval routes.
+
 ## Operational report publication
 
-When a skill finishes an operational report or a completed report stage that the environment authorizes for persistent publication, invoke the shared publication operation. The environment bindings supply the approved reporting identity, destination repository and branch, permitted paths, record identity, and publication authority. A skill that only reports in chat or prepares evidence inherits that scope. Missing or conflicting authorization leaves the report pending.
+When a skill finishes an operational report or a completed report stage, use its authorized report-completion route. The Git procedure below applies only where the environment explicitly authorizes Git publication for that record. The environment bindings supply the approved reporting identity, destination repository and branch, permitted paths, record identity, and publication authority. A skill that only reports in chat or prepares evidence inherits that scope. Missing or conflicting authorization leaves the report pending.
 
 1. Validate identity, destination, exact revision, and the complete diff against the approved scope. A reporting-only exception accepts only new records under the approved paths. Corrections and interrupted sessions append or resume under the destination's existing identity policy.
 2. Use the existing governed PR route and independent CI. Preserve human review and merge where required. Where the Owner has approved and activated a reporting-only exception, merge only the exact validated head after all required checks pass and repository protections allow it. An updated head needs fresh validation. Mixed changes and unverified checks remain pending.
