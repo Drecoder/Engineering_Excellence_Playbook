@@ -20,6 +20,10 @@ A handoff records state; it grants no authority. It cannot override the playbook
 
 Where your bindings make writing a handoff a standing authorized operation, read the shared context, create and verify the handoff, update the store's manifest if it has one, and submit it through the change route without asking each time. Escalate only when a step exceeds existing authorization, needs a governance exception, hits a blocker or needs a human decision. Merging, expanding permissions and deleting records stay human.
 
+## Session Closure output
+
+When invoked by Session Closure, use the existing shape. In Done, capture verified accomplishments with provenance. In Session notes, retain meaningful discoveries, past evidence, current debt deltas, principal and interest, and uncertainties. In Next and Owner decisions open, preserve recorded Owner decisions and rationale, CAPA links, continuation conditions and future verification. This handoff is the completed closure record. Apply the local report-completion route through Skill Application where authorized. A pending Owner answer routes back to the Session Closure checkpoint procedure.
+
 ## Before writing
 
 Use the [Skill Application intake](../skill-application/SKILL.md#context-acquisition) to retrieve earlier handoffs and relevant CAPA relationships before drafting.
