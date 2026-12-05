@@ -12,6 +12,7 @@ The one procedure for using the playbook's shared agent skills. It adds no autho
 | Applies | Skill |
 | --- | --- |
 | Every task, throughout | [Prevent Drift](../prevent-drift/SKILL.md), [Communication Efficiency](../communication-efficiency/SKILL.md) |
+| Before implementation in the parent Factory or any sub-factory | [Work Scope Confirmation](../work-scope-confirmation/SKILL.md) |
 | When active work cannot proceed or reaches an approved execution limit | [Blocker Disposition and Continuation](../blocker-disposition-and-continuation/SKILL.md) |
 | When its description matches the task | [Session Handoff](../session-handoff/SKILL.md), [PR Hygiene](../pr-hygiene/SKILL.md), [Documentation Reconciliation](../documentation-reconciliation/SKILL.md), [Owner Summary](../owner-summary/SKILL.md), [Product Owner Reasoning Drill](../product-owner-reasoning-drill/SKILL.md), [OSS Contribution Discovery](../oss-contribution-discovery/SKILL.md) |
 
