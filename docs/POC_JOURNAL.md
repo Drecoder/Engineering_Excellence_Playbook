@@ -2257,3 +2257,187 @@ Status: open.
     application requirement
   - KAN-71 (scope narrowed 2026-12-02)
 - **Status:** open.
+
+## 2026-12-02: Mutation testing of a factory-orchestrator pull request cannot finish inside the CRAP job: every mutant reruns 21 isolated test processes
+
+- **Rule:** Mutation score is tracked for every changed module and evaluated by the Policy Engine;
+  every job is bounded by `timeout-minutes`; compute is spent in proportion to the work (AGENTS.md
+  Test Quality, CI and Agent Rules).
+- **Problem:** On factory-orchestrator #14 (head 65a2157), the CRAP (Policy Engine) job hit its
+  90-minute timeout and was cancelled, so the Gates verdict failed with no mutation evidence. The
+  gate mutates the changed files twice: once on the head (485 mutants, 49 min 20 s) and once on the
+  merge base (480 mutants, cancelled after 39 min). The separate Mutation job would then run the
+  head a third time. With `testRunner: command` and `coverageAnalysis: off`, every mutant runs the
+  whole `npm test`. Its `node --test` starts a separate process for each of the 21 test files, and
+  each one pays for Node startup, TypeScript stripping and imports (about 12 s per mutant per
+  process in CI). The 195 tests themselves take under 0.5 s. The control failed closed: nothing
+  passed falsely, but G1 item KAN-14 cannot produce mutation evidence for any change to
+  `src/orchestrator.ts` (359 mutants).
+- **Detection:** A control: the job timeout cancelled the CRAP job (run 46365950291). Diagnosed by
+  the agent on 2026-12-02 from the job log and local measurement.
+- **Root cause:** Verified locally (Node 22.23.5, Stryker 10.1.1, `src/dynamo-lease-table.ts`, 123
+  mutants, concurrency 2): `npm test` takes 6.1 s, of which test execution is 0.49 s. With
+  `--experimental-test-isolation=none` the same 195 tests pass in 0.66 s with coverage. Mutation
+  takes 8 min 53 s with `npm test` and 55 s in-process, with identical results (122 killed in both,
+  0 differences). Contributing: the gate runs mutation up to three times per pull request, and
+  `src/orchestrator.ts` concentrates 359 mutants and several responsibilities.
+- **Correction:** DRAFT, owner decision: run the orchestrator's tests in one process (a repository
+  change that keeps every test and the mutation threshold), after checking that line coverage is
+  measured the same way (1868 of 1870 lines in-process vs 1870 isolated, to be explained before
+  adoption). Optionally split `src/orchestrator.ts` along its responsibilities (lease fence, budget,
+  dispatch, CI results).
+- **Preventive action:** DRAFT: evaluate per-test coverage analysis (a Stryker runner that supports
+  it) and remove the duplicate head mutation run in the shared gate, each as its own owner-reviewed
+  gate change with self-tests.
+- **Verification (DRAFT):** The CRAP and Mutation jobs on a pull request that changes
+  `src/orchestrator.ts` complete within their existing timeouts, with a mutation score at or above
+  the 0.74 floor and the same killed set as the isolated run.
+- **Evidence:**
+  [Drecoder/Engineering_Excellence_Playbook#155](https://github.com/Drecoder/Engineering_Excellence_Playbook/issues/155)
+  (the finding); -
+  https://github.com/Drecoder/factory-orchestrator/actions/runs/46365950291/job/141671630824 (Done
+  in 49 minutes and 20 seconds for 485 mutants; base run cancelled at the 90-minute timeout)
+  - factory-orchestrator 65a2157: `package.json` test script; `src/orchestrator.ts` (517 lines)
+  - sovereign-vpc-gcp d1857be `gates.yml`: CRAP job `timeout-minutes: 90`; Stryker config
+    `testRunner: command`, `coverageAnalysis: off`
+  - Local measurement, 2026-12-02 (agent claim, not CI evidence): the timings and identical killed
+    sets above
+- **Status:** open.
+
+## 2026-12-02: The pinned AWS Lambda Node.js 22 base image ships cross-spawn 7.0.6 (CVE-2026-137199, critical), and the current upstream image still does
+
+- **Rule:** Scanners block on CRITICAL or CISA KEV; an image finding is fixed at its source, never
+  excepted; base images are pinned by digest and repinned through reviewed pull requests (AGENTS.md
+  Supply Chain, Container and Security Rules).
+- **Problem:** The factory-orchestrator image scan blocks on `cross-spawn@7.0.6`, CVE-2026-137199
+  (CRITICAL). The package is not in the repository's lockfile; it ships inside the base image. It
+  appeared on the pinned image (`public.ecr.aws/lambda/nodejs:22@sha256:d4d50c79…`) in
+  factory-orchestrator #16, and remains in the current upstream image (`@sha256:b0fa88af…`, resolved
+  by the owner 2026-12-02) in #17. Every orchestrator pull request is blocked from merging, so G1
+  item KAN-14 cannot deliver. Nothing is deployed: the orchestrator has no production runtime yet.
+- **Detection:** A control: the central gates' image scan (Trivy, CRITICAL or KEV blocks),
+  factory-orchestrator #16 and #17.
+- **Root cause:** DRAFT: a newly published CVE in a package bundled with the AWS base image, most
+  likely npm's own dependency (location in the image not yet confirmed). No patched upstream image
+  yet. Contributing: the repository has no Dependabot configuration for its Docker base image, so
+  new upstream builds are not proposed automatically.
+- **Correction:** DRAFT, owner decision: (a) wait for AWS to publish a patched `lambda/nodejs:22`
+  build and repin through #17; or (b) if the package belongs to npm, which the runtime stage does
+  not need, remove it from the runtime stage at source (an image-minimisation change,
+  owner-reviewed), keeping npm in the build and test stages. No exception in either case.
+- **Preventive action:** DRAFT: a Dependabot `docker` entry for the Dockerfile, so upstream
+  base-image rebuilds open pull requests that run every gate.
+- **Verification (DRAFT):** The image scan of a factory-orchestrator pull request reports no
+  CRITICAL or KEV finding on its exact head, and main is repinned through a merged, gated pull
+  request.
+- **Evidence:**
+  [Drecoder/Engineering_Excellence_Playbook#157](https://github.com/Drecoder/Engineering_Excellence_Playbook/issues/157)
+  (the finding); -
+  https://github.com/Drecoder/factory-orchestrator/actions/runs/47005536071/job/143909546546 (#16,
+  pinned digest d4d50c79…: 1 blocking, cross-spawn@7.0.6)
+  - https://github.com/Drecoder/factory-orchestrator/actions/runs/47006911087/job/143914390216 (#17,
+    current digest b0fa88af…: 1 blocking, cross-spawn@7.0.6)
+  - factory-orchestrator `Dockerfile` (base stage) and `package-lock.json` (no cross-spawn)
+- **Status:** open.
+
+## 2026-12-02: The mutation and CRAP gates skip a pull request that changes only tests, so a test change is never measured for the detection it adds or removes
+
+- **Rule:** "No existing function's CRAP, and no module's mutation score … gets worse than its
+  baseline" (AGENTS.md Test Quality Rules, Ratchet the past). A passing suite counts only if its
+  tests could fail.
+- **Problem:** factory-orchestrator #19 changes only `test/contract/fence.test.ts`. It adds four
+  tests that kill seven surviving mutants in `src/orchestrator.ts`. Neither gate measured that
+  change:
+  - The Mutation job printed "No changed file inside mutation.paths; nothing to mutate on this pull
+    request."
+  - The CRAP job printed "No changed TypeScript/JavaScript source; nothing for the CRAP gate to
+    decide."
+  The ratchet works in one direction only. A pull request that deletes or weakens tests, the fence
+  tests included, lowers a module's mutation score and coverage with no gate measuring it. The
+  caller runs on `pull_request` only, so no later run on `main` catches it either. The only
+  remaining control is the code-owner review of the diff.
+- **Detection:** A person, not a control. While collecting evidence for #19, the agent read the job
+  logs to report the remaining survivors and found that no mutation measurement had run. No alert or
+  signal reports the skip as missing evidence.
+- **Root cause:** In sovereign-vpc-gcp `gates.yml` at 6d595f1, the two gates select files
+  differently:
+  - The Mutation job builds its file list from changed files inside `mutation.paths` (lines
+    1144–1155). Those paths list source files only.
+  - The CRAP job's `src_filter` (line 661) drops test files, then exits when no source file changed
+    (lines 662–665).
+  Both gates key on changed source files, but the measurement depends on the source *and* its tests.
+  Tests changing is a change to what the measurement depends on.
+- **Correction (DRAFT):** DRAFT, owner decision (shared-gate change, not made): when a pull request
+  changes test files, run mutation for the `mutation.paths` modules those tests exercise (or all of
+  them, if the mapping is not known), on head and merge base, and apply the same ratchet.
+- **Preventive action (DRAFT):** DRAFT:
+  - A gate self-test fixture in `tests/gates/` with a test-only change that deletes a killing test.
+    It is designed to fail: the gate must report the mutation score dropping.
+  - A skip that leaves the ratchet unchecked is reported as missing evidence in the Gates verdict,
+    never as "nothing to decide".
+- **Verification:** On a fixture pull request that removes a test killing a mutant, the Gates
+  verdict fails with the module's mutation score below its baseline. On one that adds a killing
+  test, the score is reported and rises.
+- **Evidence:**
+  [Drecoder/Engineering_Excellence_Playbook#158](https://github.com/Drecoder/Engineering_Excellence_Playbook/issues/158)
+  (the finding); - factory-orchestrator #19 at 8eaa0c0: Mutation job
+  https://github.com/Drecoder/factory-orchestrator/actions/runs/47012102539/job/143932526741 and
+  CRAP job
+  https://github.com/Drecoder/factory-orchestrator/actions/runs/47012102539/job/143932372278 (both
+  skipped with the messages above).
+  - sovereign-vpc-gcp 6d595f1 `.github/workflows/gates.yml` lines 661–665 and 1144–1155.
+  - factory-orchestrator `.github/workflows/gates.yml`: triggers on `pull_request` only.
+  - The seven mutants on #19 were shown killed by hand-applying each one locally. This is an agent
+    claim, not CI evidence.
+- **Status:** open.
+
+## 2026-12-03: QP-021 blocks a change that removes an already-killed mutant, because it ratchets the mutation score ratio rather than detection
+
+- **Rule:** "No existing function's CRAP, and no module's mutation score … gets worse than its
+  baseline" (AGENTS.md Test Quality Rules). The Policy Engine applies it as QP-021: a module's
+  mutation score does not fall below its baseline. It also says "Counts, never ratios"
+  (17_Quality_Policy_Engine.md).
+- **Problem:** factory-orchestrator #20 (head 7336fa0) replaces the literal `jiraWriteTimeoutMs: 10
+  * 1000` in `src/orchestrator.ts` with a shared constant, `JIRA_WRITE_TIMEOUT_MS`, imported from
+  `src/ports.ts`. The literal produced one ArithmeticOperator mutant (`10 / 1000`), which the tests
+  killed. The identifier produces none.
+  - Base: 328 of 359 detected (0.9136).
+  - Head: 327 of 358 detected (0.9134).
+  - The surviving set is identical: no mutant newly survives and none was lost to a weaker test.
+  QP-021 compares the two ratios and blocks, so the CRAP gate and the Gates verdict fail on a change
+  that leaves detection exactly as it was.
+  Any change that removes killed mutants (deleting dead code, replacing a literal with a named
+  constant, simplifying an expression) can fail the ratchet the same way. That turns the rule
+  against the refactorings the playbook asks for (module cohesion, DRY). It fails closed: nothing
+  passes falsely. But it blocks correct work, on the G1 critical path.
+- **Detection:** A person, not a control. The CRAP gate reported "QP-021 src/orchestrator.ts:
+  mutation score fell below the baseline (value 0.9134)". The agent ran Stryker 10.1.1 locally on
+  `src/orchestrator.ts` at base 57b4901 and head 7336fa0, with the same tests in single-process
+  mode, and compared every mutant by mutator, line and status.
+- **Root cause:** QP-021 ratchets a ratio. A ratio falls when a killed mutant disappears, even
+  though no detection is lost. The rule's intent, that no change weakens what the tests detect, is a
+  property of the survivors and not of the ratio.
+- **Correction (DRAFT):** DRAFT, owner decision (a policy change: a new rule-set version, never an
+  edit). Ratchet detection instead of the ratio. For example, block when the head has a surviving
+  mutant whose fingerprint (mutator, replacement, normalized source) was killed at the base, or when
+  survivors on unchanged code increase. Keep the floor (QP-020-style) as a ratio.
+- **Preventive action (DRAFT):** DRAFT: a conformance vector in
+  `schemas/examples/policy_engine/vectors.json` in which a killed mutant is removed and the
+  survivors are unchanged. It is designed to PASS, and a paired vector in which one new survivor
+  appears is designed to BLOCK.
+- **Verification:** Both vectors pass in the reference engine and in the policy-engine service.
+  factory-orchestrator #20, or its successor, passes the CRAP gate with no change to tests or
+  thresholds.
+- **Evidence:**
+  [Drecoder/Engineering_Excellence_Playbook#159](https://github.com/Drecoder/Engineering_Excellence_Playbook/issues/159)
+  (the finding); - CRAP job:
+  https://github.com/Drecoder/factory-orchestrator/actions/runs/47013636699/job/143937612376
+  (Decision: BLOCK, QP-021, value 0.9134).
+  - Gates verdict:
+    https://github.com/Drecoder/factory-orchestrator/actions/runs/47013636699/job/143941923389.
+  - The local per-mutant comparison: the only difference is `('ArithmeticOperator',
+    'jiraWriteTimeoutMs: 10 * 1000,', '10 / 1000', 'Killed')`, present at the base and absent at the
+    head. This is an agent claim, not CI evidence.
+  - `00_UniversalStandards/17_Quality_Policy_Engine.md` line 124 (QP-021) and line 62 ("Counts,
+    never ratios").
+- **Status:** open.
