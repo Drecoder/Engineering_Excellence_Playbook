@@ -1,0 +1,131 @@
+{
+  "schema_version": "kappa_learning.v1",
+  "agent": "builder",
+  "work": {
+    "ticket": "KAN-158",
+    "repository": "Drecoder/Engineering_Excellence_Playbook",
+    "problem": "Extend the existing repository onboarding standard and test fail-closed onboarding evidence."
+  },
+  "kappa": {
+    "status": "consulted",
+    "register_sha256": "6b541ac6ab8e883052eaa296c68520f37bcd1d5eadb6c62ed4ae02f7ce1035a8",
+    "journal_sha256": "3b3ce7a7bf36af507ecc7ebe2c103aaf7d3aa0529231da039bf88f27d5400d0f"
+  },
+  "query": {
+    "component": "playbook",
+    "rule_ids": [
+      "AGENTS.md#Agent Rules"
+    ],
+    "fingerprints": [
+      "kappa-first"
+    ]
+  },
+  "result": "matches",
+  "classification": "related",
+  "findings": [
+    {
+      "id": "F-0014",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change preserves this finding and its affected control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0019",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change preserves this finding and its affected control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0022",
+      "relation": "related",
+      "applies": true,
+      "reason": "Use the approved ticket and existing delivery route.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0029",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change preserves this finding and its affected control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0030",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change preserves this finding and its affected control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0035",
+      "relation": "related",
+      "applies": true,
+      "reason": "Require independent checks at the exact change revision.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0037",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change preserves this finding and its affected control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0046",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change preserves this finding and its affected control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0047",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change preserves this finding and its affected control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0060",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change preserves this finding and its affected control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0099",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change preserves this finding and its affected control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0124",
+      "relation": "related",
+      "applies": true,
+      "reason": "Require an App-created PR and preserve human merge authority.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0129",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change preserves this finding and its affected control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0143",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change preserves this finding and its affected control.",
+      "reuses_correction": false
+    }
+  ],
+  "lessons": [
+    "Treat initialization and agent delivery as separate checkpoints. Confirm the existing caller and authorization before pushing a package."
+  ],
+  "uncertainty": [
+    "Independent CI and human review remain pending."
+  ]
+}
