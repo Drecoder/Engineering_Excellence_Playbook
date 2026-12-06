@@ -2377,6 +2377,104 @@
       "ticket": "KAN-149",
       "closed": "2026-12-02",
       "verification": "Genesis #20 (merged 2026-12-02 as 7372e70, KAN-149) removed the three empty apps/gcp scaffolds and their test after a consumer check, kept acceptance tests to built modules (AWS and GCP compute plan tests passed, https://github.com/Drecoder/Genesis/actions/runs/46959672719), and the factory-wide rule landed in EEP #153 (5bf118f)."
+    },
+    {
+      "id": "F-0155",
+      "journal": "## 2026-12-02: Mutation testing of a factory-orchestrator pull request cannot finish inside the CRAP job: every mutant reruns 21 isolated test processes",
+      "category": "ci",
+      "severity": "medium",
+      "detected_by": "control",
+      "found": "2026-12-02",
+      "due": "2027-03-02",
+      "status": "open",
+      "refs": {
+        "rule_ids": [
+          "AGENTS.md#Test Quality Rules",
+          "AGENTS.md#CI Rules"
+        ],
+        "components": [
+          "factory-orchestrator",
+          "sovereign-vpc-gcp"
+        ],
+        "fingerprints": [
+          "mutation-per-mutant-process-overhead"
+        ]
+      },
+      "issue": "Drecoder/Engineering_Excellence_Playbook#155",
+      "ticket": "KAN-14"
+    },
+    {
+      "id": "F-0157",
+      "journal": "## 2026-12-02: The pinned AWS Lambda Node.js 22 base image ships cross-spawn 7.0.6 (CVE-2026-137199, critical), and the current upstream image still does",
+      "category": "supply-chain",
+      "severity": "high",
+      "detected_by": "control",
+      "found": "2026-12-02",
+      "due": "2027-01-01",
+      "status": "open",
+      "refs": {
+        "rule_ids": [
+          "AGENTS.md#Supply Chain Rules",
+          "AGENTS.md#Container Rules"
+        ],
+        "components": [
+          "factory-orchestrator"
+        ],
+        "fingerprints": [
+          "critical-cve-in-base-image"
+        ]
+      },
+      "issue": "Drecoder/Engineering_Excellence_Playbook#157",
+      "ticket": "KAN-14"
+    },
+    {
+      "id": "F-0158",
+      "journal": "## 2026-12-02: The mutation and CRAP gates skip a pull request that changes only tests, so a test change is never measured for the detection it adds or removes",
+      "category": "ci",
+      "severity": "medium",
+      "detected_by": "person",
+      "found": "2026-12-02",
+      "due": "2027-03-02",
+      "status": "open",
+      "refs": {
+        "rule_ids": [
+          "AGENTS.md#Test Quality Rules",
+          "AGENTS.md#CI Rules"
+        ],
+        "components": [
+          "sovereign-vpc-gcp",
+          "factory-orchestrator"
+        ],
+        "fingerprints": [
+          "mutation-gate-skips-test-only-change"
+        ]
+      },
+      "issue": "Drecoder/Engineering_Excellence_Playbook#158",
+      "ticket": "KAN-14"
+    },
+    {
+      "id": "F-0159",
+      "journal": "## 2026-12-03: QP-021 blocks a change that removes an already-killed mutant, because it ratchets the mutation score ratio rather than detection",
+      "category": "quality",
+      "severity": "medium",
+      "detected_by": "person",
+      "found": "2026-12-03",
+      "due": "2027-03-03",
+      "status": "open",
+      "refs": {
+        "rule_ids": [
+          "AGENTS.md#Test Quality Rules"
+        ],
+        "components": [
+          "sovereign-vpc-gcp",
+          "factory-orchestrator"
+        ],
+        "fingerprints": [
+          "qp021-ratio-falls-on-removed-killed-mutant"
+        ]
+      },
+      "issue": "Drecoder/Engineering_Excellence_Playbook#159",
+      "ticket": "KAN-14"
     }
   ],
   "controls": [

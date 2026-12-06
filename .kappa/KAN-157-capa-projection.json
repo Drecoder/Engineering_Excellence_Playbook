@@ -1,0 +1,131 @@
+{
+  "schema_version": "kappa_learning.v1",
+  "agent": "builder",
+  "work": {
+    "ticket": "KAN-157",
+    "repository": "Drecoder/Engineering_Excellence_Playbook",
+    "problem": "Project four original CAPA issues through the existing append-only projector to restore the QA promotion gate."
+  },
+  "kappa": {
+    "status": "consulted",
+    "register_sha256": "6b541ac6ab8e883052eaa296c68520f37bcd1d5eadb6c62ed4ae02f7ce1035a8",
+    "journal_sha256": "3b3ce7a7bf36af507ecc7ebe2c103aaf7d3aa0529231da039bf88f27d5400d0f"
+  },
+  "query": {
+    "component": "playbook",
+    "rule_ids": [
+      "AGENTS.md#Agent Rules"
+    ],
+    "fingerprints": [
+      "kappa-first"
+    ]
+  },
+  "result": "matches",
+  "classification": "related",
+  "findings": [
+    {
+      "id": "F-0014",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "The projector appends source records without changing this finding or its control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0019",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "The projector appends source records without changing this finding or its control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0022",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "The projector appends source records without changing this finding or its control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0029",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "The projector appends source records without changing this finding or its control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0030",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "The projector appends source records without changing this finding or its control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0035",
+      "relation": "related",
+      "applies": true,
+      "reason": "Require independent verification before promotion.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0037",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "The projector appends source records without changing this finding or its control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0046",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "The projector appends source records without changing this finding or its control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0047",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "The projector appends source records without changing this finding or its control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0060",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "The projector appends source records without changing this finding or its control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0099",
+      "relation": "related",
+      "applies": true,
+      "reason": "Preserve existing finding and ticket identities when projecting source issues.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0124",
+      "relation": "related",
+      "applies": true,
+      "reason": "Use human review and the approved EEP publication route.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0129",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "The projector appends source records without changing this finding or its control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0143",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "The projector appends source records without changing this finding or its control.",
+      "reuses_correction": false
+    }
+  ],
+  "lessons": [
+    "Use projector output only. Keep the original issue, ticket, dates and prior journal and register history."
+  ],
+  "uncertainty": [
+    "Independent review and merge-revision checks are pending."
+  ]
+}
