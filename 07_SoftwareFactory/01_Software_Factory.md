@@ -88,6 +88,18 @@ from a path which bench they are in.
   them.
 - The playbook's own main checkout stays where it is; only its worktrees live under `playbook/`.
 
+### Repository onboarding
+
+Apply Work Scope Confirmation before repository creation. Search the intended owner for exact and near-identical names, including case and separator variants. Resolve plausible duplicates before creation. Verify canonical name, visibility, purpose and ownership and retain the repository ID.
+
+Before Git initialization, resolve the working directory and its parents, including links and junctions. Require a dedicated directory under the approved bench. Reject the user's home directory, bench root, paths outside the bench and targets inside existing checkouts. Verify the actual working directory and remote before the first commit or push.
+
+Verify bootstrap separately from ordinary delivery. The Owner or existing approved provisioning route seeds the default branch and installs the canonical pinned agent PR caller where applicable. Agents never push directly to main. Confirm Genesis authorization, App access, branch protection and applicable independent CI. A federation rejection blocks delivery at the identity boundary. Keep the prepared branch and route the authorization through Genesis.
+
+Automate authorized lookups, local checks, branch preparation, pushes and evidence retrieval through the existing interfaces. Reserve bootstrap, permission changes and review or merge for the roles authorized by the existing controls. Verify the ticketed agent branch and push, App-authored PR, independent CI at the exact PR head, human merge and default-branch read-back. Store verified identity, local path, revisions, caller pin, authorization, protection, CI and PR links in Shared Intelligence. Record missing controls and the minimum remaining Owner action.
+
+Use the [onboarding reference checks](../tests/contracts/repository_onboarding_reference.py) for local and evidence-contract verification. Verify host and CI attestations from the actual repository.
+
 ## 3️⃣ How the Benches Work Together
 
 A change moves through the factory in this order (`ARCHITECTURE.md` §3 draws it). Today most
