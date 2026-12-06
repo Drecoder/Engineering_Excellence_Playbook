@@ -2466,7 +2466,7 @@
           "AGENTS.md#Test Quality Rules"
         ],
         "components": [
-          "policy-engine",
+          "sovereign-vpc-gcp",
           "factory-orchestrator"
         ],
         "fingerprints": [

@@ -2295,7 +2295,7 @@ Status: open.
 - **Evidence:**
   [Drecoder/Engineering_Excellence_Playbook#155](https://github.com/Drecoder/Engineering_Excellence_Playbook/issues/155)
   (the finding); -
-  https://github.com/Drecoder/factory-orchestrator/actions/runs/46365950291/job/141671630824 (Done
+  <https://github.com/Drecoder/factory-orchestrator/actions/runs/46365950291/job/141671630824> (Done
   in 49 minutes and 20 seconds for 485 mutants; base run cancelled at the 90-minute timeout)
   - factory-orchestrator 65a2157: `package.json` test script; `src/orchestrator.ts` (517 lines)
   - sovereign-vpc-gcp d1857be `gates.yml`: CRAP job `timeout-minutes: 90`; Stryker config
@@ -2333,9 +2333,9 @@ Status: open.
 - **Evidence:**
   [Drecoder/Engineering_Excellence_Playbook#157](https://github.com/Drecoder/Engineering_Excellence_Playbook/issues/157)
   (the finding); -
-  https://github.com/Drecoder/factory-orchestrator/actions/runs/47005536071/job/143909546546 (#16,
+  <https://github.com/Drecoder/factory-orchestrator/actions/runs/47005536071/job/143909546546> (#16,
   pinned digest d4d50c79…: 1 blocking, cross-spawn@7.0.6)
-  - https://github.com/Drecoder/factory-orchestrator/actions/runs/47006911087/job/143914390216 (#17,
+  - <https://github.com/Drecoder/factory-orchestrator/actions/runs/47006911087/job/143914390216> (#17,
     current digest b0fa88af…: 1 blocking, cross-spawn@7.0.6)
   - factory-orchestrator `Dockerfile` (base stage) and `package-lock.json` (no cross-spawn)
 - **Status:** open.
@@ -2381,9 +2381,9 @@ Status: open.
 - **Evidence:**
   [Drecoder/Engineering_Excellence_Playbook#158](https://github.com/Drecoder/Engineering_Excellence_Playbook/issues/158)
   (the finding); - factory-orchestrator #19 at 8eaa0c0: Mutation job
-  https://github.com/Drecoder/factory-orchestrator/actions/runs/47012102539/job/143932526741 and
+  <https://github.com/Drecoder/factory-orchestrator/actions/runs/47012102539/job/143932526741> and
   CRAP job
-  https://github.com/Drecoder/factory-orchestrator/actions/runs/47012102539/job/143932372278 (both
+  <https://github.com/Drecoder/factory-orchestrator/actions/runs/47012102539/job/143932372278> (both
   skipped with the messages above).
   - sovereign-vpc-gcp 6d595f1 `.github/workflows/gates.yml` lines 661–665 and 1144–1155.
   - factory-orchestrator `.github/workflows/gates.yml`: triggers on `pull_request` only.
@@ -2397,8 +2397,7 @@ Status: open.
   baseline" (AGENTS.md Test Quality Rules). The Policy Engine applies it as QP-021: a module's
   mutation score does not fall below its baseline. It also says "Counts, never ratios"
   (17_Quality_Policy_Engine.md).
-- **Problem:** factory-orchestrator #20 (head 7336fa0) replaces the literal `jiraWriteTimeoutMs: 10
-  * 1000` in `src/orchestrator.ts` with a shared constant, `JIRA_WRITE_TIMEOUT_MS`, imported from
+- **Problem:** factory-orchestrator #20 (head 7336fa0) replaces the literal `jiraWriteTimeoutMs: 10 * 1000` in `src/orchestrator.ts` with a shared constant, `JIRA_WRITE_TIMEOUT_MS`, imported from
   `src/ports.ts`. The literal produced one ArithmeticOperator mutant (`10 / 1000`), which the tests
   killed. The identifier produces none.
   - Base: 328 of 359 detected (0.9136).
@@ -2431,10 +2430,10 @@ Status: open.
 - **Evidence:**
   [Drecoder/Engineering_Excellence_Playbook#159](https://github.com/Drecoder/Engineering_Excellence_Playbook/issues/159)
   (the finding); - CRAP job:
-  https://github.com/Drecoder/factory-orchestrator/actions/runs/47013636699/job/143937612376
+  <https://github.com/Drecoder/factory-orchestrator/actions/runs/47013636699/job/143937612376>
   (Decision: BLOCK, QP-021, value 0.9134).
   - Gates verdict:
-    https://github.com/Drecoder/factory-orchestrator/actions/runs/47013636699/job/143941923389.
+    <https://github.com/Drecoder/factory-orchestrator/actions/runs/47013636699/job/143941923389>.
   - The local per-mutant comparison: the only difference is `('ArithmeticOperator',
     'jiraWriteTimeoutMs: 10 * 1000,', '10 / 1000', 'Killed')`, present at the base and absent at the
     head. This is an agent claim, not CI evidence.
