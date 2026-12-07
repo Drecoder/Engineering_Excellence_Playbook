@@ -1,0 +1,145 @@
+{
+  "schema_version": "kappa_learning.v1",
+  "agent": "builder",
+  "work": {
+    "ticket": "KAN-129",
+    "repository": "Drecoder/Engineering_Excellence_Playbook",
+    "problem": "Reassess INC-001 (no branch protection) against the live rulesets on 2026-12-07 and the owner's Research Lab ruleset, without changing any setting or register row."
+  },
+  "kappa": {
+    "status": "consulted",
+    "register_sha256": "f84c5b8260e60329bd7a615b5bda2279d9c22141d7e48a05537f715571d6ca29",
+    "journal_sha256": "1ddee4f2dc2c5e0e69d8fd13ca46b06d35e44788490ef17feebf77bca107e0df"
+  },
+  "query": {
+    "component": "playbook",
+    "rule_ids": [
+      "AGENTS.md#Security Rules"
+    ],
+    "fingerprints": [
+      "no-branch-protection"
+    ]
+  },
+  "result": "matches",
+  "classification": "related",
+  "findings": [
+    {
+      "id": "F-0014",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change appends a dated reassessment to INC-001's record; it does not change this finding, its register row or its control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0019",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change appends a dated reassessment to INC-001's record; it does not change this finding, its register row or its control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0022",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change appends a dated reassessment to INC-001's record; it does not change this finding, its register row or its control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0025",
+      "relation": "related",
+      "applies": true,
+      "reason": "Branch protection on the factory repositories; the reassessment reports which repositories still have no ruleset.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0029",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change appends a dated reassessment to INC-001's record; it does not change this finding, its register row or its control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0030",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change appends a dated reassessment to INC-001's record; it does not change this finding, its register row or its control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0035",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change appends a dated reassessment to INC-001's record; it does not change this finding, its register row or its control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0037",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change appends a dated reassessment to INC-001's record; it does not change this finding, its register row or its control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0038",
+      "relation": "same",
+      "applies": true,
+      "reason": "The reassessment records that all six repositories F-0038 names now return the four rule types on main (its recorded verification), with code-owner review still not required; the register row is left for the owner.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0046",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change appends a dated reassessment to INC-001's record; it does not change this finding, its register row or its control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0047",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change appends a dated reassessment to INC-001's record; it does not change this finding, its register row or its control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0060",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change appends a dated reassessment to INC-001's record; it does not change this finding, its register row or its control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0099",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change appends a dated reassessment to INC-001's record; it does not change this finding, its register row or its control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0124",
+      "relation": "related",
+      "applies": true,
+      "reason": "This EEP pull request is opened under the session's GitHub identity through the accepted EEP exception; F-0124 stays open and unchanged.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0129",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change appends a dated reassessment to INC-001's record; it does not change this finding, its register row or its control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0143",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change appends a dated reassessment to INC-001's record; it does not change this finding, its register row or its control.",
+      "reuses_correction": false
+    }
+  ],
+  "lessons": [
+    "Read the live ruleset (enforcement, target, bypass actors) per repository; a control on paper is not evidence."
+  ],
+  "uncertainty": [
+    "oss-research-lab and private-agent-ddi-harness are not readable from this session; the Research Lab ruleset is the owner's report, not independently verified here."
+  ]
+}
