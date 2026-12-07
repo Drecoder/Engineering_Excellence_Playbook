@@ -2440,3 +2440,98 @@ Status: open.
   - `00_UniversalStandards/17_Quality_Policy_Engine.md` line 124 (QP-021) and line 62 ("Counts,
     never ratios").
 - **Status:** open.
+
+## 2026-12-07: An owner's update-branch merge commit on an agent pull request turned the agent-pr authorship check red
+
+- **Rule:** Agents act on GitHub as their own identities, and the shared `agent-pr` workflow refuses
+  unless every commit on the branch is agent-authored (AGENTS.md Agent Rules and Security Rules;
+  F-0096, fixed under KAN-69). A required or visible control should fail only on the defect it
+  guards against (AGENTS.md CI Rules, "each check is shown to fail on the defect it guards
+  against").
+- **Problem:** On factory-orchestrator #22 (`agent/kan-14-repin-gates-83-merge`), the owner updated
+  the branch from `main` through GitHub. That created merge commit `77a9aa4` (two parents; author
+  Andres Arias; committer GitHub; message "Merge branch 'main' into
+  agent/kan-14-repin-gates-83-merge"). The push re-ran `agent-pr-caller`, and `agent-pr.yml` step 4
+  refused before step 5's "already open" check: "commits not authored by an agent identity (F-0096):
+  77a9aa4 authored by Andres Arias". Every gate on that head passed; only the `open / open` check is
+  red, and the PR shows "unstable". A routine owner action produces a red check that carries no
+  defect, which teaches people to ignore that check.
+- **Detection:** A control: the 2026-12-07 KAN-94 reconciliation run read the failing job's log
+  after the Dec 7 handoff reported #22 as green.
+- **Root cause (DRAFT):** `agent-pr.yml` checks the author of every commit in the base...head
+  comparison, with no case for a merge commit whose content comes only from agent commits and the
+  reviewed base. The guard was designed for commits an agent or a person writes, not for the GitHub
+  update-branch merge.
+- **Correction (DRAFT):** DRAFT, owner decision. Keep the guard's refusal for any non-agent content.
+  Exempt a merge commit only when (a) its second parent is reachable from the base branch and (b)
+  its tree equals the conflict-free merge of its parents (`git merge-tree --write-tree`), so the
+  exemption admits no new content. Two weaker options are rejected because they weaken the guard:
+  skipping the check once a PR is open (any later non-agent push would pass) and exempting every
+  merge committed by GitHub (web conflict resolution also commits as GitHub, with arbitrary
+  content). Alternatively, change no code: update agent branches only by agent re-push or a
+  rebase-style update that keeps agent authors. Keep `77a9aa4` in history as the owner's commit; no
+  rewrite or force-push.
+- **Preventive action (DRAFT):** DRAFT: designed-to-fail fixtures for the guard: an owner-authored
+  non-merge commit fails; a merge with conflict-resolution edits fails; a merge whose second parent
+  is not on the base fails; a clean update-branch merge passes.
+- **Verification (DRAFT):** DRAFT: the four fixtures run in the central gates' self-test and each is
+  shown to fail before the fix where it should; a clean GitHub update-branch merge on an agent PR
+  leaves `open` green; an owner-authored non-merge commit still turns it red.
+- **Evidence:**
+  [Drecoder/Engineering_Excellence_Playbook#175](https://github.com/Drecoder/Engineering_Excellence_Playbook/issues/175)
+  (the finding); - Failing job:
+  https://github.com/Drecoder/factory-orchestrator/actions/runs/47772718551/job/146472670697
+  ("commits not authored by an agent identity (F-0096): 77a9aa4 authored by Andres Arias").
+  - Commit: https://github.com/Drecoder/factory-orchestrator/commit/77a9aa417e (2 parents, committer
+    GitHub).
+  - Guard: sovereign-vpc-gcp `.github/workflows/agent-pr.yml`, step 4 (lines 105-111) runs before
+    step 5's open-PR check (lines 113-117), at main.
+  - Record:
+    https://github.com/Drecoder/software-factory-specs/blob/main/daily-scrum/software-factory/claude/2026-12-07/01-engineering-intelligence.md
+    (candidate A). Related: F-0096, F-0124.
+- **Status:** open.
+
+## 2026-12-07: The Go gates job uses about 9 GB of disk against a declared need of 5 that no measurement set, and failed twice on Genesis #23
+
+- **Rule:** "Every job starts with a disk preflight and ends with its low point ... Needs come from
+  measured low points, never from guesses" and "Find the inefficiency before buying capacity"
+  (AGENTS.md CI Rules).
+- **Problem:** Genesis's gates caller passes no `disk-need-gb`, so the Go gates job uses the central
+  default of 5 GB. On Genesis #25 (Go gates passed, job 146461449804) the preflight found 13 GB
+  free, needed 5, deleted nothing, and the job's low point was 4 GB free at 07:12:17Z, inside
+  "Licenses (denied blocks)" (07:10:30-07:12:32): about 9 GB used against a declared 5. On Genesis
+  #23 both attempts of run 47764988207 (jobs 146448044068 and 146452702257) stopped inside the same
+  step without a conclusion, and their logs are gone (BlobNotFound), consistent with the runner
+  running out of disk. #23 and `main` list the same 110 modules in `go.sum`; #23 changes versions
+  only.
+- **Detection:** A control: the gates' own disk-low-point report on Genesis #25, read during the
+  2026-12-07 KAN-94 reconciliation, with the Go gates check failing on Genesis #23.
+- **Root cause (DRAFT):** DRAFT (hypothesis): the declared need was never set from a Go measurement,
+  and the Go license step (`GATE_LICENSE_GO`, syft over the whole `GOMODCACHE`) is where the low
+  point falls; a small margin plus run-to-run variance then fails the job. Not yet independently
+  established.
+- **Correction (DRAFT):** DRAFT, owner decision: measure the license step alone in the pinned gates
+  environment (free disk before and after, `GOMODCACHE` size, syft temp and SBOM size), then choose
+  between shrinking the step (scan only the modules the build uses, or clean its scratch output) and
+  a measured `disk-need-gb`. No capacity change before that measurement (owner decision 12,
+  2026-12-07: Codex measures it under KAN-71).
+- **Preventive action (DRAFT):** DRAFT: every stack's declared disk need cites the measured low
+  point it came from, and the low-point warning under 5 GB is treated as a finding, not a log line.
+- **Verification (DRAFT):** DRAFT: Genesis's Go gates pass on #23's head (or its successor) with a
+  low point at or above the warning threshold, from a run whose need was set from the measurement.
+- **Evidence:**
+  [Drecoder/Engineering_Excellence_Playbook#176](https://github.com/Drecoder/Engineering_Excellence_Playbook/issues/176)
+  (the finding); - Genesis #25 Go gates:
+  https://github.com/Drecoder/Genesis/actions/runs/47764988207 , job 146461449804:
+  `{"event":"free_disk","job":"go","need_gb":5,"before_gb":13,...}` and
+  `{"event":"disk_low_point","job":"go","min_free_gb":4,"at":"07:12:17"}`.
+  - Genesis #23: https://github.com/Drecoder/Genesis/pull/23 , run 47764988207 attempts 1 and 2
+    (jobs 146448044068, 146452702257), both stopped in "Licenses (denied blocks)".
+  - Gates default `disk-need-gb: 5` and `GATE_LICENSE_GO` at sovereign-vpc-gcp
+    `d1857bef8b029281b4e5d5dc91792a5eb8deaafa` (Genesis's pin).
+  - An independent host-run reproduction was blocked: the session egress refused proxy.golang.org
+    (403).
+  - Record:
+    https://github.com/Drecoder/software-factory-specs/blob/main/daily-scrum/software-factory/claude/2026-12-07/01-engineering-intelligence.md
+    (candidate B). Related: F-0007.
+- **Status:** open.

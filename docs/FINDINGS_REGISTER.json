@@ -2475,6 +2475,53 @@
       },
       "issue": "Drecoder/Engineering_Excellence_Playbook#159",
       "ticket": "KAN-14"
+    },
+    {
+      "id": "F-0175",
+      "journal": "## 2026-12-07: An owner's update-branch merge commit on an agent pull request turned the agent-pr authorship check red",
+      "category": "ci",
+      "severity": "medium",
+      "detected_by": "control",
+      "found": "2026-12-07",
+      "due": "2027-03-07",
+      "status": "open",
+      "refs": {
+        "rule_ids": [
+          "AGENTS.md#Agent Rules",
+          "AGENTS.md#Security Rules"
+        ],
+        "components": [
+          "factory-orchestrator",
+          "sovereign-vpc-gcp"
+        ],
+        "fingerprints": [
+          "agent-pr-guard-refuses-update-branch-merge"
+        ]
+      },
+      "issue": "Drecoder/Engineering_Excellence_Playbook#175"
+    },
+    {
+      "id": "F-0176",
+      "journal": "## 2026-12-07: The Go gates job uses about 9 GB of disk against a declared need of 5 that no measurement set, and failed twice on Genesis #23",
+      "category": "ci",
+      "severity": "medium",
+      "detected_by": "control",
+      "found": "2026-12-07",
+      "due": "2027-03-07",
+      "status": "open",
+      "refs": {
+        "rule_ids": [
+          "AGENTS.md#CI Rules"
+        ],
+        "components": [
+          "genesis",
+          "sovereign-vpc-gcp"
+        ],
+        "fingerprints": [
+          "disk-need-unmeasured"
+        ]
+      },
+      "issue": "Drecoder/Engineering_Excellence_Playbook#176"
     }
   ],
   "controls": [
