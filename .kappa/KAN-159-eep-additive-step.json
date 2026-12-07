@@ -1,0 +1,137 @@
+{
+  "schema_version": "kappa_learning.v1",
+  "agent": "builder",
+  "work": {
+    "ticket": "KAN-159",
+    "repository": "Drecoder/Engineering_Excellence_Playbook",
+    "problem": "Run the additive-only check on the Playbook's own pull requests, reading the check and its policy from the base branch so a listed agent cannot weaken the rule that judges it."
+  },
+  "kappa": {
+    "status": "consulted",
+    "register_sha256": "f84c5b8260e60329bd7a615b5bda2279d9c22141d7e48a05537f715571d6ca29",
+    "journal_sha256": "1ddee4f2dc2c5e0e69d8fd13ca46b06d35e44788490ef17feebf77bca107e0df"
+  },
+  "query": {
+    "component": "playbook",
+    "rule_ids": [
+      "AGENTS.md#Agent Rules",
+      "AGENTS.md#CI Rules"
+    ],
+    "fingerprints": []
+  },
+  "result": "matches",
+  "classification": "related",
+  "findings": [
+    {
+      "id": "F-0014",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change adds one pull-request step that runs the existing additive-only check; it does not change this finding or its control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0019",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change adds one pull-request step that runs the existing additive-only check; it does not change this finding or its control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0022",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change adds one pull-request step that runs the existing additive-only check; it does not change this finding or its control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0029",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change adds one pull-request step that runs the existing additive-only check; it does not change this finding or its control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0030",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change adds one pull-request step that runs the existing additive-only check; it does not change this finding or its control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0035",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change adds one pull-request step that runs the existing additive-only check; it does not change this finding or its control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0037",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change adds one pull-request step that runs the existing additive-only check; it does not change this finding or its control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0045",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change adds one pull-request step that runs the existing additive-only check; it does not change this finding or its control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0046",
+      "relation": "related",
+      "applies": true,
+      "reason": "The step judges the pull request's author from the event, never from a description; commits stay under their own identities.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0047",
+      "relation": "related",
+      "applies": true,
+      "reason": "Autonomy and agent authority stay as the policy states; the step only enforces the additive-only boundary for listed agents.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0060",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change adds one pull-request step that runs the existing additive-only check; it does not change this finding or its control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0099",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change adds one pull-request step that runs the existing additive-only check; it does not change this finding or its control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0124",
+      "relation": "related",
+      "applies": true,
+      "reason": "This EEP pull request is opened under the session's GitHub identity through the accepted EEP exception; F-0124 stays open and unchanged.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0129",
+      "relation": "related",
+      "applies": true,
+      "reason": "The step reads the one canonical check and policy from the base branch, never a copy, so the rule a PR is judged by cannot drift with that PR.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0143",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change adds one pull-request step that runs the existing additive-only check; it does not change this finding or its control.",
+      "reuses_correction": false
+    }
+  ],
+  "lessons": [
+    "Judge a pull request with the base branch's check and policy, from the merge-base diff; fail closed on an unreadable policy or missing base."
+  ],
+  "uncertainty": [
+    "The step's shell wrapper repeats the central gate's (second copy); the decision logic itself lives once, in additive_only_reference.py."
+  ]
+}
