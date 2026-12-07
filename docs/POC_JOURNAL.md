@@ -2480,14 +2480,14 @@ Status: open.
 - **Evidence:**
   [Drecoder/Engineering_Excellence_Playbook#175](https://github.com/Drecoder/Engineering_Excellence_Playbook/issues/175)
   (the finding); - Failing job:
-  https://github.com/Drecoder/factory-orchestrator/actions/runs/47772718551/job/146472670697
+  <https://github.com/Drecoder/factory-orchestrator/actions/runs/47772718551/job/146472670697>
   ("commits not authored by an agent identity (F-0096): 77a9aa4 authored by Andres Arias").
-  - Commit: https://github.com/Drecoder/factory-orchestrator/commit/77a9aa417e (2 parents, committer
-    GitHub).
+  - Commit: <https://github.com/Drecoder/factory-orchestrator/commit/77a9aa417e> (2 parents,
+    committer GitHub).
   - Guard: sovereign-vpc-gcp `.github/workflows/agent-pr.yml`, step 4 (lines 105-111) runs before
     step 5's open-PR check (lines 113-117), at main.
   - Record:
-    https://github.com/Drecoder/software-factory-specs/blob/main/daily-scrum/software-factory/claude/2026-12-07/01-engineering-intelligence.md
+    <https://github.com/Drecoder/software-factory-specs/blob/main/daily-scrum/software-factory/claude/2026-12-07/01-engineering-intelligence.md>
     (candidate A). Related: F-0096, F-0124.
 - **Status:** open.
 
@@ -2497,13 +2497,13 @@ Status: open.
   measured low points, never from guesses" and "Find the inefficiency before buying capacity"
   (AGENTS.md CI Rules).
 - **Problem:** Genesis's gates caller passes no `disk-need-gb`, so the Go gates job uses the central
-  default of 5 GB. On Genesis #25 (Go gates passed, job 146461449804) the preflight found 13 GB
-  free, needed 5, deleted nothing, and the job's low point was 4 GB free at 07:12:17Z, inside
-  "Licenses (denied blocks)" (07:10:30-07:12:32): about 9 GB used against a declared 5. On Genesis
-  #23 both attempts of run 47764988207 (jobs 146448044068 and 146452702257) stopped inside the same
-  step without a conclusion, and their logs are gone (BlobNotFound), consistent with the runner
-  running out of disk. #23 and `main` list the same 110 modules in `go.sum`; #23 changes versions
-  only.
+  default of 5 GB. On Genesis #25 (Go gates passed, run 47769208099, job 146461449804) the preflight
+  found 13 GB free, needed 5, deleted nothing, and the job's low point was 4 GB free at 07:12:17Z,
+  inside "Licenses (denied blocks)" (07:10:30-07:12:32): about 9 GB used against a declared 5. On
+  Genesis #23 both attempts of run 47764988207 (jobs 146448044068 and 146452702257) stopped inside
+  the same step without a conclusion, and their logs are gone (BlobNotFound), consistent with the
+  runner running out of disk. #23 and `main` list the same 110 modules in `go.sum`; #23 changes
+  versions only.
 - **Detection:** A control: the gates' own disk-low-point report on Genesis #25, read during the
   2026-12-07 KAN-94 reconciliation, with the Go gates check failing on Genesis #23.
 - **Root cause (DRAFT):** DRAFT (hypothesis): the declared need was never set from a Go measurement,
@@ -2522,16 +2522,16 @@ Status: open.
 - **Evidence:**
   [Drecoder/Engineering_Excellence_Playbook#176](https://github.com/Drecoder/Engineering_Excellence_Playbook/issues/176)
   (the finding); - Genesis #25 Go gates:
-  https://github.com/Drecoder/Genesis/actions/runs/47764988207 , job 146461449804:
+  <https://github.com/Drecoder/Genesis/actions/runs/47769208099/job/146461449804>:
   `{"event":"free_disk","job":"go","need_gb":5,"before_gb":13,...}` and
   `{"event":"disk_low_point","job":"go","min_free_gb":4,"at":"07:12:17"}`.
-  - Genesis #23: https://github.com/Drecoder/Genesis/pull/23 , run 47764988207 attempts 1 and 2
+  - Genesis #23: <https://github.com/Drecoder/Genesis/pull/23> , run 47764988207 attempts 1 and 2
     (jobs 146448044068, 146452702257), both stopped in "Licenses (denied blocks)".
   - Gates default `disk-need-gb: 5` and `GATE_LICENSE_GO` at sovereign-vpc-gcp
     `d1857bef8b029281b4e5d5dc91792a5eb8deaafa` (Genesis's pin).
   - An independent host-run reproduction was blocked: the session egress refused proxy.golang.org
     (403).
   - Record:
-    https://github.com/Drecoder/software-factory-specs/blob/main/daily-scrum/software-factory/claude/2026-12-07/01-engineering-intelligence.md
+    <https://github.com/Drecoder/software-factory-specs/blob/main/daily-scrum/software-factory/claude/2026-12-07/01-engineering-intelligence.md>
     (candidate B). Related: F-0007.
 - **Status:** open.
