@@ -64,7 +64,7 @@ and change things only through DEV (`01_Software_Factory.md` §5).
 
 ### Daily Scrum execution contract
 
-Apply to the parent Factory and each sub-factory, regardless of agent. Load the approved environment pin through [Skill Application](../06_AgentZone/skills/skill-application/SKILL.md). Environment bindings and the authorized operating procedure own schedules, connectors, permissions, record locations, and the reporting mechanics.
+Apply to the parent Factory and each sub-factory, regardless of agent. Load the approved environment pin through [Skill Application](../06_AgentZone/skills/skill-application/SKILL.md). Environment bindings and the authorized operating procedure own schedules, connectors, permissions, record locations, and the reporting mechanics. Each stage's record persists in the shared intelligence store the bindings name ([Skill Application](../06_AgentZone/skills/skill-application/SKILL.md#bindings)) through its approved publication and verification route. Verify that authorized agents can retrieve it there. A stage whose record could not be persisted or retrieved is reported as a blocker, never as saved.
 
 Before the opening assessments, use existing context acquisition to retrieve the latest validated Factory Handoff. Detect any newer unresolved Session Closure checkpoint in the authorized store and carry forward its evidence and questions as pending. A later validated handoff that explicitly resolves the checkpoint supersedes its pending state. Reconcile against current evidence without inferring Owner approval.
 
