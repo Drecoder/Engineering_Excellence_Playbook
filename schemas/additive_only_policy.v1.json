@@ -1,0 +1,33 @@
+{
+  "schema_version": "additive_only_policy.v1",
+  "agents": ["Copilot", "copilot-swe-agent[bot]"],
+  "protected_paths": [
+    ".github/**",
+    ".ci/**",
+    "**/.ci/**",
+    "CODEOWNERS",
+    "AGENTS.md",
+    "**/AGENTS.md",
+    "CLAUDE.md",
+    "06_AgentZone/skills/**",
+    "skills/**",
+    "schemas/**",
+    "tests/contracts/**",
+    "tests/gates/**",
+    "tests/journal/**",
+    ".kappa/**"
+  ],
+  "weakening_patterns": [
+    "continue-on-error\\s*:\\s*true",
+    "\\bif\\s*:\\s*(false|\\$\\{\\{\\s*false\\s*\\}\\})",
+    "exclude-paths\\s*:",
+    "fixture-paths\\s*:",
+    "\\|\\|\\s*true\\b",
+    "--no-verify",
+    "\\bskip(ped)?\\s*[:=]",
+    "\\.(skip|only)\\s*\\(",
+    "@unittest\\.skip",
+    "pytest\\.mark\\.skip",
+    "\\bt\\.Skip\\("
+  ]
+}

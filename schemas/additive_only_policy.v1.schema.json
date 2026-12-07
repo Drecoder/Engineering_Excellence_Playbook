@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "additive_only_policy.v1.schema.json",
+  "title": "additive_only_policy.v1",
+  "description": "Which agents hold additive-only authority over the controls that evaluate them, and which paths those controls live in (AGENTS.md, Agent Rules). A pull request by a listed agent may add lines and files under a protected path; it may not remove or change an existing line, delete or rename a file there, or add a line matching a weakening pattern. The check (tests/contracts/additive_only_reference.py) is deterministic and reads only the diff. Changing this file is a reviewed change with a human code owner.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "agents", "protected_paths", "weakening_patterns"],
+  "properties": {
+    "schema_version": {"const": "additive_only_policy.v1"},
+    "agents": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "description": "GitHub logins of pull request authors held to additive-only authority.",
+      "items": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9-]{0,38}(\\[bot\\])?(?!\\n)$"}
+    },
+    "protected_paths": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "description": "fnmatch patterns, matched against repository-relative paths. '**/' matches any number of directories, including none.",
+      "items": {"type": "string", "minLength": 1, "maxLength": 200, "pattern": "^[^\\n\\r]+$"}
+    },
+    "weakening_patterns": {
+      "type": "array",
+      "uniqueItems": true,
+      "description": "Python regular expressions. An added line in a protected path that matches one is refused, because adding it can switch a control off without removing a line.",
+      "items": {"type": "string", "minLength": 1, "maxLength": 200}
+    }
+  }
+}
