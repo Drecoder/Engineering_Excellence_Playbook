@@ -88,3 +88,34 @@
   - **Public repositories:** "Branch not protected", and `[]`.
 - **Context:** sovereign-vpc-gcp#24 (the change that prompted the check);
   `docs/BASELINE_2026-10-26.md` (merge history in the window).
+
+## 7️⃣ Reassessment, 2026-12-07
+
+Read-only, by Claude (KAN-129). No setting was changed. The live state was read through `GET /repos/Drecoder/{repo}/rules/branches/main` and `GET /repos/Drecoder/{repo}/rulesets/{id}` at 2026-12-07 ~17:50 UTC.
+
+**Protected now.** Each of these returns `deletion`, `non_fast_forward`, `pull_request` and `required_status_checks` on `main`. Its ruleset is `active`, targets the default branch and has 0 bypass actors.
+
+| Repository | Ruleset |
+| :--- | :--- |
+| `Engineering_Excellence_Playbook` | 26828664 |
+| `sovereign-vpc-gcp` | 27052237 |
+| `aws-builder-agent` | 27353110 |
+| `factory-orchestrator` | 26829160 |
+| `Genesis` | 26828926 |
+| `agent-notepad` | 27353115 |
+| `coqui-tts` | 27353118 |
+| `gcp-reviewer-agent` | 27353119 |
+| `compliance-authority` | 27353117 |
+| `software-factory-specs` | 28036668 |
+
+**Owner-reported, not independently verified here.** `oss-research-lab`: ruleset 28949649, active, targeting `main`, with 0 bypass actors and the rules `deletion`, `non_fast_forward` and `pull_request`. It has no required status check yet: one is added once the repository's independent CI is operational. The repository is not readable from this session.
+
+**Still unprotected.** No rules on `main`: `rig`, `policy-engine`, `factory-sandbox`, and `agent-ddi-harness` (public). `private-agent-ddi-harness` is not readable from this session.
+
+**Against the original findings and actions:**
+
+- **The gap this record found** (no protection on the six original repositories) is **closed for all six**.
+- **Human approval of merges** is enforced by a required pull request on every protected repository. Each ruleset still sets `required_approving_review_count: 0` and `require_code_owner_review: false`. The single-maintainer decision (action 3) is open, so CODEOWNERS still only requests a review.
+- **F-0038**'s recorded verification, "each of the six returns the four rule types on `main`", holds for all six. Their rulesets were last updated 2026-11-11 to 2026-11-16, but the register still shows F-0038 open. Its correction also names code-owner review, which is not enforced. Closing the row, or recording that residual, is the owner's decision (KAN-129).
+- **Required checks differ.** Only `coqui-tts`, `compliance-authority` and `software-factory-specs` require the single `Gates verdict`. Five others require individual per-stack jobs, and `sovereign-vpc-gcp` requires the single gate job without the verdict. A skipped required check counts as passed (F-0048, F-0123).
+- **The missing signal** (action 4, the scheduled protection check) is not built.
