@@ -1,0 +1,279 @@
+{
+  "schema_version": "kappa_learning.v1",
+  "agent": "builder",
+  "work": {
+    "ticket": "KAN-119",
+    "repository": "Drecoder/Engineering_Excellence_Playbook",
+    "problem": "Append the 2026-12-07 scale-from-zero evidence for F-0034 to the CAPA evidence history without changing any finding's status (owner decision 11)."
+  },
+  "kappa": {
+    "status": "consulted",
+    "register_sha256": "f84c5b8260e60329bd7a615b5bda2279d9c22141d7e48a05537f715571d6ca29",
+    "journal_sha256": "1ddee4f2dc2c5e0e69d8fd13ca46b06d35e44788490ef17feebf77bca107e0df"
+  },
+  "query": {
+    "component": "sovereign-vpc-gcp",
+    "rule_ids": [
+      "AGENTS.md#IaC Rules",
+      "AGENTS.md#Observability Rules"
+    ],
+    "fingerprints": [
+      "scale-to-zero-without-trigger"
+    ]
+  },
+  "result": "matches",
+  "classification": "related",
+  "findings": [
+    {
+      "id": "F-0007",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change appends one evidence observation for F-0034 and changes neither this finding nor its control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0010",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change appends one evidence observation for F-0034 and changes neither this finding nor its control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0027",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change appends one evidence observation for F-0034 and changes neither this finding nor its control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0034",
+      "relation": "same",
+      "applies": true,
+      "reason": "The observation records F-0034's own verification (scale from zero and back) for the plan pool; the finding stays open.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0038",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change appends one evidence observation for F-0034 and changes neither this finding nor its control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0039",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change appends one evidence observation for F-0034 and changes neither this finding nor its control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0046",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change appends one evidence observation for F-0034 and changes neither this finding nor its control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0047",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change appends one evidence observation for F-0034 and changes neither this finding nor its control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0052",
+      "relation": "related",
+      "applies": true,
+      "reason": "Carried by KAN-119; the runner image is not shown in the scaler output, so this observation does not evidence it.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0084",
+      "relation": "related",
+      "applies": true,
+      "reason": "Same scaler path; its designed-to-fail queued-age alert run is still missing, so F-0084 stays open and is not evidenced here.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0085",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change appends one evidence observation for F-0034 and changes neither this finding nor its control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0086",
+      "relation": "related",
+      "applies": true,
+      "reason": "Carried by KAN-119; the observation cites live scaler state, but not the runner diagnosis its verification needs.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0091",
+      "relation": "related",
+      "applies": true,
+      "reason": "The 07:16Z run held target 2 while one job ran and scaled in only at running 0: consistent with no busy VM removed, but not its stated verification.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0092",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change appends one evidence observation for F-0034 and changes neither this finding nor its control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0093",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change appends one evidence observation for F-0034 and changes neither this finding nor its control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0094",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change appends one evidence observation for F-0034 and changes neither this finding nor its control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0095",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change appends one evidence observation for F-0034 and changes neither this finding nor its control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0096",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change appends one evidence observation for F-0034 and changes neither this finding nor its control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0097",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change appends one evidence observation for F-0034 and changes neither this finding nor its control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0111",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change appends one evidence observation for F-0034 and changes neither this finding nor its control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0116",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change appends one evidence observation for F-0034 and changes neither this finding nor its control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0117",
+      "relation": "related",
+      "applies": true,
+      "reason": "The held target of 2 while one job ran is the behavior F-0117 describes; this observation neither fixes nor changes it.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0123",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change appends one evidence observation for F-0034 and changes neither this finding nor its control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0124",
+      "relation": "related",
+      "applies": true,
+      "reason": "The EEP has no agent-pr caller, so this PR is opened by the session's GitHub identity under the accepted EEP exception; F-0124 stays open and unchanged.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0125",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change appends one evidence observation for F-0034 and changes neither this finding nor its control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0131",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change appends one evidence observation for F-0034 and changes neither this finding nor its control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0143",
+      "relation": "related",
+      "applies": true,
+      "reason": "The observation cites the scaler's queued-age log events, not the metric index row F-0143 corrects.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0144",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change appends one evidence observation for F-0034 and changes neither this finding nor its control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0145",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change appends one evidence observation for F-0034 and changes neither this finding nor its control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0150",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change appends one evidence observation for F-0034 and changes neither this finding nor its control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0155",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change appends one evidence observation for F-0034 and changes neither this finding nor its control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0158",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change appends one evidence observation for F-0034 and changes neither this finding nor its control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0159",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change appends one evidence observation for F-0034 and changes neither this finding nor its control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0175",
+      "relation": "related",
+      "applies": true,
+      "reason": "Filed the same day from the same reconciliation; the agent-pr guard it concerns is not touched by this evidence entry.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0176",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change appends one evidence observation for F-0034 and changes neither this finding nor its control.",
+      "reuses_correction": false
+    }
+  ],
+  "lessons": [
+    "Evidence is appended to docs/CAPA_EVIDENCE.md; closure and status stay on the owner's route and need KAN-119's full verification."
+  ],
+  "uncertainty": [
+    "The scaler's log lines carry no trace_id, so this evidence does not yet meet the evidence-as-telemetry rule on its own."
+  ]
+}
