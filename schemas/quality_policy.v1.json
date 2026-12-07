@@ -1,6 +1,6 @@
 {
   "schema_version": "quality_policy.v1",
-  "policy_version": "2.2.0",
+  "policy_version": "2.3.0",
   "description": "The thresholds and rules the Policy Engine applies to a change (00_UniversalStandards/17_Quality_Policy_Engine.md). A request names this file by path, policy_version and SHA-256; the engine refuses a mismatch. Thresholds are exact decimals compared without rounding. Changing a threshold or what a rule checks is a new policy_version through a reviewed pull request; a new kind of rule is a new schema version.",
   "thresholds": {
     "crap_green_max": 15,
@@ -28,7 +28,7 @@
     { "id": "QP-012", "decision": "QUARANTINE", "stage": "red", "title": "No new or changed function has a complexity above complexity_red_above." },
     { "id": "QP-013", "decision": "QUARANTINE", "stage": "red", "title": "A new module's mutation score, or a modified module's score that falls below the boundary in this change, is not below mutation_red_below." },
     { "id": "QP-020", "decision": "BLOCK", "stage": "ratchet", "title": "No existing function's CRAP score rises above its baseline." },
-    { "id": "QP-021", "decision": "BLOCK", "stage": "ratchet", "title": "A module's mutation score does not fall below its baseline, and a module with mutants in the baseline still has a score." },
+    { "id": "QP-021", "decision": "BLOCK", "stage": "ratchet", "title": "A module's mutation score does not fall below its baseline unless complete survivor lists show no new survivor (by enclosing function and mutator), and a module with mutants in the baseline still has a score." },
     { "id": "QP-022", "decision": "BLOCK", "stage": "ratchet", "title": "A module's complexity, summed over its existing functions, does not rise above its baseline." },
     { "id": "QP-023", "decision": "BLOCK", "stage": "ratchet", "title": "A module's line coverage, over its existing functions, does not fall below its baseline." },
     { "id": "QP-024", "decision": "BLOCK", "stage": "ratchet", "title": "The change introduces no vulnerability of a block_new severity that the baseline does not have." },

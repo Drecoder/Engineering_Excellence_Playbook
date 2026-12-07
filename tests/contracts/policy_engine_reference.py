@@ -18,13 +18,14 @@ and exits 0 (PASS), 1 (BLOCK), 2 (QUARANTINE) or 3 (no decision).
 import hashlib
 import json
 import sys
+from collections import Counter
 from decimal import ROUND_HALF_EVEN, Decimal, localcontext
 from fractions import Fraction
 from pathlib import Path
 
 from jsonschema import Draft202012Validator
 
-ENGINE = {"name": "policy-engine-reference", "version": "2.2.0"}
+ENGINE = {"name": "policy-engine-reference", "version": "2.3.0"}
 SCHEMAS = Path(__file__).resolve().parents[2] / "schemas"
 IMPLEMENTED = json.loads((SCHEMAS / "quality_policy.v1.json").read_text(encoding="utf-8"))
 RULES = {r["id"]: r for r in IMPLEMENTED["rules"]}
@@ -74,6 +75,30 @@ def mutation_score(module):
     detected = m["killed"] + m["timeout"]
     total = detected + m["survived"] + m["no_coverage"]
     return None if total == 0 else Fraction(detected, total)
+
+
+def survivor_profile(module):
+    """Undetected mutants counted by (enclosing function, mutator), or None if the list is incomplete.
+
+    The list is complete only when it names every survived and uncovered mutant; an absent,
+    truncated or padded list gives None, and the ratio ratchet applies unrelaxed (fail closed).
+    """
+    m = module["mutation"]
+    survivors = m.get("survivors", [])
+    if len(survivors) != m["survived"] + m["no_coverage"]:
+        return None
+    profile = Counter()
+    for s in survivors:
+        enclosing = [f for f in module["functions"] if f["start_line"] <= s["line"] <= f["end_line"]]
+        name = min(enclosing, key=lambda f: (f["end_line"] - f["start_line"], f["start_line"]))["name"] if enclosing else "<module>"
+        profile[(name, s["mutator"])] += 1
+    return profile
+
+
+def new_survivors(module, base_module):
+    """True unless both survivor lists are complete and the candidate's are within the baseline's."""
+    new, old = survivor_profile(module), survivor_profile(base_module)
+    return new is None or old is None or any(n > old[k] for k, n in new.items())
 
 
 class Findings:
@@ -318,7 +343,7 @@ def evaluate(request_bytes: bytes, files: dict) -> dict:
             if score_new is None:
                 findings.add("QP-021", "no mutants now, though the baseline had some", module=path, metric="mutation", baseline=score_old)
             else:
-                if score_new < score_old:
+                if score_new < score_old and new_survivors(mod, base_mod):
                     findings.add("QP-021", "mutation score fell below the baseline", module=path, metric="mutation", value=score_new, baseline=score_old)
                 zoned = True
         if zoned:

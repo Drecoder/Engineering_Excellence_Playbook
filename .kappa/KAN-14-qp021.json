@@ -1,0 +1,148 @@
+{
+  "schema_version": "kappa_learning.v1",
+  "agent": "builder",
+  "work": {
+    "ticket": "KAN-14",
+    "repository": "Drecoder/Engineering_Excellence_Playbook",
+    "problem": "QP-021 ratchets the mutation score ratio, so removing an already-killed mutant blocks a change that leaves detection unchanged (F-0159, EEP #159)."
+  },
+  "kappa": {
+    "status": "consulted",
+    "register_sha256": "85e855db0fba3fd656f3dcd0d087eab675a0fc9729805ce648816a79f4ba4e38",
+    "journal_sha256": "7273e2740dd095b30c3a261bd3ef8fd7457941204414a15480d2bfa21232e76b"
+  },
+  "query": {
+    "component": "playbook",
+    "rule_ids": [
+      "AGENTS.md#Test Quality Rules"
+    ],
+    "fingerprints": [
+      "qp021-ratio-falls-on-removed-killed-mutant"
+    ]
+  },
+  "result": "matches",
+  "classification": "related",
+  "findings": [
+    {
+      "id": "F-0014",
+      "reason": "No journal entry is edited; the correction is recorded through the register when verified.",
+      "applies": false,
+      "relation": "not_applicable",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0019",
+      "reason": "The control-catch metric is not touched; F-0159 stays attributed to a person.",
+      "applies": false,
+      "relation": "not_applicable",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0022",
+      "reason": "No board ticket format is involved in the policy change.",
+      "applies": false,
+      "relation": "not_applicable",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0029",
+      "reason": "No Builder request or price table contract is involved.",
+      "applies": false,
+      "relation": "not_applicable",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0030",
+      "reason": "No journal CAPA fields are written by this change.",
+      "applies": false,
+      "relation": "not_applicable",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0035",
+      "reason": "Consumers adopt the new policy only through a reviewed gates repin; vendored contracts move by pin, never by hand.",
+      "applies": true,
+      "relation": "related",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0037",
+      "reason": "The playbook sync action is not changed.",
+      "applies": false,
+      "relation": "not_applicable",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0046",
+      "reason": "Changes are agent-authored on agent branches and merged by the owner.",
+      "applies": true,
+      "relation": "related",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0047",
+      "reason": "No autonomy class or promotion is involved.",
+      "applies": false,
+      "relation": "not_applicable",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0060",
+      "reason": "No governance baseline or guardrail staging is involved.",
+      "applies": false,
+      "relation": "not_applicable",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0098",
+      "reason": "Each branch of the corrected QP-021 gets its own designed-to-fail vector, and the reference is mutated to show the vectors catch every branch.",
+      "applies": true,
+      "relation": "related",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0099",
+      "reason": "The work cites KAN-14 and F-0159; no duplicate ticket or finding is created.",
+      "applies": true,
+      "relation": "related",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0124",
+      "reason": "The pull request is opened through the published route; merge stays with the owner.",
+      "applies": true,
+      "relation": "related",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0129",
+      "reason": "No skill copy is touched; the engine reference stays the single source fetched by the gates.",
+      "applies": false,
+      "relation": "not_applicable",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0143",
+      "reason": "No metric or telemetry contract is added or renamed.",
+      "applies": false,
+      "relation": "not_applicable",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0159",
+      "reason": "This is the finding being corrected: ratchet detection (survivor attribution) instead of the ratio, as a new policy_version.",
+      "applies": true,
+      "relation": "same",
+      "reuses_correction": false
+    }
+  ],
+  "lessons": [
+    "A ratio ratchet punishes removing detected mutants; the intent is that no mutant newly survives.",
+    "Relax only when complete survivor evidence proves no new survivor, and fall back to the ratio otherwise (fail closed).",
+    "Prove every branch of the new rule with its own failing vector and a mutated reference (F-0098)."
+  ],
+  "uncertainty": [
+    "Survivors are attributed by enclosing function and mutator; a swap of two same-mutator survivors inside one function is not distinguishable with v1 evidence.",
+    "The per-mutant comparison for orchestrator #20 is verified only when the gates evaluate it in CI under the new policy."
+  ]
+}
