@@ -76,3 +76,10 @@
 - Revision: 6d54a2fe2183614645cf973f0cf4aec203e12d54
 - CI: <https://github.com/Drecoder/Genesis/actions/runs/46959672719/job/143744090510>
 - Observation: The three empty `apps/gcp` scaffolds and their test were removed after a consumer check, and the acceptance tests now cover only built modules (AWS networking and compute, GCP compute); all passed. The factory-wide rule landed in EEP #153 (5bf118f). KAN-149.
+
+## 2026-12-07: F-0034 — Plan pool scaled up from zero and back to zero
+
+- PR: <https://github.com/Drecoder/sovereign-vpc-gcp/pull/83>
+- Revision: 7619566fb60db43baf34e90bbadcde135ecbafe6
+- CI: <https://github.com/Drecoder/sovereign-vpc-gcp/actions/runs/47768495883/job/146459082464>
+- Observation: With the plan pool at 0, #83's jobs queued at 07:01:39Z; runner-scaler run 47768501224 (07:01:57Z) logged current 0, queued 2, target 2; the jobs ran on ephemeral runners ci-runner-plan-0fd0-45f70d (07:03:08–07:17:23Z) and ci-runner-plan-t6j9-9ba252 (07:03:56–07:15:57Z) and passed; run 47770462443 (07:16Z) held target 2 while a job ran; run 47770978817 (07:20:28Z) set target 0 after the last job ended at 07:20:07Z; run 47771445907 (07:23Z) showed current 0. This meets F-0034's recorded verification for the plan pool. Not closed: KAN-119 still needs the designed-to-fail queued-age alert run (F-0084) and the F-0091, F-0052 and F-0086 proofs, and the scaler's log lines carry no trace_id. <https://github.com/Drecoder/sovereign-vpc-gcp/actions/runs/47768501224> <https://github.com/Drecoder/sovereign-vpc-gcp/actions/runs/47770978817> <https://github.com/Drecoder/sovereign-vpc-gcp/actions/runs/47771445907> (KAN-119, owner decision 11)
