@@ -43,7 +43,7 @@ Commit it under the agent's own commit identity, cite the session's ticket in th
 
 After the handoff reaches the authoritative store, refresh the authorized provider and verify that the new handoff and its relevant relationships are retrievable. Record any pending merge or incomplete verification.
 
-If the store's folder doesn't exist on the default branch yet, write the handoff where the previous one was (the fallback location in your bindings) and say so in the handoff.
+The handoff store, and the store for any session record the handoff links to, is the shared store your bindings name: persistent, and readable by every authorized agent and scheduled process in any execution environment. A location that only one agent or one host can read is not shared, so saving there does not persist the record. Use the fallback location in your bindings only when the shared store cannot be written, for example because its folder doesn't exist on the default branch yet. Say in the handoff and in the owner summary that the copy is not shared, and move it to the shared store through the change route as soon as the store can be written.
 
 ## Shape (sections in this order; omit a section only if it is empty)
 
