@@ -138,3 +138,46 @@ jobs:
           docker run --rm -v "$PWD:/work:ro" -v "$kappa:/kappa:ro" -w /work -e PYTHONDONTWRITEBYTECODE=1 \
             "$PYTHON_IMAGE" python tests/journal/kappa.py check --commits /kappa/commits.tsv --head /work \
             --journal /kappa/journal.md --register /kappa/register.json
+
+      # Additive-only authority (AGENTS.md, Agent Rules; KAN-159): a pull request by an agent listed
+      # in schemas/additive_only_policy.v1.json may add lines and files under a protected path, but
+      # never remove or change a line, delete or rename a file, or switch a control off. The check
+      # and its policy are read from the base branch, so a pull request cannot loosen the rule that
+      # judges it, and the diff runs from the merge base. Any other author is not applicable. An
+      # unreadable policy or a missing merge base fails closed. The central gates run the same check
+      # for consumer repositories (sovereign-vpc-gcp GATE_ADDITIVE).
+      - name: Additive-only authority
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+          JSONSCHEMA_VERSION: "4.26.0"
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/additive"
+          for f in tests/contracts/additive_only_reference.py schemas/additive_only_policy.v1.json \
+                   schemas/additive_only_policy.v1.schema.json; do
+            mkdir -p "$d/base/$(dirname "$f")"
+            git show "$BASE_SHA:$f" > "$d/base/$f"
+          done
+          policy="$d/base/schemas/additive_only_policy.v1.json"
+          # 0 listed, 3 not listed; anything else (an unreadable or malformed policy) fails closed.
+          listed=0
+          python3 -c 'import json, sys; sys.exit(0 if sys.argv[2] in json.load(open(sys.argv[1]))["agents"] else 3)' \
+            "$policy" "$PR_AUTHOR" || listed=$?
+          case "$listed" in
+            0) ;;
+            3) echo "additive-only: $PR_AUTHOR is not listed in additive_only_policy.v1; not applicable"; exit 0 ;;
+            *) echo "::error::additive-only: the policy could not be read (exit $listed): failing closed"; exit 1 ;;
+          esac
+          python3 -m venv "$d/venv"
+          "$d/venv/bin/pip" install --quiet "jsonschema==$JSONSCHEMA_VERSION"
+          merge_base=$(git merge-base "$BASE_SHA" "$HEAD_SHA") || { echo "::error::no merge base: failing closed"; exit 1; }
+          status=0
+          "$d/venv/bin/python" "$d/base/tests/contracts/additive_only_reference.py" "$policy" "$PR_AUTHOR" "$merge_base" "$HEAD_SHA" || status=$?
+          case "$status" in
+            0) ;;
+            1) echo "::error::additive-only: $PR_AUTHOR may only add under protected paths; this pull request removes, changes or weakens a control (see the violations above)"; exit 1 ;;
+            *) echo "::error::additive-only: the check reached no decision (exit $status): failing closed"; exit 1 ;;
+          esac
