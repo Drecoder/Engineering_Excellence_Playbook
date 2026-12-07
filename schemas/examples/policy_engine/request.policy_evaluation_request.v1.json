@@ -5,8 +5,8 @@
   "merge_base": "1f0c6b2d9a4e8f7a3c5b1d0e2f4a6c8e0b2d4f6a",
   "policy": {
     "path": "quality_policy.v1.json",
-    "sha256": "8b98cac8e5dc4515ad58b957c8691328aab741e478d41bc56db1ee0356ab47cb",
-    "policy_version": "2.2.0"
+    "sha256": "e4a540dc1f7056c297edb8ea2db0a128601c838d5c99562beabbb4502f5b503c",
+    "policy_version": "2.3.0"
   },
   "candidate": {
     "path": "candidate.quality_metrics.v1.json",

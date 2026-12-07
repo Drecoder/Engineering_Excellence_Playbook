@@ -481,6 +481,398 @@
    }
   },
   {
+   "name": "a module whose score falls only because killed mutants were removed, with the same survivors, passes",
+   "patch": {
+    "baseline": [
+     {
+      "op": "add",
+      "path": "/modules/1/mutation/survivors",
+      "value": [
+       {
+        "line": 12,
+        "mutator": "ConditionalExpression"
+       }
+      ]
+     }
+    ],
+    "candidate": [
+     {
+      "op": "replace",
+      "path": "/modules/1/mutation/killed",
+      "value": 17
+     }
+    ]
+   },
+   "expect": {
+    "decision": "PASS",
+    "rules": []
+   }
+  },
+  {
+   "name": "a module whose score falls with a new survivor blocks",
+   "patch": {
+    "baseline": [
+     {
+      "op": "add",
+      "path": "/modules/1/mutation/survivors",
+      "value": [
+       {
+        "line": 12,
+        "mutator": "ConditionalExpression"
+       }
+      ]
+     }
+    ],
+    "candidate": [
+     {
+      "op": "replace",
+      "path": "/modules/1/mutation/killed",
+      "value": 16
+     },
+     {
+      "op": "replace",
+      "path": "/modules/1/mutation/survived",
+      "value": 2
+     },
+     {
+      "op": "replace",
+      "path": "/modules/1/mutation/survivors",
+      "value": [
+       {
+        "line": 12,
+        "mutator": "ConditionalExpression"
+       },
+       {
+        "line": 25,
+        "mutator": "StringLiteral"
+       }
+      ]
+     }
+    ]
+   },
+   "expect": {
+    "decision": "BLOCK",
+    "rules": [
+     "QP-021"
+    ]
+   }
+  },
+  {
+   "name": "a module whose score falls with a survivor moved to another function blocks",
+   "patch": {
+    "baseline": [
+     {
+      "op": "add",
+      "path": "/modules/1/mutation/survivors",
+      "value": [
+       {
+        "line": 12,
+        "mutator": "ConditionalExpression"
+       }
+      ]
+     }
+    ],
+    "candidate": [
+     {
+      "op": "replace",
+      "path": "/modules/1/mutation/killed",
+      "value": 17
+     },
+     {
+      "op": "replace",
+      "path": "/modules/1/mutation/survivors",
+      "value": [
+       {
+        "line": 25,
+        "mutator": "ConditionalExpression"
+       }
+      ]
+     }
+    ]
+   },
+   "expect": {
+    "decision": "BLOCK",
+    "rules": [
+     "QP-021"
+    ]
+   }
+  },
+  {
+   "name": "a module whose score falls with a survivor that changed mutator blocks",
+   "patch": {
+    "baseline": [
+     {
+      "op": "add",
+      "path": "/modules/1/mutation/survivors",
+      "value": [
+       {
+        "line": 12,
+        "mutator": "ConditionalExpression"
+       }
+      ]
+     }
+    ],
+    "candidate": [
+     {
+      "op": "replace",
+      "path": "/modules/1/mutation/killed",
+      "value": 17
+     },
+     {
+      "op": "replace",
+      "path": "/modules/1/mutation/survivors",
+      "value": [
+       {
+        "line": 12,
+        "mutator": "EqualityOperator"
+       }
+      ]
+     }
+    ]
+   },
+   "expect": {
+    "decision": "BLOCK",
+    "rules": [
+     "QP-021"
+    ]
+   }
+  },
+  {
+   "name": "a module whose score falls without a complete candidate survivor list blocks on the ratio",
+   "patch": {
+    "baseline": [
+     {
+      "op": "add",
+      "path": "/modules/1/mutation/survivors",
+      "value": [
+       {
+        "line": 12,
+        "mutator": "ConditionalExpression"
+       }
+      ]
+     }
+    ],
+    "candidate": [
+     {
+      "op": "replace",
+      "path": "/modules/1/mutation/killed",
+      "value": 17
+     },
+     {
+      "op": "remove",
+      "path": "/modules/1/mutation/survivors"
+     }
+    ]
+   },
+   "expect": {
+    "decision": "BLOCK",
+    "rules": [
+     "QP-021"
+    ]
+   }
+  },
+  {
+   "name": "a module whose score falls with an incomplete baseline survivor list blocks on the ratio",
+   "patch": {
+    "baseline": [
+     {
+      "op": "replace",
+      "path": "/modules/1/mutation/killed",
+      "value": 37
+     },
+     {
+      "op": "replace",
+      "path": "/modules/1/mutation/survived",
+      "value": 2
+     },
+     {
+      "op": "add",
+      "path": "/modules/1/mutation/survivors",
+      "value": [
+       {
+        "line": 12,
+        "mutator": "ConditionalExpression"
+       }
+      ]
+     }
+    ],
+    "candidate": [
+     {
+      "op": "replace",
+      "path": "/modules/1/mutation/killed",
+      "value": 17
+     }
+    ]
+   },
+   "expect": {
+    "decision": "BLOCK",
+    "rules": [
+     "QP-021"
+    ]
+   }
+  },
+  {
+   "name": "a module whose score falls with one more survivor of the same kind in the same function blocks",
+   "patch": {
+    "baseline": [
+     {
+      "op": "add",
+      "path": "/modules/1/mutation/survivors",
+      "value": [
+       {
+        "line": 12,
+        "mutator": "ConditionalExpression"
+       }
+      ]
+     }
+    ],
+    "candidate": [
+     {
+      "op": "replace",
+      "path": "/modules/1/mutation/killed",
+      "value": 16
+     },
+     {
+      "op": "replace",
+      "path": "/modules/1/mutation/survived",
+      "value": 2
+     },
+     {
+      "op": "replace",
+      "path": "/modules/1/mutation/survivors",
+      "value": [
+       {
+        "line": 12,
+        "mutator": "ConditionalExpression"
+       },
+       {
+        "line": 15,
+        "mutator": "ConditionalExpression"
+       }
+      ]
+     }
+    ]
+   },
+   "expect": {
+    "decision": "BLOCK",
+    "rules": [
+     "QP-021"
+    ]
+   }
+  },
+  {
+   "name": "a survivor is attributed to its innermost function, so one leaving a nested function blocks",
+   "patch": {
+    "baseline": [
+     {
+      "op": "add",
+      "path": "/modules/1/functions/1",
+      "value": {
+       "name": "acquire.retry",
+       "start_line": 10,
+       "end_line": 14,
+       "complexity": 1,
+       "lines_instrumented": 4,
+       "lines_hit": 4
+      }
+     },
+     {
+      "op": "add",
+      "path": "/modules/1/mutation/survivors",
+      "value": [
+       {
+        "line": 12,
+        "mutator": "ConditionalExpression"
+       }
+      ]
+     }
+    ],
+    "candidate": [
+     {
+      "op": "add",
+      "path": "/modules/1/functions/1",
+      "value": {
+       "name": "acquire.retry",
+       "start_line": 10,
+       "end_line": 14,
+       "complexity": 1,
+       "lines_instrumented": 4,
+       "lines_hit": 4
+      }
+     },
+     {
+      "op": "replace",
+      "path": "/modules/1/mutation/killed",
+      "value": 17
+     },
+     {
+      "op": "replace",
+      "path": "/modules/1/mutation/survivors",
+      "value": [
+       {
+        "line": 16,
+        "mutator": "ConditionalExpression"
+       }
+      ]
+     }
+    ]
+   },
+   "expect": {
+    "decision": "BLOCK",
+    "rules": [
+     "QP-021"
+    ]
+   }
+  },
+  {
+   "name": "an uncovered mutant counts as a listed survivor, so the same uncovered mutant with a killed mutant removed passes",
+   "patch": {
+    "baseline": [
+     {
+      "op": "replace",
+      "path": "/modules/1/mutation/survived",
+      "value": 0
+     },
+     {
+      "op": "replace",
+      "path": "/modules/1/mutation/no_coverage",
+      "value": 1
+     },
+     {
+      "op": "add",
+      "path": "/modules/1/mutation/survivors",
+      "value": [
+       {
+        "line": 12,
+        "mutator": "ConditionalExpression"
+       }
+      ]
+     }
+    ],
+    "candidate": [
+     {
+      "op": "replace",
+      "path": "/modules/1/mutation/killed",
+      "value": 17
+     },
+     {
+      "op": "replace",
+      "path": "/modules/1/mutation/survived",
+      "value": 0
+     },
+     {
+      "op": "replace",
+      "path": "/modules/1/mutation/no_coverage",
+      "value": 1
+     }
+    ]
+   },
+   "expect": {
+    "decision": "PASS",
+    "rules": []
+   }
+  },
+  {
    "name": "a changed module's mutation score falling into the red zone quarantines",
    "patch": {
     "candidate": [
@@ -1079,7 +1471,7 @@
      {
       "op": "replace",
       "path": "/policy/policy_version",
-      "value": "2.3.0"
+      "value": "2.4.0"
      }
     ]
    },
