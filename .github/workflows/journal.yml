@@ -162,22 +162,30 @@ jobs:
             git show "$BASE_SHA:$f" > "$d/base/$f"
           done
           policy="$d/base/schemas/additive_only_policy.v1.json"
+          merge_base=$(git merge-base "$BASE_SHA" "$HEAD_SHA") || { echo "::error::no merge base: failing closed"; exit 1; }
+          # The pull request's author, then the author of each of its commits: Copilot's pull
+          # requests open under the assigning user's account (sovereign-vpc-gcp #87), so a listed
+          # agent's commits are held too, as in the central gates (sovereign-vpc-gcp #85).
           # 0 listed, 3 not listed; anything else (an unreadable or malformed policy) fails closed.
           listed=0
-          python3 -c 'import json, sys; sys.exit(0 if sys.argv[2] in json.load(open(sys.argv[1]))["agents"] else 3)' \
-            "$policy" "$PR_AUTHOR" || listed=$?
+          holder=$( { printf '%s\n' "$PR_AUTHOR"; git log --format=%an "$merge_base..$HEAD_SHA"; } | \
+            python3 -c 'import json, sys
+          agents = json.load(open(sys.argv[1]))["agents"]
+          hit = next((n for n in (l.strip() for l in sys.stdin) if n in agents), None)
+          print(hit or "")
+          sys.exit(0 if hit else 3)' "$policy" ) || listed=$?
           case "$listed" in
             0) ;;
-            3) echo "additive-only: $PR_AUTHOR is not listed in additive_only_policy.v1; not applicable"; exit 0 ;;
+            3) echo "additive-only: $PR_AUTHOR and this pull request's commit authors are not listed in additive_only_policy.v1; not applicable"; exit 0 ;;
             *) echo "::error::additive-only: the policy could not be read (exit $listed): failing closed"; exit 1 ;;
           esac
+          echo "additive-only: held for $holder"
           python3 -m venv "$d/venv"
           "$d/venv/bin/pip" install --quiet "jsonschema==$JSONSCHEMA_VERSION"
-          merge_base=$(git merge-base "$BASE_SHA" "$HEAD_SHA") || { echo "::error::no merge base: failing closed"; exit 1; }
           status=0
-          "$d/venv/bin/python" "$d/base/tests/contracts/additive_only_reference.py" "$policy" "$PR_AUTHOR" "$merge_base" "$HEAD_SHA" || status=$?
+          "$d/venv/bin/python" "$d/base/tests/contracts/additive_only_reference.py" "$policy" "$holder" "$merge_base" "$HEAD_SHA" || status=$?
           case "$status" in
             0) ;;
-            1) echo "::error::additive-only: $PR_AUTHOR may only add under protected paths; this pull request removes, changes or weakens a control (see the violations above)"; exit 1 ;;
+            1) echo "::error::additive-only: $holder may only add under protected paths; this pull request removes, changes or weakens a control (see the violations above)"; exit 1 ;;
             *) echo "::error::additive-only: the check reached no decision (exit $status): failing closed"; exit 1 ;;
           esac
