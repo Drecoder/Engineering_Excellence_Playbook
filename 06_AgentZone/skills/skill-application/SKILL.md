@@ -26,7 +26,8 @@ The skills stay environment-neutral. One private bindings document per environme
 | Work tracker | Where tickets and finding IDs live |
 | Change route | How agent changes land: branch, bot identity, human merge |
 | Findings record | The corrective-action register |
-| Handoff store | Where handoffs live, per-agent folders, any manifest, the fallback location |
+| Shared intelligence store | The one persistent store, with its approved publication and verification route, that every authorized agent and scheduled process can read in any execution environment. Handoffs and session records persist there; a location only one agent or host can read does not qualify |
+| Handoff store | Where handoffs live inside the shared intelligence store: per-agent folders, any manifest, the fallback location |
 | Standing authorized operations | What agents do without asking each time |
 | Context provider (optional) | Where shared context is hydrated from |
 | Status inventory (optional) | A reference map of work |

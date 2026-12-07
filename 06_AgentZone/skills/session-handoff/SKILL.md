@@ -39,11 +39,13 @@ Use the [Skill Application intake](../skill-application/SKILL.md#context-acquisi
 
 `<handoff store>/<agent>/handoff-YYYY-MM-DD.md`, one folder per agent; `handoff-YYYY-MM-DD-b.md`, `-c` ... for later sessions the same day. An agent writes only its own folder. Never edit, rename or delete an earlier handoff, yours or another agent's.
 
-Commit it under the agent's own commit identity, cite the session's ticket in the message, and submit it through the change route. Never push to the default branch. Until the PR merges, the next session reads it from that branch.
+The handoff persists in the handoff store, inside the shared intelligence store your bindings name ([Skill Application](../skill-application/SKILL.md#bindings)). It carries the session's decisions, evidence, blockers and next actions.
 
-After the handoff reaches the authoritative store, refresh the authorized provider and verify that the new handoff and its relevant relationships are retrievable. Record any pending merge or incomplete verification.
+Commit it under the agent's own commit identity, cite the session's ticket in the message, and submit it through the change route and the approved publication and verification route. Never push to the default branch. Until the PR merges, the next session reads it from that branch.
 
-If the store's folder doesn't exist on the default branch yet, write the handoff where the previous one was (the fallback location in your bindings) and say so in the handoff.
+After the handoff reaches the shared intelligence store, refresh the authorized provider and verify that authorized agents can retrieve the new handoff and its relevant relationships from there. Record any pending merge or incomplete verification.
+
+A handoff is complete only when it is persisted there. If the store cannot be written or retrieval fails, report the persistence failure in the handoff and the owner summary; never treat the handoff as complete. A copy that only one agent or host can read is not persisted. Write to the bindings' fallback location only while the store cannot be written (for example, its folder doesn't exist on the default branch yet), say so in the handoff, and move the copy to the store through the change route as soon as it can be written.
 
 ## Shape (sections in this order; omit a section only if it is empty)
 
