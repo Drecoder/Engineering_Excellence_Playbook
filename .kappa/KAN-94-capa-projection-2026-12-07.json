@@ -1,0 +1,131 @@
+{
+  "schema_version": "kappa_learning.v1",
+  "agent": "builder",
+  "work": {
+    "ticket": "KAN-94",
+    "repository": "Drecoder/Engineering_Excellence_Playbook",
+    "problem": "Project capa issues #175 and #176 (filed 2026-12-07 under owner decision 10) through the existing append-only projector, so push-to-main and the daily run do not fail on unprojected issues."
+  },
+  "kappa": {
+    "status": "consulted",
+    "register_sha256": "85e855db0fba3fd656f3dcd0d087eab675a0fc9729805ce648816a79f4ba4e38",
+    "journal_sha256": "7273e2740dd095b30c3a261bd3ef8fd7457941204414a15480d2bfa21232e76b"
+  },
+  "query": {
+    "component": "playbook",
+    "rule_ids": [
+      "AGENTS.md#Agent Rules"
+    ],
+    "fingerprints": [
+      "kappa-first"
+    ]
+  },
+  "result": "matches",
+  "classification": "related",
+  "findings": [
+    {
+      "id": "F-0014",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "The projection appends two new source records with the existing projector and does not change this finding or its control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0019",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "The projection appends two new source records with the existing projector and does not change this finding or its control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0022",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "The projection appends two new source records with the existing projector and does not change this finding or its control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0029",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "The projection appends two new source records with the existing projector and does not change this finding or its control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0030",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "The projection appends two new source records with the existing projector and does not change this finding or its control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0035",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "The projection appends two new source records with the existing projector and does not change this finding or its control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0037",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "The projection appends two new source records with the existing projector and does not change this finding or its control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0046",
+      "relation": "related",
+      "applies": true,
+      "reason": "This pull request lands in the EEP through its accepted exception route; every commit is authored by the Claude identity, never the owner's.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0047",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "The projection appends two new source records with the existing projector and does not change this finding or its control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0060",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "The projection appends two new source records with the existing projector and does not change this finding or its control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0099",
+      "relation": "related",
+      "applies": true,
+      "reason": "Both new findings are projected without a ticket because only the owner creates tickets; the daily run reports them as intake incomplete until the owner adds them.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0124",
+      "relation": "related",
+      "applies": true,
+      "reason": "The EEP has no agent-pr caller, so this PR is opened by the session's GitHub identity under the accepted EEP exception; F-0124 stays open and unchanged.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0129",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "The projection appends two new source records with the existing projector and does not change this finding or its control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0143",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "The projection appends two new source records with the existing projector and does not change this finding or its control.",
+      "reuses_correction": false
+    }
+  ],
+  "lessons": [
+    "Use projector output only; keep the issues as the single source, with their dates and drafts, and leave earlier journal and register history untouched."
+  ],
+  "uncertainty": [
+    "Severity and ticket for F-0175 and F-0176 are proposals until the owner reviews the issues; tickets do not exist yet."
+  ]
+}
