@@ -105,7 +105,7 @@ Values are rounded to 4 decimal places, half-even, only in the output.
 
 ## 6️⃣ The Rules
 
-The thresholds and rule set are `schemas/quality_policy.v1.json`, version 2.2.0. Changing a
+The thresholds and rule set are `schemas/quality_policy.v1.json`, version 2.3.0. Changing a
 threshold is a new `policy_version` through a reviewed pull request.
 
 | Stage | Rule | Checks | Decision |
@@ -121,7 +121,7 @@ threshold is a new `policy_version` through a reviewed pull request.
 | Red | QP-012 | No new or changed function has complexity > 20 | QUARANTINE |
 | Red | QP-013 | Mutation score not below 50% (new module, or a score that falls below 50% in this change) | QUARANTINE |
 | Ratchet | QP-020 | No existing function's CRAP rises above its baseline | BLOCK |
-| Ratchet | QP-021 | No module's mutation score falls below its baseline | BLOCK |
+| Ratchet | QP-021 | No module's mutation score falls below its baseline, unless no mutant newly survives | BLOCK |
 | Ratchet | QP-022 | A module's complexity, summed over its existing functions, does not rise | BLOCK |
 | Ratchet | QP-023 | A module's line coverage, over its existing functions, does not fall | BLOCK |
 | Ratchet | QP-024 | No new vulnerability of moderate, high or unknown severity | BLOCK |
@@ -134,6 +134,13 @@ threshold is a new `policy_version` through a reviewed pull request.
   a CRAP of 30 passes as long as it gets no worse. Touching it brings it into the zones, so the
   change must bring it to green: whoever edits a function owns its score. A legacy module whose
   mutation score is already below a boundary is held by its ratchet, not quarantined on every touch.
+- **QP-021 ratchets detection, not the ratio** (2.3.0, F-0159). Removing a killed mutant, such as a
+  literal replaced by a named constant, lowers the score without weakening a test. A score that falls
+  passes only when both commits list every survived and uncovered mutant (`survivors`) and each one in
+  the candidate, counted by its enclosing function and mutator, was already undetected in the
+  baseline. An absent, truncated or incomplete list falls back to the ratio, so missing evidence
+  never relaxes the rule. Two same-mutator survivors swapping places inside one function cannot be
+  told apart with this evidence.
 - **Ratchets cover every module in both commits,** not only changed ones, so deleting tests that an
   unchanged module relied on is caught (QP-020, QP-023).
 - **Module complexity and coverage count existing functions only.** New functions are held by their
