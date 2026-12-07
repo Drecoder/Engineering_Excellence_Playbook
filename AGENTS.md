@@ -520,6 +520,14 @@ Rules for the Builder / Reviewer agents and any future agent in the control plan
   agent (e.g. GitHub Copilot) may **propose** — open a PR, push to a PR branch — but its output
   passes the same deterministic gates and the same human-approved merge, and never bypasses them.
   Branch protection is what enforces this for every agent, ours and theirs alike.
+- **Additive-only agents add controls, never weaken them.** An agent listed in
+  `schemas/additive_only_policy.v1.json` (an R&D agent such as GitHub Copilot) may propose new CI
+  capabilities, gates and skills. Under a protected path (CI, quality floors, skills, contracts,
+  agent rules), its pull request may add lines and files. It may not remove or change an existing
+  line, delete or rename a file, or add a line that switches a control off. The check
+  `tests/contracts/additive_only_reference.py` decides from the diff, never from the agent's
+  description, and fails closed. The agent never approves, merges, promotes or activates its own
+  change, and the policy file changes only through a reviewed change with a human code owner.
 - **Model weight is a ladder, not a tier.** Rules, then a complexity assessor, produce a continuous
   difficulty score that selects the cheapest model that fits (config-driven rungs); the fail-closed
   ceiling forces the top rung. Spend compute proportional to difficulty
