@@ -1,0 +1,122 @@
+{
+  "schema_version": "kappa_learning.v1",
+  "agent": "builder",
+  "work": {
+    "ticket": "KAN-14",
+    "repository": "Drecoder/Engineering_Excellence_Playbook",
+    "problem": "Append the merged, CI-verified evidence for KAN-14's findings F-0021, F-0022 and F-0159 to the CAPA evidence history, without changing any register row (closure stays with the owner)."
+  },
+  "kappa": {
+    "status": "consulted",
+    "register_sha256": "f84c5b8260e60329bd7a615b5bda2279d9c22141d7e48a05537f715571d6ca29",
+    "journal_sha256": "1ddee4f2dc2c5e0e69d8fd13ca46b06d35e44788490ef17feebf77bca107e0df"
+  },
+  "query": {
+    "component": "factory-orchestrator",
+    "rule_ids": [
+      "AGENTS.md#Test Quality Rules"
+    ],
+    "fingerprints": []
+  },
+  "result": "matches",
+  "classification": "related",
+  "findings": [
+    {
+      "id": "F-0021",
+      "relation": "same",
+      "applies": true,
+      "reason": "Evidence: the item 9 fence contract test (orchestrator #3) passes against the real fence in CI; its kill of the owner-only mutant is not shown by a CI run here, so the row stays open.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0022",
+      "relation": "same",
+      "applies": true,
+      "reason": "Evidence: the Jira ticket parsing contract tests (orchestrator #10), committed failing first, pass in CI with KAN-59's real body as the valid case, which is the recorded verification.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0023",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change appends evidence observations for KAN-14's findings; it does not change this finding, its register row or its control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0027",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change appends evidence observations for KAN-14's findings; it does not change this finding, its register row or its control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0029",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change appends evidence observations for KAN-14's findings; it does not change this finding, its register row or its control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0058",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change appends evidence observations for KAN-14's findings; it does not change this finding, its register row or its control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0096",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change appends evidence observations for KAN-14's findings; it does not change this finding, its register row or its control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0124",
+      "relation": "related",
+      "applies": true,
+      "reason": "This EEP pull request is opened under the session's GitHub identity through the accepted EEP exception; F-0124 stays open and unchanged.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0155",
+      "relation": "related",
+      "applies": true,
+      "reason": "Same CRAP job: #20's run finished well inside its timeout, but this entry does not evidence F-0155's correction.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0157",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change appends evidence observations for KAN-14's findings; it does not change this finding, its register row or its control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0158",
+      "relation": "related",
+      "applies": true,
+      "reason": "Test-only PRs are still not measured by the mutation gate; this evidence does not rely on one.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0159",
+      "relation": "same",
+      "applies": true,
+      "reason": "Evidence: orchestrator #20's CRAP gate decides PASS under policy 2.3.0 with no test or threshold change; the policy-engine service half of the verification is not established here.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0175",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change appends evidence observations for KAN-14's findings; it does not change this finding, its register row or its control.",
+      "reuses_correction": false
+    }
+  ],
+  "lessons": [
+    "Evidence states exactly what the cited run shows; a verification half that no run shows stays named as open."
+  ],
+  "uncertainty": [
+    "Whether the policy-engine service runs policy 2.3.0's vectors, and whether a CI run shows the owner-only fence mutant killed, are not established here."
+  ]
+}

@@ -83,3 +83,24 @@
 - Revision: 7619566fb60db43baf34e90bbadcde135ecbafe6
 - CI: <https://github.com/Drecoder/sovereign-vpc-gcp/actions/runs/47768495883/job/146459082464>
 - Observation: With the plan pool at 0, #83's jobs queued at 07:01:39Z; runner-scaler run 47768501224 (07:01:57Z) logged current 0, queued 2, target 2; the jobs ran on ephemeral runners ci-runner-plan-0fd0-45f70d (07:03:08–07:17:23Z) and ci-runner-plan-t6j9-9ba252 (07:03:56–07:15:57Z) and passed; run 47770462443 (07:16Z) held target 2 while a job ran; run 47770978817 (07:20:28Z) set target 0 after the last job ended at 07:20:07Z; run 47771445907 (07:23Z) showed current 0. This meets F-0034's recorded verification for the plan pool. Not closed: KAN-119 still needs the designed-to-fail queued-age alert run (F-0084) and the F-0091, F-0052 and F-0086 proofs, and the scaler's log lines carry no trace_id. <https://github.com/Drecoder/sovereign-vpc-gcp/actions/runs/47768501224> <https://github.com/Drecoder/sovereign-vpc-gcp/actions/runs/47770978817> <https://github.com/Drecoder/sovereign-vpc-gcp/actions/runs/47771445907> (KAN-119, owner decision 11)
+
+## 2026-12-07: F-0022 — Jira ticket parsing contract tests pass in CI
+
+- PR: <https://github.com/Drecoder/factory-orchestrator/pull/10>
+- Revision: 2e1c24e088077f784889568e57fc8a5a02696b69
+- CI: <https://github.com/Drecoder/factory-orchestrator/actions/runs/45430709389/job/138575048894>
+- Observation: The Jira adapter's parsing contract tests (`test/contract/jira-ticket.test.ts`) were committed failing in fb99ad6, then passed with the parser in 2e1c24e. They include KAN-59's real body (`test/contract/fixtures/KAN-59.description.md`) as the valid case. The TypeScript gates and the Gates verdict passed on that head (verdict job 138601257090). This meets F-0022's recorded verification ("pending until the adapter and its tests exist"); the register row is unchanged, and closure is the owner's (KAN-14).
+
+## 2026-12-07: F-0021 — Fence contract test passes against the real fence
+
+- PR: <https://github.com/Drecoder/factory-orchestrator/pull/3>
+- Revision: d1c6a55069d44e1ada082be68911c22c10430680
+- CI: <https://github.com/Drecoder/factory-orchestrator/actions/runs/42685403961/job/129390833602>
+- Observation: The item 9 contract test (8008cc9: a lease held with T2/O refuses a write carrying T1/O) passed in the TypeScript gates against the real fence. Not shown by this run: the test failing against the owner-only mutant, and KAN-58's fixture failing on a surviving mutant. Both halves of F-0021's verification stay open, and the row is unchanged (KAN-14).
+
+## 2026-12-07: F-0159 — #20 passes the CRAP gate under QP-021 policy 2.3.0
+
+- PR: <https://github.com/Drecoder/factory-orchestrator/pull/20>
+- Revision: b4210870deff81278103af30c7881d346bde6b47
+- CI: <https://github.com/Drecoder/factory-orchestrator/actions/runs/47769938066/job/146463793282>
+- Observation: On head b421087 the CRAP job reported "Policy Engine policy-engine-reference 2.3.0", Decision PASS. Neither tests nor thresholds were changed after EEP #173 (2f264cb) ratcheted detection instead of the ratio. #20 merged as 260d60a. The other half of F-0159's verification ("both vectors pass ... in the policy-engine service") is not established here, and the row is unchanged (KAN-14).
