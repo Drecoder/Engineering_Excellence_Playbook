@@ -1,0 +1,129 @@
+{
+  "schema_version": "kappa_learning.v1",
+  "agent": "builder",
+  "work": {
+    "ticket": "KAN-14",
+    "repository": "Drecoder/Engineering_Excellence_Playbook",
+    "problem": "Append CI evidence for both halves of F-0021's verification (owner-only fence mutant killed; mutation-gate fixture fails on a survivor) to the CAPA evidence history, without changing its register row (closure stays with the owner)."
+  },
+  "kappa": {
+    "status": "consulted",
+    "register_sha256": "86df44b7d88a8ccdd6e0c488f6045e8eafa34d76189919720a1c8e8068d1f7b6",
+    "journal_sha256": "ba358d7dcd68742270f89e519f71c5b44670e9fc44e21de05adf517d56b2042b"
+  },
+  "query": {
+    "component": "factory-orchestrator",
+    "rule_ids": [
+      "AGENTS.md#Test Quality Rules"
+    ],
+    "fingerprints": []
+  },
+  "result": "matches",
+  "classification": "related",
+  "findings": [
+    {
+      "id": "F-0021",
+      "relation": "same",
+      "applies": true,
+      "reason": "Evidence for both verification halves: (a) a designed-to-fail PR (orchestrator #24, closed unmerged) carrying the owner-only mutant fails the four T1/T2-same-owner fence contract tests and acceptance test 12 in independent CI; (b) the central mutation gate's fixture fails on a surviving mutant in the gates self-test. The register row is not changed here; closure is the owner's decision through CAPA intake.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0022",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change appends verification evidence for F-0021 only; it does not change this finding, its register row or its control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0023",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change appends verification evidence for F-0021 only; it does not change this finding, its register row or its control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0027",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change appends verification evidence for F-0021 only; it does not change this finding, its register row or its control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0029",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change appends verification evidence for F-0021 only; it does not change this finding, its register row or its control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0058",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change appends verification evidence for F-0021 only; it does not change this finding, its register row or its control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0096",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change appends verification evidence for F-0021 only; it does not change this finding, its register row or its control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0124",
+      "relation": "related",
+      "applies": true,
+      "reason": "This EEP pull request is opened under the session's GitHub identity through the accepted EEP exception; F-0124 stays open and unchanged.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0155",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change appends verification evidence for F-0021 only; it does not change this finding, its register row or its control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0157",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change appends verification evidence for F-0021 only; it does not change this finding, its register row or its control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0158",
+      "relation": "related",
+      "applies": true,
+      "reason": "The mutation gate does not generate an operand-removal mutant, so the owner-only mutant was shown by a hand mutant in CI, not by Stryker; this entry does not evidence F-0158.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0159",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change appends verification evidence for F-0021 only; it does not change this finding, its register row or its control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0175",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change appends verification evidence for F-0021 only; it does not change this finding, its register row or its control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0184",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change appends verification evidence for F-0021 only; it does not change this finding, its register row or its control.",
+      "reuses_correction": false
+    }
+  ],
+  "lessons": [
+    "A mutant the mutation tool cannot generate is shown by a designed-to-fail PR in independent CI, closed unmerged, never by a host run."
+  ],
+  "uncertainty": [
+    "The mutation gate itself still cannot generate the operand-removal mutant; a future change re-introducing an owner-only fence is caught by the contract tests, not by Stryker."
+  ]
+}
