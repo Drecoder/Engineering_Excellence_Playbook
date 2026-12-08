@@ -149,6 +149,42 @@
       "kind": "repository",
       "name": "agent-ddi-harness (the open-source DDI harness)",
       "depends_on": []
+    },
+    {
+      "id": "policy-engine",
+      "kind": "repository",
+      "name": "policy-engine (the Quality Policy Engine)",
+      "depends_on": [
+        {
+          "component": "sovereign-vpc-gcp",
+          "kind": "build"
+        },
+        {
+          "component": "playbook",
+          "kind": "contract"
+        }
+      ]
+    },
+    {
+      "id": "rig",
+      "kind": "repository",
+      "name": "rig",
+      "depends_on": [
+        {
+          "component": "sovereign-vpc-gcp",
+          "kind": "build"
+        },
+        {
+          "component": "playbook",
+          "kind": "contract"
+        }
+      ]
+    },
+    {
+      "id": "factory-sandbox",
+      "kind": "repository",
+      "name": "factory-sandbox (the G1 dry-run target)",
+      "depends_on": []
     }
   ],
   "findings": [
@@ -2624,6 +2660,178 @@
       },
       "issue": "Drecoder/Engineering_Excellence_Playbook#187",
       "ticket": "KAN-125"
+    },
+    {
+      "id": "F-0193",
+      "journal": "## 2026-12-08: A re-run job sat queued with the plan pool at zero, because job re-runs do not trigger the runner scaler",
+      "category": "reliability",
+      "severity": "medium",
+      "detected_by": "person",
+      "found": "2026-12-08",
+      "due": "2027-03-08",
+      "status": "open",
+      "refs": {
+        "rule_ids": [
+          "AGENTS.md#CI Rules",
+          "AGENTS.md#Observability Rules"
+        ],
+        "components": [
+          "sovereign-vpc-gcp",
+          "gcp-ci-project"
+        ],
+        "fingerprints": [
+          "scale-to-zero-without-trigger",
+          "rerun-not-triggering-scaler"
+        ]
+      },
+      "issue": "Drecoder/Engineering_Excellence_Playbook#193"
+    },
+    {
+      "id": "F-0194",
+      "journal": "## 2026-12-07: npm 10's bundled cross-spawn 7.0.6 (CVE-2026-137199, critical) blocks the aws-builder-agent and gcp-reviewer-agent images",
+      "category": "supply-chain",
+      "severity": "high",
+      "detected_by": "control",
+      "found": "2026-12-07",
+      "due": "2027-01-06",
+      "status": "open",
+      "refs": {
+        "rule_ids": [
+          "AGENTS.md#Supply Chain Rules",
+          "AGENTS.md#Container Rules"
+        ],
+        "components": [
+          "aws-builder-agent",
+          "gcp-reviewer-agent"
+        ],
+        "fingerprints": [
+          "critical-cve-in-base-image"
+        ]
+      },
+      "issue": "Drecoder/Engineering_Excellence_Playbook#194"
+    },
+    {
+      "id": "F-0195",
+      "journal": "## 2026-12-07: The Policy Engine and rig repositories have no protection on main",
+      "category": "security",
+      "severity": "high",
+      "detected_by": "person",
+      "found": "2026-12-07",
+      "due": "2027-01-06",
+      "status": "open",
+      "refs": {
+        "rule_ids": [
+          "AGENTS.md#Security Rules",
+          "AGENTS.md#Agent Rules"
+        ],
+        "components": [
+          "policy-engine",
+          "rig"
+        ],
+        "fingerprints": [
+          "no-branch-protection"
+        ]
+      },
+      "issue": "Drecoder/Engineering_Excellence_Playbook#195"
+    },
+    {
+      "id": "F-0196",
+      "journal": "## 2026-12-07: factory-sandbox and agent-ddi-harness have no protection on main",
+      "category": "security",
+      "severity": "high",
+      "detected_by": "person",
+      "found": "2026-12-07",
+      "due": "2027-01-06",
+      "status": "open",
+      "refs": {
+        "rule_ids": [
+          "AGENTS.md#Security Rules",
+          "AGENTS.md#Agent Rules"
+        ],
+        "components": [
+          "factory-sandbox",
+          "agent-ddi-harness"
+        ],
+        "fingerprints": [
+          "no-branch-protection"
+        ]
+      },
+      "issue": "Drecoder/Engineering_Excellence_Playbook#196"
+    },
+    {
+      "id": "F-0197",
+      "journal": "## 2026-12-07: Four consumer repositories fail the current gate contract on their KAN-159 repin",
+      "category": "ci",
+      "severity": "medium",
+      "detected_by": "control",
+      "found": "2026-12-07",
+      "due": "2027-03-07",
+      "status": "open",
+      "refs": {
+        "rule_ids": [
+          "AGENTS.md#Test Quality Rules",
+          "AGENTS.md#Container Rules"
+        ],
+        "components": [
+          "aws-builder-agent",
+          "agent-notepad",
+          "gcp-reviewer-agent",
+          "rig"
+        ],
+        "fingerprints": [
+          "gate-requirement-unmet"
+        ]
+      },
+      "issue": "Drecoder/Engineering_Excellence_Playbook#197"
+    },
+    {
+      "id": "F-0198",
+      "journal": "## 2026-12-07: gcp-reviewer-agent's bookworm base, pinned by tag, carries zlib1g CVE-2023-45853 (critical)",
+      "category": "supply-chain",
+      "severity": "medium",
+      "detected_by": "control",
+      "found": "2026-12-07",
+      "due": "2027-03-07",
+      "status": "open",
+      "refs": {
+        "rule_ids": [
+          "AGENTS.md#Container Rules",
+          "AGENTS.md#Supply Chain Rules"
+        ],
+        "components": [
+          "gcp-reviewer-agent"
+        ],
+        "fingerprints": [
+          "critical-cve-in-image"
+        ],
+        "recurs": [
+          "F-0044"
+        ]
+      },
+      "issue": "Drecoder/Engineering_Excellence_Playbook#198"
+    },
+    {
+      "id": "F-0199",
+      "journal": "## 2026-12-07: gcp-reviewer-agent's CI exception EXC-001 expired, exposing a critical IaC finding in its bench corpus",
+      "category": "ci",
+      "severity": "medium",
+      "detected_by": "control",
+      "found": "2026-12-07",
+      "due": "2027-03-07",
+      "status": "open",
+      "refs": {
+        "rule_ids": [
+          "AGENTS.md#CI Rules",
+          "AGENTS.md#Security Rules"
+        ],
+        "components": [
+          "gcp-reviewer-agent"
+        ],
+        "fingerprints": [
+          "exception-expired-unwarned"
+        ]
+      },
+      "issue": "Drecoder/Engineering_Excellence_Playbook#199"
     }
   ],
   "controls": [

@@ -2650,3 +2650,208 @@ Status: open.
   - sovereign-vpc-gcp `main` `89998e8`: `git ls-tree` lists lock files only under
     `live/dev/gcp/inference-gpu-bench` and `modules/inference`.
 - **Status:** open.
+
+## 2026-12-08: A re-run job sat queued with the plan pool at zero, because job re-runs do not trigger the runner scaler
+
+- **Rule:** "Compute runs only when called" requires a scale-from-zero path for every queued job;
+  "the platform instruments itself": queued-job age needs its own alert (AGENTS.md CI and
+  Observability Rules).
+- **Problem:** On 2026-12-08 the failed jobs of sovereign-vpc-gcp #70 were re-run with the plan pool
+  at 0. `runner-scaler` did not start: its `workflow_run` `requested` trigger fires only for new
+  runs, not re-runs. The jobs waited until a person dispatched the scaler by hand.
+- **Detection:** A person: the agent, during the KAN-125 runtime proof (handoff 2026-12-08-d,
+  technical debt table).
+- **Root cause (DRAFT):** DRAFT: the scale-from-zero trigger covers new workflow runs only; a re-run
+  of an existing run emits no event the scaler listens to. Confirmed: the trigger definition.
+  Hypothesis: no other path (the hourly sweep) is faster.
+- **Correction (DRAFT):** DRAFT: none authorized yet (owner decision Q4, 2026-12-08: recording
+  authorizes no remediation). Workaround kept for G1: dispatch `runner-scaler` by
+  `workflow_dispatch` after any re-run.
+- **Preventive action (DRAFT):** DRAFT: decided with KAN-119's drill; F-0034's acceptance criteria
+  are unchanged.
+- **Verification (DRAFT):** DRAFT: a re-run against an empty pool starts within the scaler's normal
+  latency without a manual dispatch, shown failing first.
+- **Evidence:**
+  [Drecoder/Engineering_Excellence_Playbook#193](https://github.com/Drecoder/Engineering_Excellence_Playbook/issues/193)
+  (the finding); - **Measured:** about 11 minutes queued before the manual dispatch; scaler run
+  <https://github.com/Drecoder/sovereign-vpc-gcp/actions/runs/48009507965> reported
+  `{"current":0,"queued":2,"target":2}`.
+  - **Projected, not measured:** up to 60 minutes per re-run, bounded by the hourly sweep.
+  - Re-run: <https://github.com/Drecoder/sovereign-vpc-gcp/actions/runs/47999154978> (attempt 2).
+  - Owner decision Q4 (2026-12-08): record as a recurrence of F-0034 through CAPA; severity and
+    ticket are the owner's (medium proposed: the hourly sweep is a working bound).
+  - **Same pattern as F-0034** (shared fingerprint and rule). It is not recorded as `recurs`: the
+    register reserves `recurs` for a finding closed before this one was found
+    (`findings_register.v2`, refs.recurs; tests/journal/register.py), and F-0034 was open on that
+    date. F-0034's acceptance criteria are unchanged.
+- **Status:** open.
+
+## 2026-12-07: npm 10's bundled cross-spawn 7.0.6 (CVE-2026-137199, critical) blocks the aws-builder-agent and gcp-reviewer-agent images
+
+- **Rule:** Scanners block on CRITICAL or CISA KEV; an image finding is fixed at its source, never
+  excepted (AGENTS.md Container and Security Rules).
+- **Problem:** The image scans on aws-builder-agent #47 and gcp-reviewer-agent #16 (the KAN-159
+  repins) block on `cross-spawn@7.0.6 CVE-2026-137199 (CRITICAL)`. aws-builder-agent's fix is on the
+  G1 critical path: KAN-72 step 1 changes that repository (owner decision Q6, 2026-12-08).
+- **Detection:** A control: the central gates' image scan (CRITICAL or KEV blocks).
+- **Root cause (DRAFT):** DRAFT: not the projects: neither `package-lock.json` contains cross-spawn.
+  npm 10.9.9, bundled in `node:22-*-slim`, ships `npm/node_modules/cross-spawn` 7.0.6 (via
+  `foreground-child`), and each `runtime` stage inherits `/usr/local/lib/node_modules/npm`. npm
+  10.9.11 still bundles 7.0.6; npm 11.21.3 and 12.2.3 bundle none, so a new node:22 image alone will
+  not fix it (host-run checks, provisional). Same root cause as F-0157 (factory-orchestrator).
+- **Correction (DRAFT):** DRAFT, owner's choice, no exception: (a) remove npm and corepack from the
+  `runtime` stage (the entrypoint is plain `node`); (b) a runtime base without npm (needs golden
+  tasks); (c) wait for an npm 10 with cross-spawn 7.1.x (none exists).
+- **Preventive action (DRAFT):** DRAFT: a Dependabot `docker` entry per repository (as F-0157's
+  draft).
+- **Verification (DRAFT):** DRAFT: each repository's image scan passes on its repin head with no
+  exception.
+- **Evidence:**
+  [Drecoder/Engineering_Excellence_Playbook#194](https://github.com/Drecoder/Engineering_Excellence_Playbook/issues/194)
+  (the finding); -
+  <https://github.com/Drecoder/aws-builder-agent/actions/runs/47882862203/job/146851968796>
+  - <https://github.com/Drecoder/gcp-reviewer-agent/actions/runs/47883477678/job/146854168475>
+  - Severity proposed high to match F-0157; the owner sets it.
+  - **Same pattern as F-0157** (shared fingerprint and rule). It is not recorded as `recurs`: the
+    register reserves `recurs` for a finding closed before this one was found
+    (`findings_register.v2`, refs.recurs; tests/journal/register.py), and F-0157 was open on that
+    date. F-0157's acceptance criteria are unchanged.
+- **Status:** open.
+
+## 2026-12-07: The Policy Engine and rig repositories have no protection on main
+
+- **Rule:** Staging and prod merges need human approval, enforced by branch protection with no
+  bypass; agents cannot change their evaluator (AGENTS.md Security and Agent Rules).
+- **Problem:** `GET /repos/Drecoder/{policy-engine,rig}/rules/branches/main` returns no ruleset.
+  policy-engine is the Quality Policy Engine (an evaluator); rig feeds the gates. Agent credentials
+  have pushed branches to policy-engine (#5, #6), so "agents cannot change their evaluator" rests on
+  behavior, not a control.
+- **Detection:** A person: the agent's live-ruleset reassessment, EEP #181 (2026-12-07).
+- **Root cause:** Shared with F-0038 (confirmed by F-0038's record): rulesets were added repository
+  by repository; nothing lists which repositories lack one.
+- **Correction (DRAFT):** DRAFT: the owner applies the existing factory ruleset template (no
+  deletion, no force-push, pull request, required status checks) to each repository. Settings are
+  the owner's.
+- **Preventive action:** KAN-129's scheduled protection check, shared with F-0038 (owner decision
+  Q8, 2026-12-08); no new preventive action.
+- **Verification:** Each repository returns deletion, non_fast_forward, pull_request and
+  required_status_checks on `main`.
+- **Evidence:**
+  [Drecoder/Engineering_Excellence_Playbook#195](https://github.com/Drecoder/Engineering_Excellence_Playbook/issues/195)
+  (the finding); - EEP #181 (merged 2026-12-07):
+  <https://github.com/Drecoder/Engineering_Excellence_Playbook/pull/181>
+  - Owner decision Q8 (2026-12-08): two findings recurring F-0038; severity high, evaluator group
+    first within high.
+  - Both components are added to the register's component list in the projection pull request.
+  - **Same pattern as F-0038** (shared fingerprint and rule). It is not recorded as `recurs`: the
+    register reserves `recurs` for a finding closed before this one was found
+    (`findings_register.v2`, refs.recurs; tests/journal/register.py), and F-0038 was open on that
+    date. F-0038's acceptance criteria are unchanged.
+- **Status:** open.
+
+## 2026-12-07: factory-sandbox and agent-ddi-harness have no protection on main
+
+- **Rule:** Staging and prod merges need human approval, enforced by branch protection with no
+  bypass; agents cannot change their evaluator (AGENTS.md Security and Agent Rules).
+- **Problem:** `GET /repos/Drecoder/{factory-sandbox,agent-ddi-harness}/rules/branches/main` returns
+  no ruleset. factory-sandbox is KAN-59's dry-run target (G1 DoD steps 5–11); agent-ddi-harness is
+  public and a PTP dependency (owner input; no scope added).
+- **Detection:** A person: the agent's live-ruleset reassessment, EEP #181 (2026-12-07).
+- **Root cause:** Shared with F-0038 (confirmed by F-0038's record): rulesets were added repository
+  by repository; nothing lists which repositories lack one.
+- **Correction (DRAFT):** DRAFT: the owner applies the existing factory ruleset template (no
+  deletion, no force-push, pull request, required status checks) to each repository. Settings are
+  the owner's.
+- **Preventive action:** KAN-129's scheduled protection check, shared with F-0038 (owner decision
+  Q8, 2026-12-08); no new preventive action.
+- **Verification:** Each repository returns deletion, non_fast_forward, pull_request and
+  required_status_checks on `main`.
+- **Evidence:**
+  [Drecoder/Engineering_Excellence_Playbook#196](https://github.com/Drecoder/Engineering_Excellence_Playbook/issues/196)
+  (the finding); - EEP #181 (merged 2026-12-07):
+  <https://github.com/Drecoder/Engineering_Excellence_Playbook/pull/181>
+  - Owner decision Q8 (2026-12-08): severity high.
+  - factory-sandbox is added to the register's component list in the projection pull request.
+  - **Same pattern as F-0038** (shared fingerprint and rule). It is not recorded as `recurs`: the
+    register reserves `recurs` for a finding closed before this one was found
+    (`findings_register.v2`, refs.recurs; tests/journal/register.py), and F-0038 was open on that
+    date. F-0038's acceptance criteria are unchanged.
+- **Status:** open.
+
+## 2026-12-07: Four consumer repositories fail the current gate contract on their KAN-159 repin
+
+- **Rule:** "The floors live in each repository's `.ci/quality.v1.json`; a missing file fails the
+  gate closed"; "every service ships an image … a repository that runs nothing declares why instead"
+  (AGENTS.md).
+- **Problem:** The KAN-159 repin PRs fail the central gates: aws-builder-agent #47 and agent-notepad
+  #20 (`.ci/quality.v1.json has no mutation block`), gcp-reviewer-agent #16 (`.ci/quality.v1.json is
+  missing`), rig #11 (`every service ships as a container image: set image-target … or
+  no-image-reason`).
+- **Detection:** A control: the central gates on each repin head.
+- **Root cause (DRAFT):** DRAFT: these repositories predate the current gate contract; the repin is
+  the first run of the newer checks on their code (CI Rules: consumer repins test each consumer's
+  own code).
+- **Correction (DRAFT):** DRAFT: add the missing quality blocks or file, and the image declaration
+  or `no-image-reason`, then refresh each pin to the current approved gates revision (owner decision
+  Q6).
+- **Preventive action (DRAFT):** DRAFT: reconcile with KAN-158 (repository onboarding).
+- **Verification (DRAFT):** DRAFT: each repin PR's gates pass on its exact head.
+- **Evidence:**
+  [Drecoder/Engineering_Excellence_Playbook#197](https://github.com/Drecoder/Engineering_Excellence_Playbook/issues/197)
+  (the finding); -
+  <https://github.com/Drecoder/aws-builder-agent/actions/runs/47882862203/job/146852482076>
+  - <https://github.com/Drecoder/agent-notepad/actions/runs/47883464394/job/146854480972>
+  - <https://github.com/Drecoder/gcp-reviewer-agent/actions/runs/47883477678/job/146854328851>
+  - <https://github.com/Drecoder/rig/actions/runs/47882887959/job/146852067980>
+  - Severity proposed medium (the gate refuses); the owner sets it.
+  - **Same pattern as F-0042** (shared fingerprint and rule). It is not recorded as `recurs`: the
+    register reserves `recurs` for a finding closed before this one was found
+    (`findings_register.v2`, refs.recurs; tests/journal/register.py), and F-0042 was open on that
+    date. F-0042's acceptance criteria are unchanged.
+- **Status:** open.
+
+## 2026-12-07: gcp-reviewer-agent's bookworm base, pinned by tag, carries zlib1g CVE-2023-45853 (critical)
+
+- **Rule:** Base images are pinned by digest; an image finding is fixed at its source (AGENTS.md
+  Container and Supply Chain Rules).
+- **Problem:** gcp-reviewer-agent #16's first image scan blocks on `zlib1g@1:1.2.13.dfsg-1
+  CVE-2023-45853 (CRITICAL)`, from `node:22-bookworm-slim`, pinned by tag only.
+- **Detection:** A control: the central gates' image scan.
+- **Root cause (DRAFT):** DRAFT: the bookworm base carries an unfixed zlib1g; the tag pin also
+  breaks the digest rule. aws-builder-agent resolved the same CVE (F-0044) by moving to trixie
+  pinned by digest.
+- **Correction (DRAFT):** DRAFT: `node:22-trixie-slim@sha256:…`, by digest.
+- **Preventive action (DRAFT):** DRAFT: a Dependabot `docker` entry.
+- **Verification (DRAFT):** DRAFT: the image scan reports no zlib1g finding on the repin head.
+- **Evidence:**
+  [Drecoder/Engineering_Excellence_Playbook#198](https://github.com/Drecoder/Engineering_Excellence_Playbook/issues/198)
+  (the finding); -
+  <https://github.com/Drecoder/gcp-reviewer-agent/actions/runs/47883477678/job/146854168475>
+  - Severity proposed medium to match F-0044; the owner sets it.
+- **Status:** open.
+
+## 2026-12-07: gcp-reviewer-agent's CI exception EXC-001 expired, exposing a critical IaC finding in its bench corpus
+
+- **Rule:** Exceptions live in a reviewed policy file with an owner and an expiry; scanners see all
+  code, fixtures included (AGENTS.md CI and Security Rules).
+- **Problem:** gcp-reviewer-agent #16's Trivy job warns `.ci/exceptions.v1.json: EXC-001 not applied
+  (expired)` and blocks on `bench/corpus/sovereign-vpc-gcp/modules/network/main.tf
+  google_compute_firewall.runner_egress GCP-0035 (CRITICAL)`.
+- **Detection:** A control: the central gates' dependency and IaC scan.
+- **Root cause (DRAFT):** DRAFT: same pattern as F-0145: the exception expired without warning. Open
+  point: whether GCP-0035 is also a real finding in sovereign-vpc-gcp's live network module, not
+  only in the corpus copy.
+- **Correction (DRAFT):** DRAFT: read the live module first; then fix at source or renew through
+  review with an owner and expiry.
+- **Preventive action (DRAFT):** DRAFT: shared with F-0145's warning before expiry.
+- **Verification (DRAFT):** DRAFT: the Trivy job passes on the repin head with no expired exception.
+- **Evidence:**
+  [Drecoder/Engineering_Excellence_Playbook#199](https://github.com/Drecoder/Engineering_Excellence_Playbook/issues/199)
+  (the finding); -
+  <https://github.com/Drecoder/gcp-reviewer-agent/actions/runs/47883477678/job/146854169206>
+  - Severity proposed medium to match F-0145; the owner sets it.
+  - **Same pattern as F-0145** (shared fingerprint and rule). It is not recorded as `recurs`: the
+    register reserves `recurs` for a finding closed before this one was found
+    (`findings_register.v2`, refs.recurs; tests/journal/register.py), and F-0145 was open on that
+    date. F-0145's acceptance criteria are unchanged.
+- **Status:** open.

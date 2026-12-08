@@ -1,0 +1,267 @@
+{
+  "schema_version": "kappa_learning.v1",
+  "agent": "builder",
+  "work": {
+    "ticket": "KAN-94",
+    "repository": "Drecoder/Engineering_Excellence_Playbook",
+    "problem": "Owner decisions of 2026-12-08 (Q4, Q6, Q8): project CAPA issues #193 to #199 (scaler re-run near miss; cross-spawn in two more images; two unprotected repository groups; consumer gate-contract gaps; zlib in gcp-reviewer-agent; an expired exception) and add the register components policy-engine, rig and factory-sandbox. Severities other than Q8's are proposed; tickets are the owner's."
+  },
+  "kappa": {
+    "status": "consulted",
+    "register_sha256": "c907646d3efe4d744846e35c171b715feaa611787ec62cdf11e6526c4e727557",
+    "journal_sha256": "ba358d7dcd68742270f89e519f71c5b44670e9fc44e21de05adf517d56b2042b"
+  },
+  "query": {
+    "component": "playbook",
+    "rule_ids": [
+      "AGENTS.md#Observability Rules"
+    ],
+    "fingerprints": [
+      "scale-to-zero-without-trigger",
+      "critical-cve-in-base-image",
+      "no-branch-protection",
+      "gate-requirement-unmet",
+      "critical-cve-in-image",
+      "exception-expired-unwarned"
+    ]
+  },
+  "result": "matches",
+  "classification": "related",
+  "findings": [
+    {
+      "id": "F-0003",
+      "relation": "related",
+      "applies": true,
+      "reason": "Same fingerprint critical-cve-in-image; already fixed at its source. F-0198 follows the same rule: fix the base image at source, no exception.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0009",
+      "relation": "related",
+      "applies": true,
+      "reason": "The lesson 'removed at its source, not excepted' is carried into F-0194's and F-0198's correction drafts.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0014",
+      "relation": "related",
+      "applies": true,
+      "reason": "Projection only appends journal entries; nothing existing is edited.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0017",
+      "relation": "related",
+      "applies": true,
+      "reason": "Each new row gets a severity and a due date from the rubric; severities other than Q8's are proposed for the owner.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0019",
+      "relation": "related",
+      "applies": true,
+      "reason": "detected_by is set per finding (person or control) from how each was found; no attribution is changed elsewhere.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0022",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Board ticket format is not touched.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0025",
+      "relation": "related",
+      "applies": true,
+      "reason": "Same fingerprint no-branch-protection; F-0195 and F-0196 are journaled at intake, so the 'never journaled' defect doesn't repeat.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0029",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "No contract for builder.spec.v1 or the price table is involved.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0030",
+      "relation": "related",
+      "applies": true,
+      "reason": "The journal entries come from the capa.yml form through the projector, so every CAPA field is present and checked.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0034",
+      "relation": "related",
+      "applies": true,
+      "reason": "F-0193 is the same pattern (shared fingerprint and Observability rule), recorded as a new row on the owner's Q4 decision. Not recorded as recurs because F-0034 is open; its acceptance criteria are unchanged.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0035",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "No consumer pin bump in this change.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0037",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "The sync workflow is not touched.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0038",
+      "relation": "related",
+      "applies": true,
+      "reason": "F-0195 and F-0196 share its fingerprint and root cause (owner decision Q8: two findings, high). F-0038 closed on 2026-12-08 (EEP #192), after they were found on 2026-12-07, so they are not recorded as recurs. Its acceptance criteria were not changed; KAN-129's scheduled check is the shared preventive action.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0042",
+      "relation": "related",
+      "applies": true,
+      "reason": "F-0197 is the same gate-requirement-unmet pattern in four consumer repositories. F-0042 (Genesis only) closed on 2026-12-08 (EEP #192), after F-0197 was found, so it is linked by fingerprint, not recurs.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0044",
+      "relation": "recurring",
+      "applies": true,
+      "reason": "F-0198 recurs it: same CVE-2023-45853 and fingerprint in another repository's base image, after F-0044 was closed (2026-11-11). Its correction (trixie by digest) is reused as a draft, re-checked against gcp-reviewer-agent's Dockerfile, which still uses bookworm by tag.",
+      "reuses_correction": true,
+      "revalidation": "Read gcp-reviewer-agent's Dockerfile at PR #16's head (449bcb24): its base is node:22-bookworm-slim pinned by tag, the condition F-0044's correction removed in aws-builder-agent. aws-builder-agent's current Dockerfile uses node:22-trixie-slim by digest and its scan no longer reports zlib1g, so the correction's condition still holds where applied."
+    },
+    {
+      "id": "F-0046",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "PR authorship is unchanged.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0047",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Autonomy classes are not touched.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0060",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Governance baseline staging is not touched.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0084",
+      "relation": "related",
+      "applies": true,
+      "reason": "Same scale-to-zero-without-trigger fingerprint as F-0193; its queued-age alert is the signal F-0193's measured delay would need. Unchanged.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0087",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Dependabot access is not involved.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0089",
+      "relation": "related",
+      "applies": true,
+      "reason": "No hand projection: rows and entries come from capa_project.py, run on the issues as filed.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0098",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "No conformance case is involved.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0099",
+      "relation": "related",
+      "applies": true,
+      "reason": "The seven new rows have no ticket yet; the daily run will report them until the owner names tickets. Recorded, not hidden.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0100",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Inference identity is not involved.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0112",
+      "relation": "related",
+      "applies": true,
+      "reason": "Every new row names its issue (#193 to #199), so capa_project.py --check passes after merge.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0124",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "PR authorship is unchanged.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0129",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "No skill copy is touched.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0143",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "No metric index change.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0145",
+      "relation": "related",
+      "applies": true,
+      "reason": "F-0199 is the same exception-expired-unwarned pattern in gcp-reviewer-agent (shared fingerprint and Security rule). Not recorded as recurs: F-0145 is open.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0157",
+      "relation": "related",
+      "applies": true,
+      "reason": "F-0194 is the same base-image cross-spawn CVE in two more components (shared fingerprint and rules). Not recorded as recurs: F-0157 is open. Analysis 2026-12-08 narrows the root cause to npm 10's bundled dependency.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0184",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "No store or restore change.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0186",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Shared Intelligence storage is unchanged.",
+      "reuses_correction": false
+    }
+  ],
+  "lessons": [
+    "The register reserves recurs for findings closed before the new one was found; a pattern shared with an open finding is linked by fingerprint and rule, which the projector reports as a possible duplicate for the owner.",
+    "Dry-run the projector and register check on a copy before filing issues, because an unprojected capa issue turns main's journal check red.",
+    "Add a component to the registry only with dependencies read from the repository (its gates caller and vendored .playbook)."
+  ],
+  "uncertainty": [
+    "The cross-spawn origin was checked on the host, not in the pinned image, so it is provisional.",
+    "Whether GCP-0035 is a real finding in sovereign-vpc-gcp's live network module (F-0199) is unread.",
+    "Severity, tickets and whether any new row should instead update its open sibling are the owner's decisions at merge."
+  ]
+}
