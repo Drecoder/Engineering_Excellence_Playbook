@@ -71,7 +71,7 @@ class Retrieval(unittest.TestCase):
         open_here = sorted(f for f, r in ROWS.items()
                            if r["status"] == "open" and "factory-orchestrator" in r["refs"]["components"])
         self.assertTrue(set(open_here) <= set(found))
-        self.assertIn("F-0021", found)
+        self.assertIn("F-0023", found)
 
     def test_a_closed_finding_is_not_selected_by_its_component_alone(self):
         self.assertNotIn("F-0051", ids(retrieve(REGISTER, JOURNAL, "factory-orchestrator")))
@@ -143,8 +143,8 @@ class Record(unittest.TestCase):
         self.assertEqual(errs(record_for("factory-orchestrator", fingerprints=["surviving-mutant-critical-path"])), [])
 
     def test_an_omitted_applicable_finding_fails_by_name(self):
-        e = errs(record_for("factory-orchestrator", skip=("F-0021",)))
-        self.assertEqual(e, ["F-0021 applies to this work (the slice selects it) and has no disposition"])
+        e = errs(record_for("factory-orchestrator", skip=("F-0023",)))
+        self.assertEqual(e, ["F-0023 applies to this work (the slice selects it) and has no disposition"])
 
     def test_an_unknown_finding_fails(self):
         rec = record_for("factory-orchestrator")
@@ -199,7 +199,7 @@ class Record(unittest.TestCase):
         rec.update(result="none_found", findings=[])
         e = errs(rec)
         self.assertTrue(any("result is none_found" in x for x in e))
-        self.assertTrue(any("F-0021 applies" in x for x in e))
+        self.assertTrue(any("F-0023 applies" in x for x in e))
 
     def test_none_found_passes_when_nothing_applies(self):
         reg = copy.deepcopy(REGISTER)
@@ -294,15 +294,15 @@ class Cli(unittest.TestCase):
             good = record_for("factory-orchestrator")
             self.assertEqual(self.run_check(tmp, f"a\t{RECORD}\nb\tsrc/x.ts\n", good), 0)
             self.assertEqual(self.run_check(tmp, f"a\tsrc/x.ts\nb\t{RECORD}\n", good), 1)
-            self.assertEqual(self.run_check(tmp, f"a\t{RECORD}\n", record_for("factory-orchestrator", skip=("F-0021",))), 1)
+            self.assertEqual(self.run_check(tmp, f"a\t{RECORD}\n", record_for("factory-orchestrator", skip=("F-0023",))), 1)
             self.assertEqual(self.run_check(tmp, "a\tsrc/x.ts\n", None), 1)
             self.assertEqual(self.run_check(tmp, f"a\t{RECORD}\na\t.kappa/KAN-1.json\n", good), 1)
-        self.assertIn("F-0021 applies", out.getvalue())
+        self.assertIn("F-0023 applies", out.getvalue())
         self.assertIn("expected one learning record", out.getvalue())
 
     def test_slice_cli_prints_markdown_and_json(self):
         import contextlib, io  # noqa: E401
-        for fmt, needle in (("md", "## F-0021"), ("json", '"F-0021"')):
+        for fmt, needle in (("md", "## F-0023"), ("json", '"F-0023"')):
             with contextlib.redirect_stdout(io.StringIO()) as out:
                 self.assertEqual(main(["slice", "--component", "factory-orchestrator", "--format", fmt,
                                        "--journal", str(ROOT / "docs/POC_JOURNAL.md"),
