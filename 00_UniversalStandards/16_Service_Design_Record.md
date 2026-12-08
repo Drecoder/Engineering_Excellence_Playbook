@@ -66,6 +66,54 @@ Schema cannot check across definitions is checked by the relationship rules (§6
 - **One outage must fit the error budget** (DR-006). This is a floor: a target that cannot survive
   one recovery is not a real target, but passing it says nothing about how often recovery is needed.
 
+## 3️⃣a Ephemeral Execution and Recovery
+
+*The factory keeps its continuity without keeping its infrastructure running.*
+
+Execution (runners, functions, agent sessions) is ephemeral: it exists while work runs and returns
+to zero. What must survive lives in three persistent places: operational state in the service's
+stores, each with a data class (§5); organizational knowledge in Shared Intelligence (the journal,
+the register, CAPA evidence, handoffs); and reconstruction definitions in version-controlled
+infrastructure and governance. Everything else is rebuilt when work arrives.
+
+- **Cold start from definitions.** A service or agent starts from its definitions, its persisted
+  state and Shared Intelligence, never from a running instance. The record lists every dependency
+  that lives outside version control and Terraform state (a secret's value, a key, a baked image, a
+  repository variable) and who restores it.
+- **Retrieve knowledge by manifest.** An agent resolves the latest record from its append-only
+  manifest, never from file-name order, and reads its skills at a pinned revision. Retrieval is
+  tested from an empty workspace.
+- **Interrupted work resumes safely.** Work is fenced by a lease whose token rises on every takeover;
+  attempts are counted outside the process; every side effect is fenced or idempotent. Inbound
+  events are deduplicated by ID (inbox), outbound events leave through an outbox, and an agent never
+  opens a second pull request for the same branch.
+- **Recovery uses the authority of the first build.** A restore runs under the identities and
+  approvals that built the service. It never bypasses a guardrail, and restoring identity or state is
+  human-approved.
+- **Every backup is restore-tested.** A store whose class requires a backup (DR-009) has a
+  non-destructive restore test at a stated interval: restore to a new resource or a local copy,
+  compare, then delete only the copy. Its result is evidence: a span, a structured log line with
+  `trace_id`, and a metric. This makes the restore half of the RPO check (DR-010) observable.
+- **Failure scenarios include dormancy and replacement.** Besides the scenarios in §3, the record
+  lists "execution dormant when work arrives" and "agent replaced mid-run", each with its downtime.
+- **Return to zero is verified.** After any run or drill, eligible compute reads zero, with evidence
+  (instance groups at zero, no instances, no unattached disks). Persistent state, identity, audit
+  evidence and the control plane are never removed to reach zero.
+
+Interim targets, provisional until drills confirm them (owner decision, 2026-12-07). A missed target
+is a CAPA finding, never a silently changed number.
+
+| Layer | RTO | RPO |
+| :--- | :--- | :--- |
+| Execution from zero (queued to job start) | 15 minutes | None (stateless) |
+| A service's own stores | As its record declares | As its record declares |
+| Shared Intelligence (empty workspace to working context) | 5 minutes | 0 for merged records |
+| Terraform state (restore a prior generation) | 60 minutes | The last apply |
+
+Consumers inherit this section through their vendored `.playbook/` pin, and sub-factories through the
+OSS Sub-Factory Delivery Baseline. **Status: specified, not yet enforced.** F-0184 tracks the missing
+restore tests, and F-0027 the design record's missing gate.
+
 ## 4️⃣ Capacity Estimate
 
 The estimate is the input to the playbook's physics (`docs/PHYSICS_OF_FLOW.md`), written before the
