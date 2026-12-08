@@ -2522,6 +2522,102 @@
         ]
       },
       "issue": "Drecoder/Engineering_Excellence_Playbook#176"
+    },
+    {
+      "id": "F-0184",
+      "journal": "## 2026-12-07: No factory store has a restore procedure or a restore test, and the orchestrator's design record cites a recovery runbook that does not exist",
+      "category": "reliability",
+      "severity": "medium",
+      "detected_by": "person",
+      "found": "2026-12-07",
+      "due": "2027-03-07",
+      "status": "open",
+      "refs": {
+        "rule_ids": [
+          "00_UniversalStandards/07_Security_In_Depth.md#7️⃣ Data at Rest",
+          "00_UniversalStandards/16_Service_Design_Record.md#3️⃣ Recovery Objectives"
+        ],
+        "components": [
+          "playbook",
+          "sovereign-vpc-gcp",
+          "factory-orchestrator",
+          "compliance-authority",
+          "agent-notepad"
+        ],
+        "fingerprints": [
+          "rule-without-control",
+          "behavior-never-verified"
+        ]
+      },
+      "issue": "Drecoder/Engineering_Excellence_Playbook#184"
+    },
+    {
+      "id": "F-0185",
+      "journal": "## 2026-12-07: The GCP project has no budget alert, so compute that fails to return to zero is caught by no control",
+      "category": "governance",
+      "severity": "low",
+      "detected_by": "person",
+      "found": "2026-12-07",
+      "due": "2027-06-05",
+      "status": "open",
+      "refs": {
+        "rule_ids": [
+          "03_InfrastructureZone/05_Cost.md#3️⃣ Budgets and Alerts"
+        ],
+        "components": [
+          "sovereign-vpc-gcp",
+          "gcp-ci-project"
+        ],
+        "fingerprints": [
+          "rule-without-control"
+        ]
+      },
+      "issue": "Drecoder/Engineering_Excellence_Playbook#185"
+    },
+    {
+      "id": "F-0186",
+      "journal": "## 2026-12-07: GitHub is the only authoritative copy of the factory's Shared Intelligence (journal, register, CAPA evidence, handoffs)",
+      "category": "reliability",
+      "severity": "low",
+      "detected_by": "person",
+      "found": "2026-12-07",
+      "due": "2027-06-05",
+      "status": "open",
+      "refs": {
+        "rule_ids": [
+          "00_UniversalStandards/16_Service_Design_Record.md#3️⃣ Recovery Objectives"
+        ],
+        "components": [
+          "playbook"
+        ],
+        "fingerprints": [
+          "rule-without-control"
+        ]
+      },
+      "issue": "Drecoder/Engineering_Excellence_Playbook#186"
+    },
+    {
+      "id": "F-0187",
+      "journal": "## 2026-12-07: Five sovereign-vpc-gcp units have no committed provider lock file, so each init resolves provider versions afresh",
+      "category": "supply-chain",
+      "severity": "low",
+      "detected_by": "person",
+      "found": "2026-12-07",
+      "due": "2027-06-05",
+      "status": "open",
+      "refs": {
+        "rule_ids": [
+          "AGENTS.md#Supply Chain Rules"
+        ],
+        "components": [
+          "sovereign-vpc-gcp"
+        ],
+        "fingerprints": [
+          "dependency-range-not-pinned"
+        ]
+      },
+      "issue": "Drecoder/Engineering_Excellence_Playbook#187",
+      "ticket": "KAN-125"
     }
   ],
   "controls": [

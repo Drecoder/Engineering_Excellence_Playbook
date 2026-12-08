@@ -1,0 +1,160 @@
+{
+  "schema_version": "kappa_learning.v1",
+  "agent": "builder",
+  "work": {
+    "ticket": "KAN-125",
+    "repository": "Drecoder/Engineering_Excellence_Playbook",
+    "problem": "Project CAPA issues #184 to #187 (no restore test or procedure; no GCP budget alert; GitHub as the single copy of Shared Intelligence; sovereign units without committed provider lock files) into the journal and register through the canonical projector, without editing existing entries."
+  },
+  "kappa": {
+    "status": "consulted",
+    "register_sha256": "f84c5b8260e60329bd7a615b5bda2279d9c22141d7e48a05537f715571d6ca29",
+    "journal_sha256": "1ddee4f2dc2c5e0e69d8fd13ca46b06d35e44788490ef17feebf77bca107e0df"
+  },
+  "query": {
+    "component": "playbook",
+    "rule_ids": [
+      "00_UniversalStandards/16_Service_Design_Record.md#3\ufe0f\u20e3 Recovery Objectives"
+    ],
+    "fingerprints": [
+      "rule-without-control",
+      "dependency-range-not-pinned"
+    ]
+  },
+  "result": "matches",
+  "classification": "related",
+  "findings": [
+    {
+      "id": "F-0014",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change projects four new CAPA issues (#184 to #187) into the journal and register; it does not change this finding, its row or its control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0019",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change projects four new CAPA issues (#184 to #187) into the journal and register; it does not change this finding, its row or its control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0022",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change projects four new CAPA issues (#184 to #187) into the journal and register; it does not change this finding, its row or its control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0027",
+      "relation": "related",
+      "applies": true,
+      "reason": "Related to #184 (restores never exercised): F-0027 is the design record's missing gate. Checked as not the same finding; #184's evidence names it.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0029",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change projects four new CAPA issues (#184 to #187) into the journal and register; it does not change this finding, its row or its control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0030",
+      "relation": "related",
+      "applies": true,
+      "reason": "Shares the generic rule-without-control fingerprint with #184 to #186; F-0030 is about the journal's CAPA fields, not the same finding.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0035",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change projects four new CAPA issues (#184 to #187) into the journal and register; it does not change this finding, its row or its control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0036",
+      "relation": "related",
+      "applies": true,
+      "reason": "Shares dependency-range-not-pinned with #187; F-0036 is aws-builder-agent's npm caret ranges, not sovereign-vpc-gcp's provider lock files.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0037",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change projects four new CAPA issues (#184 to #187) into the journal and register; it does not change this finding, its row or its control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0046",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change projects four new CAPA issues (#184 to #187) into the journal and register; it does not change this finding, its row or its control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0047",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change projects four new CAPA issues (#184 to #187) into the journal and register; it does not change this finding, its row or its control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0060",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change projects four new CAPA issues (#184 to #187) into the journal and register; it does not change this finding, its row or its control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0099",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change projects four new CAPA issues (#184 to #187) into the journal and register; it does not change this finding, its row or its control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0100",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change projects four new CAPA issues (#184 to #187) into the journal and register; it does not change this finding, its row or its control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0112",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change projects four new CAPA issues (#184 to #187) into the journal and register; it does not change this finding, its row or its control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0124",
+      "relation": "related",
+      "applies": true,
+      "reason": "This EEP pull request is opened under the session's GitHub identity through the accepted EEP exception; F-0124 stays open and unchanged.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0129",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change projects four new CAPA issues (#184 to #187) into the journal and register; it does not change this finding, its row or its control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0143",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change projects four new CAPA issues (#184 to #187) into the journal and register; it does not change this finding, its row or its control.",
+      "reuses_correction": false
+    }
+  ],
+  "lessons": [
+    "Before filing, dry-run the projector on copies and read every fingerprint-overlap warning against the named finding; two candidates were dropped this way (F-0151 already covers the GPU sweep; the register is mutable by design)."
+  ],
+  "uncertainty": [
+    "Severities are the agent's reading of the rubric; the owner may re-rank. Tickets are not yet named for #184 to #186, so their intake stays incomplete until the owner assigns them."
+  ]
+}
