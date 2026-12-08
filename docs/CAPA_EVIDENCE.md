@@ -104,3 +104,10 @@
 - Revision: b4210870deff81278103af30c7881d346bde6b47
 - CI: <https://github.com/Drecoder/factory-orchestrator/actions/runs/47769938066/job/146463793282>
 - Observation: On head b421087 the CRAP job reported "Policy Engine policy-engine-reference 2.3.0", Decision PASS. Neither tests nor thresholds were changed after EEP #173 (2f264cb) ratcheted detection instead of the ratio. #20 merged as 260d60a. The other half of F-0159's verification ("both vectors pass ... in the policy-engine service") is not established here, and the row is unchanged (KAN-14).
+
+## 2026-12-08: F-0042 — Genesis's quality file merged with every applicable gate green
+
+- PR: <https://github.com/Drecoder/Genesis/pull/28>
+- Revision: 03580a9056d51ddb4880ffe45466e4a227d1308b
+- CI: <https://github.com/Drecoder/Genesis/actions/runs/47990257920/job/147222846541>
+- Observation: Genesis #28 (merged as 5a160bb) added .ci/quality.v1.json, valid against quality.v1, with Gates verdict, Go and HCL gates green; OpenTofu and the image declaration were already resolved on main (#20, #27), so all three of F-0042's items are met, and the row is unchanged pending the owner's closure (KAN-71); the Go stack does not yet measure coverage against the declared floor (KAN-71 comment 10322).
