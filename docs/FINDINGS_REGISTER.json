@@ -647,7 +647,9 @@
       "detected_by": "person",
       "found": "2026-11-08",
       "due": "2027-02-06",
-      "status": "open",
+      "status": "fixed",
+      "closed": "2026-12-08",
+      "verification": "(a) factory-orchestrator #24 (designed to fail, closed unmerged), run 47989730640: 5 of 218 tests kill the owner-only fence mutant; (b) sovereign-vpc-gcp gates self-test job 146747458648: survivors below an 80% floor fail. Recorded in CAPA_EVIDENCE.md via EEP #190",
       "refs": {
         "rule_ids": [
           "00_UniversalStandards/14_Test_Quality.md#Mutation Testing: Do the Tests Notice?"
@@ -1020,7 +1022,9 @@
       "detected_by": "person",
       "found": "2026-11-11",
       "due": "2026-12-11",
-      "status": "open",
+      "status": "fixed",
+      "closed": "2026-12-08",
+      "verification": "EEP #181 (merged b0db97d, CI run 47886908636): live rules re-read; sovereign-vpc-gcp, aws-builder-agent, agent-notepad, compliance-authority, coqui-tts and gcp-reviewer-agent each return deletion, non_fast_forward, pull_request and required_status_checks on main, re-confirmed 2026-12-08. Residuals outside this finding stay open: code-owner review (INC-001 action 3), KAN-129's scheduled protection check, F-0057, F-0123; rig, policy-engine, factory-sandbox and agent-ddi-harness go to new intake (owner decision 2026-12-08)",
       "refs": {
         "rule_ids": [
           "AGENTS.md#Security Rules",
@@ -1120,7 +1124,9 @@
       "detected_by": "person",
       "found": "2026-11-11",
       "due": "2027-02-09",
-      "status": "open",
+      "status": "fixed",
+      "closed": "2026-12-08",
+      "verification": "Genesis #28 (merged 5a160bb), all applicable gates green on 03580a9 (run 47990257920): quality.v1 file added; OpenTofu and the image declaration already on main (#20, #27). Recorded via EEP #191. Caveat: the Go stack does not yet measure coverage against the declared floor (KAN-71 comment 10322)",
       "refs": {
         "rule_ids": [
           "AGENTS.md#CI Rules",

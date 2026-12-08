@@ -125,3 +125,10 @@
 - Revision: 1bfa113e1fa3b8db075b38254e7392d36dc1e308
 - CI: <https://github.com/Drecoder/sovereign-vpc-gcp/actions/runs/47853312868/job/146747458648>
 - Observation: The gates self-test ran tests/gates/mutation/cases.sh against the real gate and reported "ok: survivors below an 80% floor fail" (KAN-58's fixture), which shows verification half (b); with (a), both halves of F-0021's recorded verification are shown, and the row is unchanged pending the owner's closure (KAN-14).
+
+## 2026-12-08: F-0038 — The six repositories it names hold the four rule types on main
+
+- PR: <https://github.com/Drecoder/Engineering_Excellence_Playbook/pull/181>
+- Revision: 9bd05a15a26b5b9e38c198ad49e05bc044e7c2d2
+- CI: <https://github.com/Drecoder/Engineering_Excellence_Playbook/actions/runs/47886908636/job/146866324260>
+- Observation: EEP #181's reassessment (merged as b0db97d) read GET /repos/Drecoder/{repo}/rules/branches/main for sovereign-vpc-gcp, aws-builder-agent, agent-notepad, compliance-authority, coqui-tts and gcp-reviewer-agent: each returns deletion, non_fast_forward, pull_request and required_status_checks, which is F-0038's recorded verification; re-read on 2026-12-08 with the same result; code-owner review, the scheduled check, F-0057 and F-0123 stay open (KAN-129).
