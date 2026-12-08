@@ -104,3 +104,17 @@
 - Revision: b4210870deff81278103af30c7881d346bde6b47
 - CI: <https://github.com/Drecoder/factory-orchestrator/actions/runs/47769938066/job/146463793282>
 - Observation: On head b421087 the CRAP job reported "Policy Engine policy-engine-reference 2.3.0", Decision PASS. Neither tests nor thresholds were changed after EEP #173 (2f264cb) ratcheted detection instead of the ratio. #20 merged as 260d60a. The other half of F-0159's verification ("both vectors pass ... in the policy-engine service") is not established here, and the row is unchanged (KAN-14).
+
+## 2026-12-08: F-0021 — The owner-only fence mutant is killed in independent CI
+
+- PR: <https://github.com/Drecoder/factory-orchestrator/pull/24>
+- Revision: 2d7acf3afcf1f4de29690ba8139bcf095052e773
+- CI: <https://github.com/Drecoder/factory-orchestrator/actions/runs/47989730640/job/147218842143>
+- Observation: A designed-to-fail PR (closed unmerged) dropped the token check from the four owner-paired lease conditions (orchestrator.ts 227, 374, 390, 419); TypeScript gates failed with 5 of 218 tests red: the four T1/T2-same-owner fence contract tests (KAN-14 item 9) and acceptance test 12, which shows verification half (a), and the row is unchanged (KAN-14).
+
+## 2026-12-08: F-0021 — The central mutation gate's fixture fails on a surviving mutant
+
+- PR: <https://github.com/Drecoder/sovereign-vpc-gcp/pull/85>
+- Revision: 1bfa113e1fa3b8db075b38254e7392d36dc1e308
+- CI: <https://github.com/Drecoder/sovereign-vpc-gcp/actions/runs/47853312868/job/146747458648>
+- Observation: The gates self-test ran tests/gates/mutation/cases.sh against the real gate and reported "ok: survivors below an 80% floor fail" (KAN-58's fixture), which shows verification half (b); with (a), both halves of F-0021's recorded verification are shown, and the row is unchanged pending the owner's closure (KAN-14).
