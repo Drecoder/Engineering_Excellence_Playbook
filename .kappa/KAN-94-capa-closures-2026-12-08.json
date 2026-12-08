@@ -1,0 +1,221 @@
+{
+  "schema_version": "kappa_learning.v1",
+  "agent": "builder",
+  "work": {
+    "ticket": "KAN-94",
+    "repository": "Drecoder/Engineering_Excellence_Playbook",
+    "problem": "Owner decisions of 2026-12-08 (Daily Scrum Q1 and the handoff's closure items): close F-0038 (KAN-129) on its recorded verification, and F-0021 (KAN-14) and F-0042 (KAN-71) on evidence already in CAPA_EVIDENCE.md, through the CAPA route. The owner's merge is the closure."
+  },
+  "kappa": {
+    "status": "consulted",
+    "register_sha256": "86df44b7d88a8ccdd6e0c488f6045e8eafa34d76189919720a1c8e8068d1f7b6",
+    "journal_sha256": "ba358d7dcd68742270f89e519f71c5b44670e9fc44e21de05adf517d56b2042b"
+  },
+  "query": {
+    "component": "playbook",
+    "rule_ids": [
+      "AGENTS.md#Observability Rules"
+    ],
+    "fingerprints": [
+      "no-branch-protection",
+      "gate-requirement-unmet",
+      "surviving-mutant-critical-path"
+    ]
+  },
+  "result": "matches",
+  "classification": "related",
+  "findings": [
+    {
+      "id": "F-0014",
+      "relation": "related",
+      "applies": true,
+      "reason": "Closure edits only register rows and appends to CAPA_EVIDENCE.md; the journal is not touched, so its append-only rule holds.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0017",
+      "relation": "related",
+      "applies": true,
+      "reason": "Each closed row keeps its severity and due date; only status, closed and verification change.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0019",
+      "relation": "related",
+      "applies": true,
+      "reason": "The closures record the evidence source in the verification text; detected_by attributions are not changed, so the control-catch metric is unaffected.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0021",
+      "relation": "same",
+      "applies": true,
+      "reason": "Closed on its two recorded verification halves already in CAPA_EVIDENCE.md (orchestrator #24 run 47989730640; gates self-test job 146747458648), by the owner's decision of 2026-12-08.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0022",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Its parsing-contract verification is separate from this closure and its row is not changed.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0025",
+      "relation": "related",
+      "applies": true,
+      "reason": "Shares no-branch-protection with F-0038; already fixed. F-0038's closure uses the same verification shape: live rules on main.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0029",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "A contract gap for builder.spec.v1 and the price table; no row it names is changed here.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0030",
+      "relation": "related",
+      "applies": true,
+      "reason": "The journal's CAPA fields are not edited; verification text goes in the register row and the evidence history, which capa_evidence.py checks.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0035",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Playbook pin bumps in consumers are not part of this change.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0037",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "The sync workflow is not touched.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0038",
+      "relation": "same",
+      "applies": true,
+      "reason": "Closed on its recorded verification (owner decision Q1, 2026-12-08): each of the six repositories returns deletion, non_fast_forward, pull_request and required_status_checks on main, re-read live on 2026-12-08 and recorded in EEP #181. Residuals stay open elsewhere: code-owner review, the scheduled check (KAN-129), F-0057, F-0123; the four unprotected repositories go to new intake.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0042",
+      "relation": "same",
+      "applies": true,
+      "reason": "Closed on the evidence already recorded for all three items (Genesis #28, run 47990257920; EEP #191), by the owner's decision; the coverage-floor caveat stays in the verification text.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0046",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Agent PR authorship is unchanged; this PR is opened by the ddi-factory App through agent-pr-caller.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0047",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Autonomy classes are not touched.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0060",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Governance baseline staging is not touched; F-0060 stays open.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0087",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Dependabot access to central CI is not involved.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0089",
+      "relation": "related",
+      "applies": true,
+      "reason": "No projection by hand: closure changes only existing rows' status fields; no journal text is copied or cut.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0098",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "No conformance case is involved.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0099",
+      "relation": "related",
+      "applies": true,
+      "reason": "KAN-71's and KAN-14's board states stay with the owner after the closure; KAN-129 is not marked Done because F-0057 and F-0123 stay open on it.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0100",
+      "relation": "related",
+      "applies": true,
+      "reason": "Same closure pattern as its own closure: register row plus evidence history, journal untouched.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0112",
+      "relation": "related",
+      "applies": true,
+      "reason": "No row is hand-written; capa_project.py --check still passes because no issue is added or unlinked.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0124",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "PR authorship by agents is unchanged.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0129",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "No skill copy is touched.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0143",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "No metric index change.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0184",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "No store or restore change.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0186",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Shared Intelligence storage is unchanged.",
+      "reuses_correction": false
+    }
+  ],
+  "lessons": [
+    "Close only on the finding's own recorded verification; residual obligations stay with their own findings and tickets (Q1).",
+    "Re-read live state on the day of closure rather than relying only on an earlier reassessment.",
+    "Keep the journal untouched; closure lives in the register row and the evidence history."
+  ],
+  "uncertainty": [
+    "The six repositories' rules were read by this session's GitHub access; no CI attester signed the read. EEP #181's CI is the signed record of the 2026-12-07 reassessment.",
+    "F-0042's Go stack does not measure coverage against the declared floor (KAN-71 comment 10322); closure carries that caveat rather than resolving it.",
+    "Whether KAN-71 becomes Done after F-0042 closes is the owner's board decision."
+  ]
+}
