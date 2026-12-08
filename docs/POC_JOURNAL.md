@@ -2535,3 +2535,118 @@ Status: open.
     <https://github.com/Drecoder/software-factory-specs/blob/main/daily-scrum/software-factory/claude/2026-12-07/01-engineering-intelligence.md>
     (candidate B). Related: F-0007.
 - **Status:** open.
+
+## 2026-12-07: No factory store has a restore procedure or a restore test, and the orchestrator's design record cites a recovery runbook that does not exist
+
+- **Rule:** "Backups are encrypted and restore-tested" (07_Security_In_Depth.md); whether restores
+  work "is shown by backup monitoring and restore tests" (16_Service_Design_Record.md §3).
+- **Problem:** No restore has ever been exercised for any store: the GCS Terraform state (versioned,
+  never restored), the compliance SQLite stores (no backup), the notepad FileStore (loss detected,
+  not recoverable), and the orchestrator's DynamoDB tables (PITR designed, not provisioned).
+  factory-orchestrator `design/service_design_record.v1.json` gives a region-loss procedure "restore
+  tables from point-in-time backup by runbook", and no such runbook exists in any repository;
+  sovereign `scripts/deploy.sh` and `scripts/destroy.sh` are empty.
+- **Detection:** A person: the agent's read-only recovery assessment of 2026-12-07 (Project
+  `claude/recovery-assessment-2026-12-07.md`), searching ten repositories for restore procedures and
+  tests.
+- **Root cause (DRAFT):** DRAFT: recovery objectives exist as a contract (`recovery_objectives.v1`),
+  but nothing consumes them yet (16_Service_Design_Record.md) and no control requires a restore
+  test.
+- **Correction (DRAFT):** DRAFT (owner decision Q1, 2026-12-07: G1-adjacent): the EEP recovery
+  standard extends 16_Service_Design_Record.md; run the non-destructive drills (B: restore a GCS
+  state generation to a local file; D: orchestrator takeover tests) now; the DynamoDB PITR
+  restore-to-new-table drill after KAN-36 and KAN-52; write the region runbook the design record
+  cites.
+- **Preventive action (DRAFT):** DRAFT: every store with a backup-requiring data class declares a
+  restore test whose result is evidence (span, log, metric), at a stated interval.
+- **Verification (DRAFT):** DRAFT: drill B's restored state shows the same resources as the live
+  unit; the PITR drill restores to a new table with matching item counts; the cited runbook exists.
+- **Evidence:**
+  [Drecoder/Engineering_Excellence_Playbook#184](https://github.com/Drecoder/Engineering_Excellence_Playbook/issues/184)
+  (the finding); - Project `claude/recovery-assessment-2026-12-07.md` §0, §5, §7.
+  - factory-orchestrator `design/service_design_record.v1.json`
+    (`recovery_objectives.failover.procedure`) at `d2ae897`.
+  - Owner decisions Q1 and Q2: Specs `handoffs/claude/handoff-2026-12-07-h.md`.
+  - Related, not the same finding: F-0027 (the design record had no gate); this finding is about
+    restores never being exercised.
+- **Status:** open.
+
+## 2026-12-07: The GCP project has no budget alert, so compute that fails to return to zero is caught by no control
+
+- **Rule:** "Every project or account is vended with a budget and alerts at 50%, 90%, and 100% of
+  its monthly amount (`AP-COST-003`)" (03_InfrastructureZone/05_Cost.md §3).
+- **Problem:** sovereign-vpc-gcp's README lists budget alerts as "Not here yet", and
+  `docs/observability.md` records them as a follow-up needing a billing-account grant. Runner pools
+  scale to zero by the scaler (verified 2026-12-07), but nothing alerts on spend if a pool, a bake
+  VM or a GPU bench VM is left running. AWS has an approved $25 budget design (KAN-52); GCP has
+  none.
+- **Detection:** A person: the agent's FinOps review during the 2026-12-07 recovery and
+  scale-to-zero assessment.
+- **Root cause (DRAFT):** DRAFT: the budget needs a billing-account permission the CI identities do
+  not hold, so it was deferred.
+- **Correction (DRAFT):** DRAFT, owner decision: a GCP budget with alerts on the project, created by
+  the owner (billing-account scope), not by an agent identity.
+- **Preventive action (DRAFT):** DRAFT: the scale-to-zero verification after each rollout or drill
+  records spend against the budget.
+- **Verification (DRAFT):** DRAFT: a budget exists with at least one alert threshold, read back from
+  the billing API.
+- **Evidence:**
+  [Drecoder/Engineering_Excellence_Playbook#185](https://github.com/Drecoder/Engineering_Excellence_Playbook/issues/185)
+  (the finding); - sovereign-vpc-gcp `README.md` ("Not here yet: ... budget alerts") and
+  `docs/observability.md` line 51, at `89998e8`.
+  - KAN-52 comment 10298 (AWS budget approved; GCP not covered).
+- **Status:** open.
+
+## 2026-12-07: GitHub is the only authoritative copy of the factory's Shared Intelligence (journal, register, CAPA evidence, handoffs)
+
+- **Rule:** "Replication is not a backup"; a store whose class requires backup declares one
+  (16_Service_Design_Record.md §3, DR-009).
+- **Problem:** The proof journal, CAPA register and evidence (EEP) and the handoffs and Daily Scrum
+  records (Specs) exist only in GitHub; the claude.ai Project holds copies of some Claude handoffs
+  only. No mirror, export or backup is recorded, and no data class is assigned to these stores.
+- **Detection:** A person: the agent's recovery assessment of 2026-12-07; the Shared Intelligence
+  cold-start drill (empty folder to working context in about 2 s) proved retrieval, not
+  recoverability after loss of GitHub.
+- **Root cause (DRAFT):** DRAFT: Shared Intelligence was designed around git history as the record,
+  without a data class or recovery objective.
+- **Correction (DRAFT):** DRAFT, owner decision (Q2 left the GitHub-loss RPO open): accept GitHub as
+  the single copy for the MVP with a stated RPO, or add an off-GitHub copy under an existing
+  mechanism.
+- **Preventive action (DRAFT):** DRAFT: Shared Intelligence stores carry a data class and a recovery
+  objective in the recovery standard.
+- **Verification (DRAFT):** DRAFT: the decision is recorded; if a copy is chosen, a restore of the
+  journal and register from it matches main's digests.
+- **Evidence:**
+  [Drecoder/Engineering_Excellence_Playbook#186](https://github.com/Drecoder/Engineering_Excellence_Playbook/issues/186)
+  (the finding); - Project `claude/recovery-assessment-2026-12-07.md` §2, §5, §6.
+  - Cold-start drill: EEP and Specs cloned from an empty folder; register and journal digests
+    matched main (2026-12-07).
+- **Status:** open.
+
+## 2026-12-07: Five sovereign-vpc-gcp units have no committed provider lock file, so each init resolves provider versions afresh
+
+- **Rule:** "Pin every input: packages by exact version in a committed lockfile" (AGENTS.md Supply
+  Chain Rules).
+- **Problem:** `live/_bootstrap/gcp/identity`, `live/_bootstrap/gcp/state`, `live/dev/gcp/network`,
+  `live/dev/gcp/observability` and `live/dev/gcp/runners` have no committed `.terraform.lock.hcl`
+  and none is ignored; only the GPU bench unit and `modules/inference` commit one. The owner's
+  KAN-125 rollout (2026-12-07) stopped at runbook step 1 on five untracked local lock files; the
+  runners plan used hashicorp/google 8.12.0, matching the earlier local lock, but nothing enforces
+  that.
+- **Detection:** A person: the agent, reading the runbook step 1 stop on 2026-12-07 (KAN-125 comment
+  10367).
+- **Root cause (DRAFT):** DRAFT: lock files were created locally at each init and never committed
+  for these units.
+- **Correction (DRAFT):** DRAFT: commit each unit's lock file from a reviewed init in the pinned
+  toolchain, in one structural change (no provider upgrade).
+- **Preventive action (DRAFT):** DRAFT: the HCL gate fails a unit without a committed lock file,
+  shown failing on a fixture.
+- **Verification (DRAFT):** DRAFT: each unit's plan in CI uses its committed lock and shows no
+  provider change.
+- **Evidence:**
+  [Drecoder/Engineering_Excellence_Playbook#187](https://github.com/Drecoder/Engineering_Excellence_Playbook/issues/187)
+  (the finding); - KAN-125 comment 10367 (step 1 stop; lock files moved to
+  `~/src/tf-lock-backup-20261207`).
+  - sovereign-vpc-gcp `main` `89998e8`: `git ls-tree` lists lock files only under
+    `live/dev/gcp/inference-gpu-bench` and `modules/inference`.
+- **Status:** open.
