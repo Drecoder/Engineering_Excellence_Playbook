@@ -1,0 +1,120 @@
+{
+  "schema_version": "kappa_learning.v1",
+  "agent": "builder",
+  "work": {
+    "ticket": "KAN-3",
+    "repository": "Drecoder/Engineering_Excellence_Playbook",
+    "problem": "R-89 executed with the owner on 2026-12-08: the Genesis observer identity applied (sovereign #89, #92, #93), the four Genesis variables set, and project-parents run 48199471621 green (2 billing-linked projects, 0 violations). Close F-0012 through the CAPA route on that evidence; the owner's merge is the closure."
+  },
+  "kappa": {
+    "status": "consulted",
+    "register_sha256": "458fc4c84964a8e5b2a32c2817fb454609b61d0b1a53e5e85b8db9d7c8dff5d6",
+    "journal_sha256": "c6895fa6ed48180814508335dcdbb8c587699e0612ac1dffac985608424a7a01"
+  },
+  "query": {
+    "component": "gcp-ci-project",
+    "rule_ids": [
+      "AGENTS.md#Governance Rules"
+    ],
+    "fingerprints": [
+      "project-outside-organization"
+    ]
+  },
+  "result": "matches",
+  "classification": "related",
+  "findings": [
+    {
+      "id": "F-0012",
+      "relation": "same",
+      "applies": true,
+      "reason": "The finding this change closes. Its journal entry names the correction (the project inside the organization) and the preventive check (list projects without a parent); both are now shown live.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0034",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Open in the same component (the CI project), but about the runner scaler, gate tooling or other controls; closing F-0012 neither fixes nor changes it.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0039",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Open in the same component (the CI project), but about the runner scaler, gate tooling or other controls; closing F-0012 neither fixes nor changes it.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0084",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Open in the same component (the CI project), but about the runner scaler, gate tooling or other controls; closing F-0012 neither fixes nor changes it.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0085",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Open in the same component (the CI project), but about the runner scaler, gate tooling or other controls; closing F-0012 neither fixes nor changes it.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0091",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Open in the same component (the CI project), but about the runner scaler, gate tooling or other controls; closing F-0012 neither fixes nor changes it.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0111",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Open in the same component (the CI project), but about the runner scaler, gate tooling or other controls; closing F-0012 neither fixes nor changes it.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0116",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Open in the same component (the CI project), but about the runner scaler, gate tooling or other controls; closing F-0012 neither fixes nor changes it.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0117",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Open in the same component (the CI project), but about the runner scaler, gate tooling or other controls; closing F-0012 neither fixes nor changes it.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0131",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Open in the same component (the CI project), but about the runner scaler, gate tooling or other controls; closing F-0012 neither fixes nor changes it.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0185",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Open in the same component (the CI project), but about the runner scaler, gate tooling or other controls; closing F-0012 neither fixes nor changes it.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0193",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Open in the same component (the CI project), but about the runner scaler, gate tooling or other controls; closing F-0012 neither fixes nor changes it.",
+      "reuses_correction": false
+    }
+  ],
+  "lessons": [
+    "Close on live evidence read on the day: the project's parent (organization 459458052777) and a green run of the preventive check itself.",
+    "A plan cannot show API-side limits or disabled services: R-89 needed two follow-up fixes (#92 display-name length, #93 Cloud Billing API) found only by apply and by the first real run. The partial-apply and missing-API defects go to their own intake, not into this closure.",
+    "Keep the journal untouched; closure lives in the register row and CAPA_EVIDENCE.md."
+  ],
+  "uncertainty": [
+    "The project's parent was read by the owner's gcloud on 2026-12-08 (R-89 step 1), not by a CI attester; the project-parents run is the signed control evidence.",
+    "Whether KAN-3 moves on the board is the owner's decision; it is already Done per the 2026-11-24 journal note."
+  ]
+}
