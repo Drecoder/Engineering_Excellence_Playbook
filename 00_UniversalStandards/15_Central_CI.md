@@ -68,6 +68,7 @@ same change.
 | `image-dockerfile` | empty | Dockerfile path; empty means `Dockerfile` in `image-context` |
 | `image-disk-need-gb` | `16` | Free GB the image job needs (the one measurement so far: an 11 GB peak, plus 5 GB of margin) |
 | `no-image-reason` | empty | For a repository that runs nothing: why it ships no image (at least 20 characters). Exactly one of `image-target` and `no-image-reason` is set |
+| `candidate-manifest` | empty | Path of an `upstream-candidates.v1` JSON file in the caller. Each entry pins an upstream repository revision, a patch with its SHA-256, the packages to test, and red tests. The factory fetches the pinned revision, applies the patch, requires gofmt, vet, build and package tests green, then reverts the patch's non-test files and requires the named tests to fail as tests with at least `min_failures` failures. Empty skips the gate. Go only. It runs `go` commands, not an upstream's `make verify` or `make test` |
 
 A caller that needs something the inputs cannot express asks for a new input in the factory; it
 does not add a step of its own.
