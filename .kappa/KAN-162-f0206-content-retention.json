@@ -1,0 +1,232 @@
+{
+  "schema_version": "kappa_learning.v1",
+  "agent": "builder",
+  "work": {
+    "ticket": "KAN-162",
+    "repository": "Drecoder/Engineering_Excellence_Playbook",
+    "problem": "Correct F-0206: factory_record.v1 does not yet require content in po_intelligence records, so a record holding only a pointer to RC1 to RC12 passes. Add the content-retention rule to the schema, a regression test committed failing first, and journal the PR 206 recurrence under F-0124. KAN-161 (F-0205) is linked, not changed."
+  },
+  "kappa": {
+    "status": "consulted",
+    "register_sha256": "7be2bed4de66dbd17b8b71999ce003422f5058d0fc71ee9b4ddae5a7654f069d",
+    "journal_sha256": "47c89da1d9177aca8321c66785c900083668fa6cde7e3c230398e6623e286ab6"
+  },
+  "query": {
+    "component": "playbook",
+    "rule_ids": [
+      "AGENTS.md#Observability Rules"
+    ],
+    "fingerprints": [
+      "record-pointer-without-content",
+      "rule-without-control"
+    ]
+  },
+  "result": "matches",
+  "classification": "related",
+  "findings": [
+    {
+      "id": "F-0014",
+      "relation": "related",
+      "applies": true,
+      "reason": "New journal entries are appended only; nothing existing is edited.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0017",
+      "relation": "related",
+      "applies": true,
+      "reason": "F-0206 keeps its medium severity and 2027-03-09 due date from the rubric.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0019",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "The control-catch metric is not changed by this correction.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0022",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "The board-ticket contract concerns Jira fields; the KAN-162 ticket follows the existing CAPA ticket shape and is unchanged here.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0027",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "The design-record gate applies to services, not to a schema contract.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0029",
+      "relation": "related",
+      "applies": true,
+      "reason": "The correction adds a content rule to the existing factory_record.v1 contract, not a new schema.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0030",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "No CAPA field check is changed; the entry is written in full.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0035",
+      "relation": "related",
+      "applies": true,
+      "reason": "The changed schema reaches consumers only through the sync; no consumer copy is made here.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0037",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Sync workflow configuration is not touched.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0046",
+      "relation": "related",
+      "applies": true,
+      "reason": "The PR is opened under the session's identity; the author is recorded in the PR body, as for PR 206.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0047",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Autonomy promotion is not affected.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0060",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "No governance guardrail is staged or changed.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0087",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Dependabot and central CI are not affected.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0089",
+      "relation": "related",
+      "applies": true,
+      "reason": "The new journal entry for F-0124 is written in full, not projected.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0098",
+      "relation": "related",
+      "applies": true,
+      "reason": "The new regression test is committed failing before the schema change and must pass after it; the schema change is shown to make it pass.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0099",
+      "relation": "related",
+      "applies": true,
+      "reason": "KAN-161 and KAN-162 are linked in the register; no Done state is claimed.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0100",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "The VM identity finding is unrelated to this schema rule.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0112",
+      "relation": "related",
+      "applies": true,
+      "reason": "The register rows and journal entries are checked before the PR is opened.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0124",
+      "relation": "related",
+      "applies": true,
+      "reason": "The recurrence of PR 206 under the owner's account is journaled against F-0124; no identity change is made.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0129",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "No copy of a shared skill is made.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0143",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "The metric index is not changed.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0184",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Restore procedure concerns factory stores; this PR changes a schema rule.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0185",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "The budget alert concerns GCP compute.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0186",
+      "relation": "related",
+      "applies": true,
+      "reason": "A po_intelligence record that holds only a pointer is the shared-intelligence retention defect F-0186 names; F-0186 is linked, not closed.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0202",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "The AWS SCP finding is unrelated.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0203",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "The AWS budget finding is unrelated.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0205",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "The comprehension budget overrun is a measurement issue, not a content-retention rule; it is tracked under KAN-161.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0206",
+      "relation": "same",
+      "applies": true,
+      "reason": "This is the finding this work corrects. The content-retention rule and regression test are its correction; it stays open until remediation is verified.",
+      "reuses_correction": false
+    }
+  ],
+  "lessons": [
+    "A rule that a record must hold content is checked by the schema and by the stdlib test together, so the defect cannot pass either one alone.",
+    "A correction is recorded as in progress until a failing-first test has failed on the defect and passed after the fix, shown in CI."
+  ],
+  "uncertainty": [
+    "Which field counts as recommendation content for po_intelligence is a judgement; the chosen rule (a non-empty decisions array, or a table) may need the owner's review.",
+    "The register remains open until the rule is in place on main and a real pilot record is shown to pass it."
+  ]
+}
