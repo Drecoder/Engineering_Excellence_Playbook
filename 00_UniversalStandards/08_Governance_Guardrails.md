@@ -316,6 +316,72 @@ outside Genesis, or a governance apply that failed partway is a **governance inc
 
 ---
 
+## 10. Genesis deployment governance
+
+EEP defines governance policy and its versioned rules. Genesis translates approved intent,
+coordinates enforcement, and observes live state. Cloud providers execute native controls.
+The requirements below define the target contract. Implementation and verification status
+require separate evidence. Existing controls and approval requirements remain in force.
+
+Under the target contract, an independent Policy Engine classifies plan risk, Genesis's
+authorized apply identity executes the authorized plan, and an independent verifier attests the
+outcome. The proposing agent may supply evidence. Classification, approval, apply and attestation
+remain with their authorized roles.
+Follow the existing [security authorization rules](07_Security_In_Depth.md)
+and [compliance authority boundaries](../06_AgentZone/02_Compliance_Engine.md).
+
+### Before deployment
+
+1. **Lifecycle.** For a managed governance unit, `enabled=false` means removal of that unit's
+   managed governance resources. The saved plan must identify all deletions and replacements.
+   Any deletion requires explicit human authorization for that plan and target. A disable request
+   alone grants no deletion authority.
+2. **Enforcement intent.** Use the baseline's `dry_run` and `enforce` values and the native
+   rollout rules in §5. Report unsupported mappings and block promotion of the affected control
+   until its mapping or an applicable §6 exception is approved. Introducing `audit` requires a
+   separately approved provider-specific mapping.
+3. **Risk authorization.** Independently verified low-risk changes may deploy automatically only
+   on a separately approved rollout path. High-risk changes require explicit human approval of
+   the evaluated plan. Preserve all human merge, infrastructure apply and deletion authorization
+   requirements. Automatic deployment follows those requirements.
+4. **Independent classification.** A deterministic Policy Engine evaluates the exact saved
+   Terraform/OpenTofu plan against versioned EEP rules. It records the risk and verdict with
+   the applicable rule version and evidence. Classification authority remains independent.
+5. **Fail closed.** Missing inputs, unverifiable evidence, evaluator errors, or unclassifiable
+   risk deny deployment. No fallback verdict authorizes an apply.
+6. **Plan integrity.** Bind authorization to the saved plan digest, target, policy verdict and
+   rule version, and approved execution context, including source revision, environment and
+   apply identity. The apply boundary checks those bindings before executing the saved plan.
+   A changed plan or context requires reevaluation and fresh authorization, with renewed human
+   approval wherever required.
+
+### After deployment
+
+1. **Drift.** Evaluate a remediation plan through the same risk, approval, and plan-integrity
+   gates. Automatic remediation requires independently verified low risk and an approved rollout
+   path with a bounded retry policy. Stop and use the existing incident or break-glass process
+   on exhausted retries, a failed or partial apply, or a suspected breach of a guardrail.
+   Break-glass use remains time-limited, alerted and reviewed under §7 and §9b.
+2. **Closure.** An independent verifier reads actual state at the authorized target, checks
+   intended policy behavior and scope using §5a, and supplies signed evidence tied to the
+   authorized plan and observed outcome. An apply exit code alone does not close the change.
+   Preserve the telemetry required by §9a and record a failed or incomplete verification
+   through the existing incident and findings processes.
+
+### Acceptance and rollout
+
+For each separately approved implementation, independent evidence must show that the intended
+control behaves at the authorized scope. Exercise both an allowed case and designed-to-fail
+cases for unsupported intent, unauthorized destruction or high risk, missing or failed
+evaluation, and a changed plan or target. Verify that a successful apply with missing or failed
+post-deployment evidence cannot close the change. Where automated remediation is in scope,
+verify the retry limit and escalation path.
+
+New plan-risk rules, automatic low-risk deployment, continuous post-deployment monitoring,
+automatic drift remediation, and new approval or evidence schemas require separate implementation
+approval and are outside G1 scope. Existing EEP controls, approved G1 interface repairs, and the
+current G1 Definition of Done govern G1.
+
 ## Principle
 
 Guardrails are set once, at the top, and inherited by everything below. A service is fast to build
