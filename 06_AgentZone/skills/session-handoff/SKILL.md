@@ -74,6 +74,7 @@ The record has these fields. Every section listed below is required content: kee
 | Tickets and PRs cited | `tickets` and `sources` | Ticket keys in `tickets`; PR and commit references in `sources`. |
 
 Notes on the mapping:
+
 - Use `references_outside_record` only for material the record depends on but does not contain. It is never a substitute for content: a record with a pointer to content elsewhere and no content of its own is incomplete (F-0206).
 - The `table` field holds one table. Put rows that are not homogeneous in `decisions` or `limitations` instead.
 - Each `continuation.next_actions` entry lists the ids of the actions it depends on in `prerequisites`; a consumer must not start an action whose prerequisite is not verified.
