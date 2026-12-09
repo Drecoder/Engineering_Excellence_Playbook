@@ -2834,6 +2834,77 @@
         ]
       },
       "issue": "Drecoder/Engineering_Excellence_Playbook#199"
+    },
+    {
+      "id": "F-0202",
+      "journal": "## 2026-12-08: GOV-013's AWS statements do not protect the service control policies themselves",
+      "category": "governance",
+      "severity": "low",
+      "detected_by": "person",
+      "found": "2026-12-08",
+      "due": "2027-06-06",
+      "status": "open",
+      "refs": {
+        "rule_ids": [
+          "GOV-013",
+          "AGENTS.md#Governance Rules"
+        ],
+        "components": [
+          "genesis",
+          "playbook"
+        ],
+        "fingerprints": [
+          "scp-policy-objects-unprotected"
+        ]
+      },
+      "issue": "Drecoder/Engineering_Excellence_Playbook#202"
+    },
+    {
+      "id": "F-0203",
+      "journal": "## 2026-12-08: No control protects the AWS budget alarm from deletion or change inside an account",
+      "category": "governance",
+      "severity": "low",
+      "detected_by": "person",
+      "found": "2026-12-08",
+      "due": "2027-06-06",
+      "status": "open",
+      "refs": {
+        "rule_ids": [
+          "AGENTS.md#Governance Rules"
+        ],
+        "components": [
+          "playbook",
+          "aws-account"
+        ],
+        "fingerprints": [
+          "budget-alarm-unprotected"
+        ]
+      },
+      "issue": "Drecoder/Engineering_Excellence_Playbook#203"
+    },
+    {
+      "id": "F-0204",
+      "journal": "## 2026-12-08: Genesis does not vendor the playbook, so its guardrails cannot be implemented from the vendored baseline",
+      "category": "governance",
+      "severity": "medium",
+      "detected_by": "person",
+      "found": "2026-12-08",
+      "due": "2027-03-08",
+      "status": "open",
+      "refs": {
+        "rule_ids": [
+          "AGENTS.md#Governance Rules",
+          "AGENTS.md#Reuse Rules"
+        ],
+        "components": [
+          "genesis"
+        ],
+        "fingerprints": [
+          "baseline-not-vendored"
+        ]
+      },
+      "issue": "Drecoder/Engineering_Excellence_Playbook#204",
+      "ticket": "KAN-76"
     }
   ],
   "controls": [

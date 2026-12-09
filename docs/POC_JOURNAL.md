@@ -2855,3 +2855,90 @@ Status: open.
     (`findings_register.v2`, refs.recurs; tests/journal/register.py), and F-0145 was open on that
     date. F-0145's acceptance criteria are unchanged.
 - **Status:** open.
+
+## 2026-12-08: GOV-013's AWS statements do not protect the service control policies themselves
+
+- **Rule:** Guardrails cannot be changed or escaped from inside an account or project (GOV-013 in
+  schemas/governance_baseline.v1.json; AGENTS.md Governance Rules).
+- **Problem:** GOV-013's AWS statements deny organizations:LeaveOrganization and changes to
+  governance-* roles. They do not deny organizations:DetachPolicy, DeletePolicy, UpdatePolicy or
+  DisablePolicyType, so an SCP's own attachment and content are outside the control. The exposure is
+  narrow: SCPs never apply to the management account and these actions are normally
+  management-account-only, so only a member account holding delegated administration could reach
+  them.
+- **Detection:** A person (the owner) directed KAN-52's scope read, and the agent read the
+  vendored-baseline contract against it on 2026-12-08.
+- **Root cause (DRAFT):** DRAFT: GOV-013 was written for membership and roles, not for the policy
+  objects.
+- **Correction (DRAFT):** DRAFT: a reviewed playbook change adds the policy-object statement (the
+  four actions, Deny unless the principal matches governance-*) to the baseline, staged in dry run
+  and promoted per the guardrail rules; the baseline version question (a revision of GOV-013 or a
+  new control) is the owner's.
+- **Preventive action (DRAFT):** DRAFT: the baseline's adversarially_verified test set gains a
+  denied DetachPolicy attempt.
+- **Verification (DRAFT):** DRAFT: the baseline validates against its schema; a Genesis plan fixture
+  shows the statement; the January live denial test covers it.
+- **Evidence:**
+  [Drecoder/Engineering_Excellence_Playbook#202](https://github.com/Drecoder/Engineering_Excellence_Playbook/issues/202)
+  (the finding); - KAN-52 (Genesis #31, merged), baseline controls GOV-013 in
+  schemas/governance_baseline.v1.json at the Playbook's main.
+  - Severity low and the owner's: approved 2026-12-09.
+  - Not implemented in KAN-52 (scope set by the owner on 2026-12-08).
+- **Status:** open.
+
+## 2026-12-08: No control protects the AWS budget alarm from deletion or change inside an account
+
+- **Rule:** Guardrails are enforced by the cloud control plane from the vendored baseline (AGENTS.md
+  Governance Rules); cost limits are set by the Cost standard (03_InfrastructureZone/05_Cost.md).
+- **Problem:** KAN-52's scope includes a budget alarm, but nothing stops an account principal from
+  deleting or changing it (budgets:ModifyBudget, DeleteBudget and related actions). The governance
+  baseline lists no budget control, so a runaway workload could remove its own alarm.
+- **Detection:** A person (the owner) directed KAN-52's scope read, and the agent read the
+  vendored-baseline contract against it on 2026-12-08.
+- **Root cause (DRAFT):** DRAFT: cost protection was never assigned a home; the baseline covers
+  security and isolation controls only.
+- **Correction (DRAFT):** DRAFT: per the owner's decision of 2026-12-09, budget protection belongs
+  in the Cost standard (a reviewed Cost-standard change naming the rule), with enforcement through
+  the existing governance controls (an SCP statement carried by the baseline's mechanism, not a new
+  approval gate).
+- **Preventive action (DRAFT):** DRAFT: the January live denial test for KAN-52 includes a denied
+  budgets:DeleteBudget attempt.
+- **Verification (DRAFT):** DRAFT: the Cost standard names the rule; a Genesis plan fixture shows
+  the enforcing statement; the live test shows the denial.
+- **Evidence:**
+  [Drecoder/Engineering_Excellence_Playbook#203](https://github.com/Drecoder/Engineering_Excellence_Playbook/issues/203)
+  (the finding); - KAN-52 Jira comment 10399 and Genesis #31 (merged) list the budget alarm as not
+  delivered in December.
+  - Severity low and placement in the Cost standard: owner decisions of 2026-12-09.
+- **Status:** open.
+
+## 2026-12-08: Genesis does not vendor the playbook, so its guardrails cannot be implemented from the vendored baseline
+
+- **Rule:** GOV-* guardrails are implemented only in Genesis, from the vendored baseline; contracts
+  have one home, and a copy of a contract blocks (AGENTS.md Governance and Reuse Rules;
+  00_UniversalStandards/05_Standards_Distribution.md).
+- **Problem:** Genesis has no .playbook/ directory and no sync-playbook-rules workflow, so it cannot
+  consume schemas/governance_baseline.v1.json. The AWS statements added by KAN-52 (Genesis #31) are
+  written by hand with the baseline's Sids; four other factory repositories already run the sync.
+  KAN-76 (generate the SCP and org policies from the vendored baseline) presupposes the vendoring
+  but does not list it, and no ticket or finding covers it.
+- **Detection:** A person (the owner) directed KAN-52's scope read, and the agent read the
+  vendored-baseline contract against it on 2026-12-08.
+- **Root cause (DRAFT):** DRAFT: Genesis predates the standards-distribution action and was never
+  onboarded to it.
+- **Correction (DRAFT):** DRAFT: add the consumer sync workflow and dependabot entry to Genesis
+  (owner action: agents have no workflows permission), merge the sync PR that vendors .playbook/,
+  then KAN-76 generates the policy from it and retires the hand-written statements. Scheduled after
+  G1.
+- **Preventive action (DRAFT):** DRAFT: a scheduled check lists factory repositories that lack
+  .playbook/, in the same family as KAN-129's protection check.
+- **Verification (DRAFT):** DRAFT: .playbook/schemas/governance_baseline.v1.json is present in
+  Genesis and byte-identical to the pinned playbook commit; KAN-76's generation runs from it.
+- **Evidence:**
+  [Drecoder/Engineering_Excellence_Playbook#204](https://github.com/Drecoder/Engineering_Excellence_Playbook/issues/204)
+  (the finding); - Genesis at af45914 has no .playbook/ and no sync workflow (read 2026-12-09);
+  agent-notepad, aws-builder-agent, compliance-authority and coqui-tts run it.
+  - KAN-76 (Backlog) description; Genesis #31 (merged).
+  - Reconciled against F-0035, F-0041, F-0060 and KAN-76: none covers it. Severity medium and the
+    link to KAN-76, scheduled after G1: owner decisions of 2026-12-09.
+- **Status:** open.
