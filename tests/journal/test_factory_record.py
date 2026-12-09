@@ -31,6 +31,9 @@ def problems(record):
             out.append("handoff without continuation")
         if "verification" not in record:
             out.append("handoff without verification")
+    if record.get("record_type") == "po_intelligence":
+        if not record.get("decisions") and not record.get("table"):
+            out.append("po_intelligence without content")
     cont = record.get("continuation", {})
     ids = {a["id"] for a in cont.get("next_actions", [])}
     for action in cont.get("next_actions", []):
