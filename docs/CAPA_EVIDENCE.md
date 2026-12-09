@@ -132,3 +132,10 @@
 - Revision: 9bd05a15a26b5b9e38c198ad49e05bc044e7c2d2
 - CI: <https://github.com/Drecoder/Engineering_Excellence_Playbook/actions/runs/47886908636/job/146866324260>
 - Observation: EEP #181's reassessment (merged as b0db97d) read GET /repos/Drecoder/{repo}/rules/branches/main for sovereign-vpc-gcp, aws-builder-agent, agent-notepad, compliance-authority, coqui-tts and gcp-reviewer-agent: each returns deletion, non_fast_forward, pull_request and required_status_checks, which is F-0038's recorded verification; re-read on 2026-12-08 with the same result; code-owner review, the scheduled check, F-0057 and F-0123 stay open (KAN-129).
+
+## 2026-12-08: F-0012 — The CI project is inside the organization, and the parent check runs green
+
+- PR: <https://github.com/Drecoder/sovereign-vpc-gcp/pull/93>
+- Revision: af45914860900d715d27e0b00d4ed79d6da3aae7
+- CI: <https://github.com/Drecoder/Genesis/actions/runs/48199471621>
+- Observation: Genesis project-parents, authenticated through the genesis-observer provider (sovereign #89, #92, #93 applied by the owner on 2026-12-08), listed the billing account's projects and logged {"finding":"F-0012","projects":2,"status":"pass","violations":null}; the owner's gcloud read sovereign-vpc-488522's parent as organization 459458052777 the same day. The first dispatch (run 48194305252) failed on the disabled Cloud Billing API, fixed by #93.
