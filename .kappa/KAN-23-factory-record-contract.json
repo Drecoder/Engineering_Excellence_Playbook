@@ -1,0 +1,218 @@
+{
+  "schema_version": "kappa_learning.v1",
+  "agent": "builder",
+  "work": {
+    "ticket": "KAN-23",
+    "repository": "Drecoder/Engineering_Excellence_Playbook",
+    "problem": "Add factory_record.v1, a versioned contract for machine-consumed factory records (handoffs, Daily Scrum decision sets, to-dos, intelligence records) with continuation prerequisites, and a deterministic columnar table encoding with round-trip validation. Owner-approved 2026-12-09 through normal EEP intake. Tracks the RC1 to RC12 retention defect as F-0206 and the 40k to 560k comprehension-budget overrun as F-0205, both linked to F-0186 and not closed."
+  },
+  "kappa": {
+    "status": "consulted",
+    "register_sha256": "c636881020791125bcb5594e7d23804b70f174ec2739f228857f77a377694703",
+    "journal_sha256": "89fab363f0fc277d80d5663077f53332ebce2821a227062eac8a7057bffe160c"
+  },
+  "query": {
+    "component": "playbook",
+    "rule_ids": [
+      "AGENTS.md#Observability Rules"
+    ],
+    "fingerprints": [
+      "rule-without-control"
+    ]
+  },
+  "result": "matches",
+  "classification": "related",
+  "findings": [
+    {
+      "id": "F-0014",
+      "relation": "related",
+      "applies": true,
+      "reason": "The new journal entries (F-0205, F-0206) are appended only; nothing existing is edited, as the append-only check requires.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0017",
+      "relation": "related",
+      "applies": true,
+      "reason": "F-0205 and F-0206 each carry a severity and due date from the rubric; severities are proposed for the owner.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0019",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "The control-catch metric is not changed by this PR.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0022",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "The board-ticket contract concerns Jira fields, which this PR does not change.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0027",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "The design-record gate applies to services, not to a schema contract.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0029",
+      "relation": "related",
+      "applies": true,
+      "reason": "This PR adds a versioned contract for a payload that had none, following the same versioned-schema pattern as kappa_learning.v1; examples validate against it.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0030",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "The CAPA-field check concerns journal entries this PR adds by hand; the fields are written in full, so no check is needed here beyond the existing journal test.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0035",
+      "relation": "related",
+      "applies": true,
+      "reason": "The schema is a contract in the Playbook's schemas/; consumers must vendor it byte-for-byte, so no consumer copy is made here.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0037",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "The sync PR source concerns workflow configuration, which this PR does not touch.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0046",
+      "relation": "related",
+      "applies": true,
+      "reason": "The PR is opened under the session's agent identity; the author is checked before opening, per the agent-authorship rule.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0047",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Autonomy promotion is not affected by this PR.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0060",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "No governance guardrail is staged or changed here.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0087",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "The Dependabot and central-CI issue is unrelated to this schema change.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0089",
+      "relation": "related",
+      "applies": true,
+      "reason": "F-0205 and F-0206 journal entries are written in full, not by projection, so no sentences can be cut.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0098",
+      "relation": "related",
+      "applies": true,
+      "reason": "The three negative tests assert the validator's rejection; with the ragged-width check disabled in a copy, test_ragged_table_fails fails, so the test can fail on the defect it names.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0099",
+      "relation": "related",
+      "applies": true,
+      "reason": "F-0205 and F-0206 need tickets before Done; the PR itself cites KAN-23 and does not claim Done.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0100",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "The VM identity issue is unrelated to this schema change.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0112",
+      "relation": "related",
+      "applies": true,
+      "reason": "New register rows must resolve their references and projection; the register and journal checks are run before opening the PR.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0124",
+      "relation": "related",
+      "applies": true,
+      "reason": "Same authorship check as F-0046: the PR must not be authored under the owner's account.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0129",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "No copy of a shared agent skill is made; the contract lives only in the Playbook's schemas/.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0143",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "The metric index is not changed by this PR.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0184",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "The restore procedure concerns factory stores; this PR adds a schema, not a store.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0185",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "The budget alert concerns GCP compute, not this schema.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0186",
+      "relation": "related",
+      "applies": true,
+      "reason": "The contract records handoffs and decisions that today exist only as GitHub copies; F-0186 is linked, not closed, and this PR does not remediate it.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0202",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "The AWS SCP finding is unrelated to this schema change.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0203",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "The AWS budget finding is unrelated to this schema change.",
+      "reuses_correction": false
+    }
+  ],
+  "lessons": [
+    "A contract is a schema plus examples plus a stdlib test; the test must fail on the defects the schema is meant to catch (ragged table, missing continuation, unresolved prerequisite), so jsonschema need not be a CI dependency.",
+    "Register rows for overruns and retention defects are linked to the existing shared-intelligence finding F-0186 rather than duplicated, so one remediation closes the class.",
+    "Columnar encoding is accepted only for homogeneous tabular records with a round-trip check; the narrative fields stay natural language."
+  ],
+  "uncertainty": [
+    "The token figures are character-based estimates and a 2023 tokenizer approximation, not measured on the current model; savings are not yet a measured claim.",
+    "Whether F-0205 and F-0206 should be filed at medium or another severity, and whether their tickets are KAN-23 children, is the owner's decision at merge."
+  ]
+}
