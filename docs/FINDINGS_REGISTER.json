@@ -2905,6 +2905,48 @@
       },
       "issue": "Drecoder/Engineering_Excellence_Playbook#204",
       "ticket": "KAN-76"
+    },
+    {
+      "id": "F-0205",
+      "journal": "## 2026-12-09: The comprehension evaluation ran at about 14 times its budget, and the budget was not enforced",
+      "category": "governance",
+      "severity": "medium",
+      "detected_by": "person",
+      "found": "2026-12-09",
+      "due": "2027-03-09",
+      "status": "open",
+      "refs": {
+        "rule_ids": [
+          "AGENTS.md#Observability Rules"
+        ],
+        "components": [
+          "playbook"
+        ],
+        "fingerprints": [
+          "budget-not-enforced"
+        ]
+      }
+    },
+    {
+      "id": "F-0206",
+      "journal": "## 2026-12-09: The product-owner intelligence record persists a pointer to its RC1 to RC12 recommendations instead of their content",
+      "category": "reliability",
+      "severity": "medium",
+      "detected_by": "person",
+      "found": "2026-12-09",
+      "due": "2027-03-09",
+      "status": "open",
+      "refs": {
+        "rule_ids": [
+          "00_UniversalStandards/16_Service_Design_Record.md#3️⃣ Recovery Objectives"
+        ],
+        "components": [
+          "playbook"
+        ],
+        "fingerprints": [
+          "record-pointer-without-content"
+        ]
+      }
     }
   ],
   "controls": [
