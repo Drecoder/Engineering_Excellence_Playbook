@@ -2942,3 +2942,51 @@ Status: open.
   - Reconciled against F-0035, F-0041, F-0060 and KAN-76: none covers it. Severity medium and the
     link to KAN-76, scheduled after G1: owner decisions of 2026-12-09.
 - **Status:** open.
+
+## 2026-12-09: The comprehension evaluation ran at about 14 times its budget, and the budget was not enforced
+
+- **Rule:** An evaluation with a token budget stops at the budget, and its cost is measured including
+  fixed harness overhead (AGENTS.md Observability Rules: evidence is telemetry; token records are
+  counts, not estimates; AGENTS.md Agent Rules: every agent loop is a Governor with a token budget).
+- **Problem:** The bounded comprehension test was planned at about 40k tokens. Four subagent runs
+  used about 560k in total, roughly 140k per run. Most of the cost was fixed overhead that every
+  subagent loads (system instructions, tool definitions and the repository standards), not the task
+  itself. The budget was not enforced because it was set as a planning figure, not a hard limit on
+  the run, and was measured against the task prompt and output only.
+- **Detection:** A person (the owner) asked for the budget overrun to be recorded and assessed.
+- **Root cause (ANALYSIS):** The budget counted only the variable part of each run. Fixed overhead
+  was excluded because it was assumed constant and small, and it was never measured from a run with
+  no task. No runner-side token limit or abort existed for the subagent, so nothing stopped the runs.
+  This is the analysis of the agent that ran the test; it is not yet verified against the run logs.
+- **Correction (DRAFT):** Record the actual per-run totals as the baseline. Do not run further
+  comprehension tests until the budget covers fixed overhead, which the owner has deferred.
+- **Preventive action (DRAFT):** Any evaluation budget must name what it includes. Its figure is
+  measured from a zero-task run plus the task, and a run that reaches the budget stops.
+- **Verification:** not_verified. No corrected budget or enforced limit has been shown to work.
+- **Evidence:** The four subagent runs of the comprehension test on 2026-12-09 (the agent's own
+  usage reports, not yet attached as telemetry). Linked to F-0186 only where the cost concerns
+  persisting shared intelligence; this finding is otherwise separate.
+- **Status:** open. Owner-decided severity: medium, proposed; ticket owner's.
+
+## 2026-12-09: The product-owner intelligence record persists a pointer to its RC1 to RC12 recommendations instead of their content
+
+- **Rule:** A persisted record must hold the decision-relevant content it cites, not only a reference
+  to where the content was written (00_UniversalStandards/16_Service_Design_Record.md Recovery
+  Objectives; AGENTS.md Observability Rules: a persisted result is evidence only if it is in the
+  record). Shared Intelligence lives in the Playbook (F-0186).
+- **Problem:** The product-owner intelligence record for the 14-day pilot holds a pointer to the
+  Product Owner recommendations RC1 to RC12 instead of their content. A reader who loads only the
+  record cannot recover the recommendations, so the record fails the retention requirement of the
+  factory_record.v1 pilot.
+- **Detection:** A person (the agent's own pilot review, recorded on the owner's direction on
+  2026-12-09). Not caught by any control.
+- **Root cause (ANALYSIS):** The record was written as a reference to a narrative source rather than
+  as a structured record. No contract required the content fields to be present.
+- **Correction (DRAFT):** Persist RC1 to RC12 content in the factory_record.v1 record (decision and
+  rationale fields), with the source reference kept as a pointer only.
+- **Preventive action (DRAFT):** The factory_record.v1 contract makes the content fields required for
+  po_intelligence records, and the contract test fails a record that holds only a pointer.
+- **Verification:** not_verified. The contract test does not yet include this case.
+- **Evidence:** The pilot's product-owner intelligence record (scratchpad pilot set, 2026-12-09);
+  linked to F-0186 as the same class (shared intelligence held by reference).
+- **Status:** open. Severity medium, proposed; ticket owner's.

@@ -1,0 +1,127 @@
+{
+  "schema_version": "factory_record.v1",
+  "record_type": "handoff",
+  "record_id": "handoff-2026-12-08-h",
+  "producer": "claude",
+  "workstream": "parent-factory/G1",
+  "date": "2026-12-08",
+  "sources": [
+    {
+      "ref": "handoffs/claude/handoff-2026-12-08-g.md"
+    }
+  ],
+  "tickets": [
+    "KAN-3",
+    "KAN-52",
+    "KAN-56",
+    "KAN-72"
+  ],
+  "findings": [
+    "F-0012",
+    "F-0194",
+    "F-0197",
+    "F-0125"
+  ],
+  "decisions": [
+    {
+      "id": "ORDER-DEC16",
+      "question": "Order F-0054, F-0057, F-0060, F-0084, F-0085 (due 2026-12-16)",
+      "answer": "pending, to the Dec 9 Daily Scrum",
+      "rationale": "Enters the 7-day window on 2026-12-09"
+    }
+  ],
+  "verification": [
+    {
+      "item": "R-89 applied and converged",
+      "status": "verified",
+      "evidence": [
+        "sovereign#92",
+        "sovereign#93",
+        "KAN-3 comment 10398"
+      ]
+    },
+    {
+      "item": "project-parents green",
+      "status": "verified",
+      "evidence": [
+        "Genesis run 48199471621"
+      ]
+    },
+    {
+      "item": "F-0012 closed",
+      "status": "verified",
+      "evidence": [
+        "EEP#201"
+      ]
+    }
+  ],
+  "backlog": {
+    "baseline": 32,
+    "completed": 1,
+    "added": 1,
+    "remaining": 32
+  },
+  "continuation": {
+    "next_actions": [
+      {
+        "id": "move-kan52-build",
+        "owner": "owner",
+        "action": "Move KAN-52 to Build on the board",
+        "prerequisites": [],
+        "eligible": true
+      },
+      {
+        "id": "kan52-plan",
+        "owner": "agent",
+        "action": "KAN-52 AWS account plan (plan-only)",
+        "prerequisites": [
+          "move-kan52-build"
+        ],
+        "eligible": false,
+        "rationale": "Needs the owner's board move first"
+      },
+      {
+        "id": "r91-runners",
+        "owner": "owner",
+        "action": "Run R-91 (KAN-125 comment 10380)",
+        "prerequisites": [],
+        "eligible": true,
+        "rationale": "Unblocks sovereign#70, F-0125 and KAN-91 build readiness"
+      },
+      {
+        "id": "pr70-proof",
+        "owner": "agent",
+        "action": "Run the agent #70 proof",
+        "prerequisites": [
+          "r91-runners"
+        ],
+        "eligible": false
+      }
+    ],
+    "owner_first": [
+      "move-kan52-build",
+      "r91-runners"
+    ]
+  },
+  "blockers": [
+    {
+      "id": "r91-runners",
+      "blocks": [
+        "pr70-proof",
+        "F-0125",
+        "KAN-91"
+      ],
+      "owner": "owner",
+      "evidence": [
+        "CI plan 2026-12-09: runners unit 2 add, 2 change, 2 destroy"
+      ]
+    }
+  ],
+  "references_outside_record": [
+    "sprints/2026-12/planning.md",
+    "KAN-125 comment 10380"
+  ],
+  "limitations": [
+    "usage and telemetry not recorded"
+  ]
+}

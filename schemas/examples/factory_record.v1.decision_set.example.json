@@ -1,0 +1,38 @@
+{
+  "schema_version": "factory_record.v1",
+  "record_type": "decision_set",
+  "record_id": "scrum-decisions-2026-12-08-software-factory",
+  "producer": "claude",
+  "workstream": "parent-factory/G1",
+  "date": "2026-12-08",
+  "sources": [
+    {
+      "ref": "sprints/2026-12/planning.md",
+      "commit": "55a1e4a"
+    }
+  ],
+  "table": {
+    "columns": [
+      "id",
+      "question",
+      "answer"
+    ],
+    "rows": [
+      [
+        "Q1",
+        "F-0038",
+        "A: close on recorded verification; residuals open; KAN-129 not Done"
+      ],
+      [
+        "Q2",
+        "Sprint forecast",
+        "Modified B: Goal and 7 criteria unchanged; no Codex dependency"
+      ],
+      [
+        "Q3",
+        "G1 work without an agent",
+        "Modified A + architecture: Claude delivers KAN-56, KAN-72, KAN-52 plan"
+      ]
+    ]
+  }
+}
