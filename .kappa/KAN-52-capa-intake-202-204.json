@@ -1,0 +1,130 @@
+{
+  "schema_version": "kappa_learning.v1",
+  "agent": "builder",
+  "work": {
+    "ticket": "KAN-52",
+    "repository": "Drecoder/Engineering_Excellence_Playbook",
+    "problem": "Project CAPA issues #202 to #204 (GOV-013 policy-object gap, budget alarm protection, Genesis not vendoring the baseline) into the register and journal; severities low, low and medium were set by the owner on 2026-12-09."
+  },
+  "kappa": {
+    "status": "consulted",
+    "register_sha256": "7e422c69a55c43ed1f22557a9aa89e9016e9e1a6a4cb86457b6985eca10a4411",
+    "journal_sha256": "c6895fa6ed48180814508335dcdbb8c587699e0612ac1dffac985608424a7a01"
+  },
+  "query": {
+    "component": "genesis",
+    "rule_ids": [
+      "AGENTS.md#Governance Rules",
+      "AGENTS.md#Reuse Rules",
+      "GOV-013"
+    ],
+    "fingerprints": [
+      "scp-policy-objects-unprotected",
+      "budget-alarm-unprotected",
+      "baseline-not-vendored"
+    ]
+  },
+  "result": "matches",
+  "classification": "related",
+  "findings": [
+    {
+      "id": "F-0007",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Different finding from the three intakes (a gap in the GOV-013 SCP statements, the budget alarm's protection, and Genesis's lack of a vendored baseline); this projection touches none of this finding's resource, rule or control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0024",
+      "relation": "related",
+      "applies": true,
+      "reason": "Same component and ticket family: F-0024 (AWS root and state backend, KAN-52) stays open for January. Intake B's budget alarm and intake A's SCP statements are part of the same AWS account work, not a recurrence.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0040",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Different finding from the three intakes (a gap in the GOV-013 SCP statements, the budget alarm's protection, and Genesis's lack of a vendored baseline); this projection touches none of this finding's resource, rule or control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0041",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Different finding from the three intakes (a gap in the GOV-013 SCP statements, the budget alarm's protection, and Genesis's lack of a vendored baseline); this projection touches none of this finding's resource, rule or control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0046",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Different finding from the three intakes (a gap in the GOV-013 SCP statements, the budget alarm's protection, and Genesis's lack of a vendored baseline); this projection touches none of this finding's resource, rule or control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0054",
+      "relation": "related",
+      "applies": true,
+      "reason": "GCP GOV-002 (service-account keys) is KAN-76's. Intake C (Genesis does not vendor the baseline) is the prerequisite that KAN-76 presupposes; linked by rule, not a duplicate.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0057",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Different finding from the three intakes (a gap in the GOV-013 SCP statements, the budget alarm's protection, and Genesis's lack of a vendored baseline); this projection touches none of this finding's resource, rule or control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0060",
+      "relation": "related",
+      "applies": true,
+      "reason": "The baseline stages guardrails that cannot run in dry run. Intake A would add a statement that follows the same staging; F-0060's constraint is unchanged.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0122",
+      "relation": "related",
+      "applies": true,
+      "reason": "GCP org-policy duplication in KAN-76's scope. KAN-76 will generate policy from the vendored baseline (intake C), which retires hand-written statements; no duplicate.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0123",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Different finding from the three intakes (a gap in the GOV-013 SCP statements, the budget alarm's protection, and Genesis's lack of a vendored baseline); this projection touches none of this finding's resource, rule or control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0124",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Different finding from the three intakes (a gap in the GOV-013 SCP statements, the budget alarm's protection, and Genesis's lack of a vendored baseline); this projection touches none of this finding's resource, rule or control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0151",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Different finding from the three intakes (a gap in the GOV-013 SCP statements, the budget alarm's protection, and Genesis's lack of a vendored baseline); this projection touches none of this finding's resource, rule or control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0176",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Different finding from the three intakes (a gap in the GOV-013 SCP statements, the budget alarm's protection, and Genesis's lack of a vendored baseline); this projection touches none of this finding's resource, rule or control.",
+      "reuses_correction": false
+    }
+  ],
+  "lessons": [
+    "Intake C is the prerequisite KAN-76 assumes; it is linked to KAN-76 by ticket and schedule, not merged into it.",
+    "Budget protection goes in the Cost standard with enforcement through existing governance controls (owner decision of 2026-12-09); the finding records that placement, it does not add a GOV control."
+  ],
+  "uncertainty": [
+    "Whether A's fix is a revision of GOV-013 or a new control is the owner's decision at the baseline change.",
+    "No local Genesis plan exists for the proposed statements; verification is the January live test."
+  ]
+}
