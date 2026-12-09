@@ -312,6 +312,38 @@
           "verification"
         ]
       }
+    },
+    {
+      "if": {
+        "properties": {
+          "record_type": {
+            "const": "po_intelligence"
+          }
+        },
+        "required": [
+          "record_type"
+        ]
+      },
+      "then": {
+        "anyOf": [
+          {
+            "required": [
+              "decisions"
+            ],
+            "properties": {
+              "decisions": {
+                "minItems": 1
+              }
+            }
+          },
+          {
+            "required": [
+              "table"
+            ]
+          }
+        ]
+      },
+      "description": "A po_intelligence record must hold its content: a non-empty decisions array or a table. A pointer to content outside the record is not content (F-0206)."
     }
   ]
 }

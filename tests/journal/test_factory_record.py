@@ -31,6 +31,9 @@ def problems(record):
             out.append("handoff without continuation")
         if "verification" not in record:
             out.append("handoff without verification")
+    if record.get("record_type") == "po_intelligence":
+        if not record.get("decisions") and not record.get("table"):
+            out.append("po_intelligence without content")
     cont = record.get("continuation", {})
     ids = {a["id"] for a in cont.get("next_actions", [])}
     for action in cont.get("next_actions", []):
@@ -85,6 +88,17 @@ class FactoryRecordExamples(unittest.TestCase):
         record = copy.deepcopy(record)
         record["table"]["rows"][0] = record["table"]["rows"][0][:2]
         self.assertIn("table row width", problems(record))
+
+    def test_pointer_only_po_intelligence_fails(self):
+        # F-0206: a po_intelligence record that only points at RC1-RC12 outside
+        # itself must fail. Its content (decisions or a table) must be inside it.
+        record = self.load("factory_record.v1.decision_set.example.json")
+        record = copy.deepcopy(record)
+        record["record_type"] = "po_intelligence"
+        record.pop("decisions", None)
+        record.pop("table", None)
+        record["references_outside_record"] = ["RC1-RC12 recommendations"]
+        self.assertIn("po_intelligence without content", problems(record))
 
 
 if __name__ == "__main__":

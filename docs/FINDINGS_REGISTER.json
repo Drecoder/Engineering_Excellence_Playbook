@@ -2925,7 +2925,8 @@
         "fingerprints": [
           "budget-not-enforced"
         ]
-      }
+      },
+      "ticket": "KAN-161"
     },
     {
       "id": "F-0206",
@@ -2946,7 +2947,8 @@
         "fingerprints": [
           "record-pointer-without-content"
         ]
-      }
+      },
+      "ticket": "KAN-162"
     }
   ],
   "controls": [
