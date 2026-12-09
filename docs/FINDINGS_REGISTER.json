@@ -466,7 +466,9 @@
       "detected_by": "person",
       "found": "2026-10-29",
       "due": "2026-11-28",
-      "status": "open",
+      "status": "fixed",
+      "closed": "2026-12-08",
+      "verification": "Correction: sovereign-vpc-488522 has parent organization 459458052777 (gcloud, R-89 step 1, 2026-12-08). Preventive check: Genesis project-parents run 48199471621 (workflow_dispatch on main af45914) green, 2 billing-linked projects, 0 violations, after sovereign #89, #92 and #93 were applied. Closed 10 days past due (KAN-3 comments 10379, 10384)",
       "refs": {
         "rule_ids": [
           "AGENTS.md#Governance Rules"
