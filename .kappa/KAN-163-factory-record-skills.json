@@ -1,0 +1,215 @@
+{
+  "schema_version": "kappa_learning.v1",
+  "agent": "builder",
+  "work": {
+    "ticket": "KAN-163",
+    "repository": "Drecoder/Engineering_Excellence_Playbook",
+    "problem": "Update the Playbook's session-handoff skill instructions (not its SKILL.md format) so that a handoff is written as canonical factory_record.v1 JSON in the handoff store, with the same sections as fields. Keep the recurrence-recording improvement deferred. Consumers (persist-daily-scrum.yml, MANIFEST.tsv) are separate work and are not changed here."
+  },
+  "kappa": {
+    "status": "consulted",
+    "register_sha256": "e1699f18fc13c4c2c764be1ef60458011c4ed28305dc632ac15dcede5424255c",
+    "journal_sha256": "47c89da1d9177aca8321c66785c900083668fa6cde7e3c230398e6623e286ab6"
+  },
+  "query": {
+    "component": "playbook",
+    "rule_ids": [
+      "AGENTS.md#Observability Rules"
+    ],
+    "fingerprints": []
+  },
+  "result": "matches",
+  "classification": "related",
+  "findings": [
+    {
+      "id": "F-0014",
+      "relation": "related",
+      "applies": true,
+      "reason": "The handoff is appended as a new file and never edited; the skill keeps that rule for the JSON form.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0017",
+      "relation": "related",
+      "applies": false,
+      "reason": "Severity and due dates are unchanged by a handoff format change.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0019",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "The control-catch metric is not affected.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0022",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Board ticket format is not changed here.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0029",
+      "relation": "related",
+      "applies": false,
+      "reason": "No builder contract or price table is touched.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0030",
+      "relation": "related",
+      "applies": false,
+      "reason": "The journal's CAPA fields are not changed.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0035",
+      "relation": "related",
+      "applies": false,
+      "reason": "No pin bump; consumer sync is separate work and is not changed here.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0037",
+      "relation": "related",
+      "applies": false,
+      "reason": "The sync PR source is unchanged; consumer sync to the new handoff form is recorded as separate work.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0046",
+      "relation": "related",
+      "applies": false,
+      "reason": "This change's PR route is unchanged; the F-0124 identity question stays under F-0124.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0047",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Autonomy classes are not affected.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0060",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Governance baseline is not affected.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0087",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Dependabot and central CI are not affected.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0089",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "The hand projection of journal entries is not changed.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0098",
+      "relation": "related",
+      "applies": false,
+      "reason": "No conformance case is changed.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0099",
+      "relation": "related",
+      "applies": false,
+      "reason": "Ticket and finding state is not changed by this skill edit.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0100",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Inference identity is not affected.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0112",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "The CAPA projector check is not changed.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0124",
+      "relation": "related",
+      "applies": true,
+      "reason": "The handoff must reference the F-0124 recurrence evidence on KAN-23, which the owner asked for. The identity remediation itself is not changed.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0129",
+      "relation": "related",
+      "applies": true,
+      "reason": "The skill is edited only at its canonical source in this Playbook; no copy is created.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0143",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Metric index is not changed.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0184",
+      "relation": "related",
+      "applies": false,
+      "reason": "No restore procedure is added or changed here; the gap stays recorded under F-0184.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0186",
+      "relation": "related",
+      "applies": true,
+      "reason": "The JSON handoff must still be persisted to the shared store and be retrievable from it; a local copy alone does not count.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0202",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "GOV-013 is not affected.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0203",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Budget alarm is not affected.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0205",
+      "relation": "related",
+      "applies": true,
+      "reason": "The handoff's usage and throughput section carries the FinOps readings that F-0205's budget discipline depends on; the budget enforcement itself is unchanged.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0206",
+      "relation": "same",
+      "applies": true,
+      "reason": "The skill's JSON form must carry content in every record it produces, so a pointer-only record cannot be written by following the skill.",
+      "reuses_correction": false
+    }
+  ],
+  "lessons": [
+    "The F-0206 contract rule is the reason a JSON handoff must carry its content; a skill that only names a pointer would reproduce the defect.",
+    "A skill edit at canonical source avoids the F-0129 drift; consumers must sync through their normal pins."
+  ],
+  "uncertainty": [
+    "The consumer side (the handoff store's manifest and the Daily Scrum workflow) has not been checked against JSON handoffs; it is separate work.",
+    "The F-0184 restore gap applies to the handoff store and is not closed by this change."
+  ]
+}

@@ -2949,6 +2949,32 @@
         ]
       },
       "ticket": "KAN-162"
+    },
+    {
+      "id": "F-0207",
+      "journal": "## 2026-12-09: The Kappa record for the factory_record skill update cited a ticket key that Jira had not yet assigned",
+      "category": "governance",
+      "severity": "medium",
+      "detected_by": "person",
+      "found": "2026-12-09",
+      "due": "2027-03-09",
+      "status": "open",
+      "refs": {
+        "rule_ids": [
+          "AGENTS.md#Work Tracking Rules"
+        ],
+        "components": [
+          "playbook"
+        ],
+        "fingerprints": [
+          "work-without-ticket"
+        ],
+        "recurs": [
+          "F-0152"
+        ]
+      },
+      "issue": "Drecoder/Engineering_Excellence_Playbook#208",
+      "ticket": "KAN-163"
     }
   ],
   "controls": [

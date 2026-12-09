@@ -2990,3 +2990,15 @@ Status: open.
 - **Evidence:** The pilot's product-owner intelligence record (scratchpad pilot set, 2026-12-09);
   linked to F-0186 as the same class (shared intelligence held by reference).
 - **Status:** open. Severity medium, proposed; ticket owner's.
+
+## 2026-12-09: The Kappa record for the factory_record skill update cited a ticket key that Jira had not yet assigned
+
+- **Rule:** Every change cites its ticket, and the ticket exists before the work starts (AGENTS.md Work Tracking Rules).
+- **Problem:** The Kappa record (first commit of Playbook PR #208) named KAN-163 as the work ticket before any such ticket existed. A Jira search at the time found no ticket for this work. The owner then approved a new intake, and Jira assigned it KAN-163. The work had already started, so the Kappa record's ticket reference was unverified when written.
+- **Detection:** A person (the owner's review of the PR's ticket reference). Not caught by any control; the Kappa check verifies the record's digests, not the ticket's existence.
+- **Root cause (ANALYSIS):** The ticket reference was written from the planned work, not from a verified key. No step required a Jira lookup before the record was written.
+- **Correction:** The Kappa record is not edited, because its commit is history and the record was committed first. PR #208 names the Jira-assigned key and records the sequence in its body.
+- **Preventive action (DRAFT):** Before writing a Kappa record's work ticket, confirm the key in the board, and do not record a key that has not been assigned.
+- **Verification:** not_verified. No check yet confirms the ticket existed before the work started.
+- **Evidence:** Playbook PR #208 (first commit 37f2604, Kappa record); KAN-163 created by the owner's approved intake; F-0152 (the same work-without-ticket class, fixed on 2026-12-02).
+- **Status:** open. Recurs F-0152 (work without a ticket). Ticket KAN-163.
