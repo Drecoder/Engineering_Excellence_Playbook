@@ -1,0 +1,183 @@
+{
+  "schema_version": "kappa_learning.v1",
+  "agent": "builder",
+  "work": {
+    "ticket": "KAN-166",
+    "repository": "Drecoder/Engineering_Excellence_Playbook",
+    "problem": "Document the opt-in vet_policy field (baseline-aware go vet) of the central candidate-manifest input in the Central CI standard (15_Central_CI.md), matching Drecoder/sovereign-vpc-gcp KAN-166."
+  },
+  "kappa": {
+    "status": "consulted",
+    "register_sha256": "e027338584915a30702d06fdc5986ccdcde2bd05712f47b0665c2820731fef30",
+    "journal_sha256": "aa1872eafb626d8bf3fbf8c3d3c7b5c851986f32aea606e89b0e6cd431322102"
+  },
+  "query": {
+    "component": "playbook",
+    "rule_ids": [],
+    "fingerprints": []
+  },
+  "result": "matches",
+  "classification": "related",
+  "findings": [
+    {
+      "id": "F-0014",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change documents one optional field of the candidate-manifest input in the Central CI standard; it does not touch this finding's component, row or control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0019",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change documents one optional field of the candidate-manifest input in the Central CI standard; it does not touch this finding's component, row or control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0022",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change documents one optional field of the candidate-manifest input in the Central CI standard; it does not touch this finding's component, row or control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0029",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change documents one optional field of the candidate-manifest input in the Central CI standard; it does not touch this finding's component, row or control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0030",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change documents one optional field of the candidate-manifest input in the Central CI standard; it does not touch this finding's component, row or control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0035",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change documents one optional field of the candidate-manifest input in the Central CI standard; it does not touch this finding's component, row or control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0037",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change documents one optional field of the candidate-manifest input in the Central CI standard; it does not touch this finding's component, row or control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0046",
+      "relation": "related",
+      "applies": true,
+      "reason": "Agent commit authorship control is unresolved (CAPA #210). This documentation does not claim it resolved.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0047",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change documents one optional field of the candidate-manifest input in the Central CI standard; it does not touch this finding's component, row or control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0060",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change documents one optional field of the candidate-manifest input in the Central CI standard; it does not touch this finding's component, row or control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0099",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change documents one optional field of the candidate-manifest input in the Central CI standard; it does not touch this finding's component, row or control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0124",
+      "relation": "related",
+      "applies": true,
+      "reason": "Agent commit authorship control is unresolved (CAPA #210). This documentation does not claim it resolved.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0129",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change documents one optional field of the candidate-manifest input in the Central CI standard; it does not touch this finding's component, row or control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0143",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change documents one optional field of the candidate-manifest input in the Central CI standard; it does not touch this finding's component, row or control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0152",
+      "relation": "related",
+      "applies": true,
+      "reason": "The documented capability has a ticket (KAN-166, parent KAN-135) before any work started, so this is not work without a ticket.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0184",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change documents one optional field of the candidate-manifest input in the Central CI standard; it does not touch this finding's component, row or control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0186",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change documents one optional field of the candidate-manifest input in the Central CI standard; it does not touch this finding's component, row or control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0202",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change documents one optional field of the candidate-manifest input in the Central CI standard; it does not touch this finding's component, row or control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0203",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change documents one optional field of the candidate-manifest input in the Central CI standard; it does not touch this finding's component, row or control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0205",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change documents one optional field of the candidate-manifest input in the Central CI standard; it does not touch this finding's component, row or control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0206",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change documents one optional field of the candidate-manifest input in the Central CI standard; it does not touch this finding's component, row or control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0207",
+      "relation": "related",
+      "applies": true,
+      "reason": "KAN-166 exists in Jira (created before this record), so the record cites a real ticket key; checked with a Jira read, not assumed.",
+      "reuses_correction": false
+    }
+  ],
+  "lessons": [
+    "A documented input must say what its option cannot see, so a caller does not read a passing check as stronger than it is."
+  ],
+  "uncertainty": [
+    "The documented behavior ships in sovereign-vpc-gcp KAN-166; this change must merge after it, or the standard describes a field the factory does not yet read."
+  ]
+}
