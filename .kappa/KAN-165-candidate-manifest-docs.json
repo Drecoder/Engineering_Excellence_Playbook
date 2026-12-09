@@ -1,0 +1,53 @@
+{
+  "schema_version": "kappa_learning.v1",
+  "agent": "builder",
+  "work": {
+    "ticket": "KAN-165",
+    "repository": "Drecoder/Engineering_Excellence_Playbook",
+    "problem": "Document the opt-in candidate-manifest input that Drecoder/sovereign-vpc-gcp#95 added to the central gates, in 00_UniversalStandards/15_Central_CI.md. Documentation only. Restarted from main so the learning record is the first commit, because the first attempt (head 2063ce5) omitted it and failed the Journal check."
+  },
+  "kappa": {
+    "status": "consulted",
+    "register_sha256": "e027338584915a30702d06fdc5986ccdcde2bd05712f47b0665c2820731fef30",
+    "journal_sha256": "aa1872eafb626d8bf3fbf8c3d3c7b5c851986f32aea606e89b0e6cd431322102"
+  },
+  "query": {
+    "component": "playbook",
+    "rule_ids": [],
+    "fingerprints": []
+  },
+  "result": "matches",
+  "classification": "related",
+  "findings": [
+    {"id": "F-0014", "relation": "not_applicable", "applies": false, "reason": "The change adds a table row to a standard and does not touch the journal, so the append-only rule is unaffected.", "reuses_correction": false},
+    {"id": "F-0019", "relation": "not_applicable", "applies": false, "reason": "No control-catch attribution or metric is changed.", "reuses_correction": false},
+    {"id": "F-0022", "relation": "not_applicable", "applies": false, "reason": "No Jira issue shape or board parser contract changes.", "reuses_correction": false},
+    {"id": "F-0029", "relation": "not_applicable", "applies": false, "reason": "No Builder spec or price-table contract changes.", "reuses_correction": false},
+    {"id": "F-0030", "relation": "not_applicable", "applies": false, "reason": "No journal CAPA fields are edited.", "reuses_correction": false},
+    {"id": "F-0035", "relation": "not_applicable", "applies": false, "reason": "No playbook pin or vendored contract changes.", "reuses_correction": false},
+    {"id": "F-0037", "relation": "not_applicable", "applies": false, "reason": "No sync pull request is involved.", "reuses_correction": false},
+    {"id": "F-0046", "relation": "related", "applies": false, "reason": "Agent pull requests authored as the owner share a cause with the open CAPA 210 conflict between the F-0096 control and the Owner's standing authorization. The commits follow that authorization (Drecoder author, copilot-swe-agent co-author trailer); this change does not resolve the CAPA and does not alter the diagnosis of the documentation change.", "reuses_correction": false},
+    {"id": "F-0047", "relation": "not_applicable", "applies": false, "reason": "No autonomy level or promotion evidence changes.", "reuses_correction": false},
+    {"id": "F-0060", "relation": "not_applicable", "applies": false, "reason": "No governance guardrail or dry-run policy changes.", "reuses_correction": false},
+    {"id": "F-0099", "relation": "not_applicable", "applies": false, "reason": "No register entry or board ticket is created; KAN-165 already exists.", "reuses_correction": false},
+    {"id": "F-0124", "relation": "related", "applies": false, "reason": "Another case of agent work under the owner's account, tracked by the open CAPA 210; the authorship question is outside this documentation change.", "reuses_correction": false},
+    {"id": "F-0129", "relation": "not_applicable", "applies": false, "reason": "A standards table is edited at its single canonical source; no skill copy is created.", "reuses_correction": false},
+    {"id": "F-0143", "relation": "not_applicable", "applies": false, "reason": "No metric index entry changes.", "reuses_correction": false},
+    {"id": "F-0152", "relation": "related", "applies": true, "reason": "Recurs through F-0207: an unverified ticket reference. The ticket key is verified before it is named: Jira search on 2026-12-09 returned KAN-165 (Task, Backlog) titled as the central CI upstream-candidate gate, which this documentation records.", "reuses_correction": false},
+    {"id": "F-0184", "relation": "not_applicable", "applies": false, "reason": "No store or restore procedure is involved.", "reuses_correction": false},
+    {"id": "F-0186", "relation": "not_applicable", "applies": false, "reason": "No Shared Intelligence mirror is changed.", "reuses_correction": false},
+    {"id": "F-0202", "relation": "not_applicable", "applies": false, "reason": "No governance statement or service control policy changes.", "reuses_correction": false},
+    {"id": "F-0203", "relation": "not_applicable", "applies": false, "reason": "No budget alarm control changes.", "reuses_correction": false},
+    {"id": "F-0205", "relation": "not_applicable", "applies": false, "reason": "No evaluation or token budget is involved.", "reuses_correction": false},
+    {"id": "F-0206", "relation": "not_applicable", "applies": false, "reason": "No persisted record points at content instead of carrying it.", "reuses_correction": false},
+    {"id": "F-0207", "relation": "related", "applies": true, "reason": "Same class of defect: a ticket key cited before it was verified in Jira. The key KAN-165 was checked against Jira before this record was written, and the pull request body links the sovereign-vpc-gcp pull request by its full cross-repository reference, not a bare number that resolves to the Playbook.", "reuses_correction": false}
+  ],
+  "lessons": [
+    "The learning record must be the first commit of the work; a record added to an existing branch fails the order check, so the change is restarted from main with the record first.",
+    "A pull request in another repository is referenced as owner/repo#number; a bare number links to the current repository."
+  ],
+  "uncertainty": [
+    "The query selects findings by component only; this documentation change touches no rule listed in AGENTS.md, so no rule filter is applied.",
+    "CAPA 210 (agent authorship against the standing authorization) remains open; it is not resolved by this change."
+  ]
+}
