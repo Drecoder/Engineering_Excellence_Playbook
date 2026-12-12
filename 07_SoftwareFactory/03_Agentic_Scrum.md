@@ -68,6 +68,25 @@ Apply to the parent Factory and each sub-factory, regardless of agent. Load the 
 
 Before the opening assessments, use existing context acquisition to retrieve the latest validated Factory Handoff. Detect any newer unresolved Session Closure checkpoint in the authorized store and carry forward its evidence and questions as pending. A later validated handoff that explicitly resolves the checkpoint supersedes its pending state. Reconcile against current evidence without inferring Owner approval.
 
+### 5W1H
+
+Use 5W1H when initiating a Sprint, defining significant new work, or evaluating a significant proposed change. Record the answers in the existing planning, scope, or decision record. Reuse confirmed answers for routine work and ask only for material gaps.
+
+- **What** covers scope, objective, and deliverables.
+- **Why** covers the problem, business value, and engineering justification.
+- **Who** covers responsible agents, stakeholders, reviewers, and decision authorities.
+- **Where** covers affected repositories, environments, systems, and components.
+- **When** covers timing, dependencies, sequencing, and deadlines.
+- **How** covers the approach, applicable skills, verification, and acceptance criteria.
+
+### Prompt and harness evaluation
+
+During Daily Scrum context acquisition, compare changed instructions and recent execution evidence with the latest authorized baseline. Apply the relevant portions of Anthropic's [Prompt Audit](https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/claude-api/shared/prompt-audit.md) and [Harness Audit](https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/claude-api/shared/harness-audit.md). For significant changes to skills, governance, architecture, or agent procedures, apply targeted checks to affected paths and dependencies in the existing evaluation. Reuse prior evidence for unchanged surfaces.
+
+Use the published procedures at commit `c82f95bc9d46711013adb11f692bcd915f559ce0` under the [Apache 2.0 license](https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/claude-api/LICENSE.txt). Their read-only methodology is portable. Claude Code commands and provider-specific observations require the corresponding runtime.
+
+Record the affected source, observed variance, confidence, and proposed KEEP, SIMPLIFY, CONSOLIDATE, or REMOVE disposition in existing Engineering Intelligence. Carry material findings into Product Owner evaluation. Use existing CAPA reconciliation for qualifying exceptions. Distinguish observed costs and failures from estimates. Compare like-for-like evidence on conflicts, pin selection, duplicate reads, Owner interventions, tokens, or latency where available. A finding grants no remediation authority.
+
 1. **Engineering Intelligence.** Reconcile operational scans, work records, exact-revision verification, handoffs, and CAPA evidence. Apply Fowler's Technical Debt Quadrant only when the decision context is supported. Assess principal and interest separately and surface missing estimates. Record every processed opportunity, including unsuccessful investigations. Capture the repository and issue, problem, investigation, evidence, proposed solution or its absence, blocker, applicable CAPA reference, resume condition, disposition, and next eligible opportunity. Distinguish a complete empty scan, no viable solution, blocked execution, and successful verification of a stated scope. A report can be complete with zero pull requests.
 2. **Product Owner Intelligence.** Use [Product Owner Reasoning Drill](../06_AgentZone/skills/product-owner-reasoning-drill/SKILL.md) to apply MoSCoW for the named timebox and RICE only when inputs are evidenced. Preserve dependencies, deadlines and authorized WIP.
 3. **Owner decisions.** Use the drill's decision mode. Ask only material questions, one at a time, and retain the final answers and unresolved decisions.
