@@ -50,6 +50,8 @@ A binding may add environment-specific requirements; it never weakens a skill. T
 
 Use [Merge review and authorization](../../../00_UniversalStandards/08_Governance_Guardrails.md#merge-review-and-authorization) through PR Hygiene. Explicitly invoke the pinned [upstream Blast Radius skill](../blast-radius/SKILL.md) for behavioral, contract, infrastructure, IAM, security boundary, executable instruction, governance behavior, and mixed changes. For dependency changes, invoke it when compatibility and executable evidence leave material safety assumptions unresolved. Use deterministic scope checks for eligible report-only and ordinary non-behavioral changes. Record the invocation decision and evidence. Preserve upstream frontmatter and output. If companion capabilities are unavailable or unapproved, record the gap and preserve human review.
 
+Apply the canonical [5W1H planning framework](../../../07_SoftwareFactory/03_Agentic_Scrum.md#5w1h) at Sprint initiation or significant scope changes. Apply [prompt and harness evaluation](../../../07_SoftwareFactory/03_Agentic_Scrum.md#prompt-and-harness-evaluation) through the existing Daily Scrum and affected-change evaluation. Reuse confirmed scope and prior evidence.
+
 ## Session Closure
 
 Select [Session Closure](../session-closure/SKILL.md) at the approved environment pin for an explicit `/session-closure`, an Owner-directed end, or an authorized session boundary. A pending required Owner answer leaves the checkpoint pending and blocks the validated closing handoff.

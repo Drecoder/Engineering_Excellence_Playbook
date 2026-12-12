@@ -18,6 +18,8 @@ The drill has two modes. **Practice mode** builds the Owner's reasoning on one d
 5. **Practice stakeholder communication.** Ask one realistic question from an affected stakeholder's perspective and wait. Give brief feedback on the Owner's reasoning, evidence, and clarity. Explain a missing concept in plain language when needed and let the Owner reach their own decision.
 6. **Close with learning.** Name demonstrated strengths and one improvement opportunity. Connect the lesson to the actual Product Owner decision and identify an evidence check the Owner can use.
 
+Frame significant proposed changes with [5W1H](../../../07_SoftwareFactory/03_Agentic_Scrum.md#5w1h). Treat [prompt and harness findings](../../../07_SoftwareFactory/03_Agentic_Scrum.md#prompt-and-harness-evaluation) as evidence inputs. Bring forward only decisions that require Owner judgment.
+
 ## Decision mode
 
 Decision mode replaces steps 5 and 6 with the steps below. Steps 1 to 4 apply to each question.

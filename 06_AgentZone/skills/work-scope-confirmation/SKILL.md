@@ -7,6 +7,8 @@ description: Confirm implementation scope once with the Owner before modifying a
 
 Apply before implementation in the parent Factory and every sub-factory. Retrieve the relevant Shared Intelligence through the approved provider and reconcile the latest attributable Owner decision. If retrieval is incomplete, verify the applicable decision through the authorized source or surface the gap.
 
+Use [5W1H](../../../07_SoftwareFactory/03_Agentic_Scrum.md#5w1h) to frame significant new scope in the existing confirmation record. Reuse applicable confirmed answers.
+
 For a new implementation scope, present these fields together:
 
 - **Project** — the Factory or sub-factory workstream.
