@@ -1,0 +1,188 @@
+{
+  "schema_version": "kappa_learning.v1",
+  "agent": "builder",
+  "work": {
+    "ticket": "KAN-167",
+    "repository": "Drecoder/Engineering_Excellence_Playbook",
+    "problem": "Document the optional nested Go module input for the existing candidate manifest gate and restore the required learning commit for PR 213."
+  },
+  "kappa": {
+    "status": "consulted",
+    "register_sha256": "e027338584915a30702d06fdc5986ccdcde2bd05712f47b0665c2820731fef30",
+    "journal_sha256": "aa1872eafb626d8bf3fbf8c3d3c7b5c851986f32aea606e89b0e6cd431322102"
+  },
+  "query": {
+    "component": "playbook",
+    "rule_ids": [
+      "00_UniversalStandards/15_Central_CI.md"
+    ],
+    "fingerprints": [
+      "boundary-without-contract"
+    ]
+  },
+  "result": "matches",
+  "classification": "related",
+  "findings": [
+    {
+      "id": "F-0014",
+      "relation": "related",
+      "applies": true,
+      "reason": "Preserve the journal control and put the learning record before the documentation commit.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0019",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "The input table makes no claims about how control-catch metrics are measured.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0022",
+      "relation": "related",
+      "applies": true,
+      "reason": "The board ticket boundary illustrates why nested Go module path semantics must be explicit in the candidate manifest contract.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0029",
+      "relation": "related",
+      "applies": true,
+      "reason": "The Builder schema boundary supports documenting the optional input, its default and path rules alongside the existing manifest contract.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0030",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "CAPA field validation is outside the Central CI input documentation change.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0035",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "The doc change does not update vendored contracts or their synchronization.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0037",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Keep the existing source provenance. This change does not run or alter a Playbook sync.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0046",
+      "relation": "related",
+      "applies": true,
+      "reason": "Preserve original documentation authorship and identify the agent on the new learning commit.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0047",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "No capability maturity or promotion is changed by documenting the input.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0060",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This does not change cloud guardrails or the governance dry-run baseline.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0099",
+      "relation": "related",
+      "applies": true,
+      "reason": "KAN-167 already provides the traceable work item. This change does not alter CAPA projections or Jira status.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0124",
+      "relation": "related",
+      "applies": true,
+      "reason": "This updates the existing PR and preserves attribution without opening a replacement PR.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0129",
+      "relation": "related",
+      "applies": true,
+      "reason": "Document the existing gate input in the authoritative table without adding a second copy of the contract.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0143",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Queue-age metric emission and indexing are unaffected by the module path documentation.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0152",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "The documentation has a cited work item. It does not add acceptance-test coverage.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0184",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "No storage, recovery runbook or orchestrator behavior is being changed.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0186",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Shared Intelligence storage is outside this candidate manifest documentation.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0202",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "AWS service control policy protections are outside this change.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0203",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "AWS budget alarm protections are outside this change.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0205",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "The update does not trigger comprehension evaluation or change its budget.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0206",
+      "relation": "related",
+      "applies": true,
+      "reason": "Describe module path semantics directly in the authoritative table rather than exporting a pointer alone.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0207",
+      "relation": "related",
+      "applies": true,
+      "reason": "Jira already assigns KAN-167. Use that key for the learning record and preserve the tracked scope.",
+      "reuses_correction": false
+    }
+  ],
+  "lessons": [
+    "Document the Go working directory and the path bases for packages, red tests and patches in the existing manifest entry.",
+    "Keep the learning record in a separate commit before the documentation change."
+  ],
+  "uncertainty": [
+    "This documentation does not establish downstream consumer adoption. Required independent checks will evaluate the reconstructed branch."
+  ]
+}
