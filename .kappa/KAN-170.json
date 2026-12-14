@@ -1,0 +1,207 @@
+{
+  "schema_version": "kappa_learning.v1",
+  "agent": "builder",
+  "work": {
+    "ticket": "KAN-170",
+    "repository": "Drecoder/Engineering_Excellence_Playbook",
+    "problem": "PR Hygiene defines no review finding, disposition or readiness test, so review feedback can stay undispositioned, acknowledgments can read as resolution, and deferrals can name tickets that do not record them."
+  },
+  "kappa": {
+    "status": "consulted",
+    "register_sha256": "0e3b0ef2d06b92937f3d990478d8419472c57622f7b9f8463dddd62745d7c813",
+    "journal_sha256": "28ab223558b50565a34bab8de36e46b50068486e810a45d9c5a91b9d7f98fe3f"
+  },
+  "query": {
+    "component": "playbook",
+    "rule_ids": [],
+    "fingerprints": []
+  },
+  "result": "matches",
+  "classification": "related",
+  "findings": [
+    {
+      "id": "F-0014",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change edits PR Hygiene and the merge-review rule only; the finding concerns a different control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0019",
+      "relation": "related",
+      "applies": true,
+      "reason": "Disposition records must keep the reviewer's attribution and not present an agent's claim as verified evidence.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0022",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change edits PR Hygiene and the merge-review rule only; the finding concerns a different control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0029",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change edits PR Hygiene and the merge-review rule only; the finding concerns a different control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0030",
+      "relation": "related",
+      "applies": true,
+      "reason": "Review findings that expose a control failure go through existing CAPA intake rather than a new register.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0035",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change edits PR Hygiene and the merge-review rule only; the finding concerns a different control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0037",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change edits PR Hygiene and the merge-review rule only; the finding concerns a different control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0046",
+      "relation": "related",
+      "applies": true,
+      "reason": "Acknowledgments posted by agents reach GitHub as the owner; the rule requires an authorized identity and pending status otherwise.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0047",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change edits PR Hygiene and the merge-review rule only; the finding concerns a different control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0060",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change edits PR Hygiene and the merge-review rule only; the finding concerns a different control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0096",
+      "relation": "related",
+      "applies": true,
+      "reason": "Same identity cause: an agent action attributed to the owner. Acknowledgment publication must not copy the owner's identity.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0099",
+      "relation": "related",
+      "applies": true,
+      "reason": "A Done ticket over an open finding is the same failure as acknowledgment presented as resolution; the rule separates them.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0124",
+      "relation": "related",
+      "applies": true,
+      "reason": "Agent PRs opened under the owner's account; this PR's route is the same until KAN-69 and KAN-56 land, recorded as a limitation.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0129",
+      "relation": "related",
+      "applies": true,
+      "reason": "The change is made in the canonical PR Hygiene skill only; no copy or new skill is added.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0143",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change edits PR Hygiene and the merge-review rule only; the finding concerns a different control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0152",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change edits PR Hygiene and the merge-review rule only; the finding concerns a different control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0184",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change edits PR Hygiene and the merge-review rule only; the finding concerns a different control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0186",
+      "relation": "related",
+      "applies": true,
+      "reason": "A finding raised outside GitHub (Relay #14 review) has no durable copy; the rule records it on the original PR with its source cited.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0202",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change edits PR Hygiene and the merge-review rule only; the finding concerns a different control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0203",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change edits PR Hygiene and the merge-review rule only; the finding concerns a different control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0205",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change edits PR Hygiene and the merge-review rule only; the finding concerns a different control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0206",
+      "relation": "related",
+      "applies": true,
+      "reason": "A deferral must point to a ticket that records the finding's content, not a bare pointer.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0207",
+      "relation": "related",
+      "applies": true,
+      "reason": "A deferral must cite an existing or approved ticket key, never one not yet assigned.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0208",
+      "relation": "related",
+      "applies": true,
+      "reason": "Agent pushes and comments run on the owner's credential; acknowledgments stay pending without an authorized writer.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0209",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change edits PR Hygiene and the merge-review rule only; the finding concerns a different control.",
+      "reuses_correction": false
+    }
+  ],
+  "lessons": [
+    "Acknowledgment is not resolution: only Addressed with verified exact-head evidence reads as done.",
+    "A deferral is valid only when the receiving ticket records the finding.",
+    "Reuse the existing handoff table, Blocker Disposition and CAPA intake instead of new records."
+  ],
+  "uncertainty": [
+    "No authorized agent identity for PR comments exists until KAN-69 and KAN-56; acknowledgments posted before then carry the owner's credential.",
+    "The orchestrator enforcement depends on factory-orchestrator #35 merging."
+  ]
+}
