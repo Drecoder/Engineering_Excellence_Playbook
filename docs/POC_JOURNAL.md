@@ -3014,3 +3014,96 @@ Status: open.
 - **Verification:** not_verified. The contract tests prove the specification only; no gate enforces it.
 - **Evidence:** Genesis #38 commit 8732800 (Verified, signer `claude`, push actor the owner); factory-orchestrator #32 commits 474822f, 28d2921, 9a00505 (unsigned, author `codex@users.noreply.github.com`); KAN-169 comment 10533 (provider assessment); the identity review <https://claude.ai/artifact/EsP6ms1KN9KoxMKZZj41Bq>; F-0046 and F-0096.
 - **Status:** open. Recurs F-0046 and F-0096 (agent-acts-as-person). Ticket KAN-169.
+
+## 2026-12-09: A reporting handoff route can merge without Owner action, and its documentation is stale
+
+- **Rule:** The Builder never authorizes its own release (AGENTS.md#Agent Rules). The current
+  approved merge boundary reserves merge decisions for the Owner.
+- **Problem:** A reporting handoff path is configured to merge eligible agent-authored records after
+  required checks without a human merge action. This conflicts with the active Owner-controlled
+  merge boundary. The shared handoff documentation also remains stale: it describes Markdown-only
+  naming and the generic agent/ plus ddi-factory path, not JSON handoffs and Copilot's own PR route.
+  No automated merge or affected handoff was observed during this reconciliation. Private
+  implementation details are intentionally not reproduced in this public intake; the evidence
+  reconciliation is linked through KAN-159.
+- **Detection:** Reconciled the current approved environment binding and Owner decisions with the
+  existing Copilot PR authorization, JSON support, and handoff documentation. The current workflow
+  contains an automatic merge operation; the current bindings reserve merge authority to the Owner.
+  No matching execution was observed.
+- **Root cause (DRAFT):** Draft for Owner: the reporting merge operation remained enabled after the
+  applicable merge authority was narrowed to human approval. The reason it remained enabled is not
+  independently established.
+- **Correction (DRAFT):** Draft for Owner: remove the automatic merge operation while retaining the
+  existing schema, identity, exact-head, required-check, and manifest validations; leave an eligible
+  PR open for Owner merge. Reconcile the handoff README to distinguish historical Markdown from
+  canonical JSON, document Copilot's own PR route, and state the human merge boundary.
+- **Preventive action (DRAFT):** Draft for Owner: add a deterministic regression check that prevents
+  reporting validation from invoking the merge API, and keep the README aligned with the approved
+  bindings and supported record formats.
+- **Verification (DRAFT):** Draft for Owner: on the corrected exact PR head, demonstrate that
+  validation passes while the PR remains open and no automated merge request is issued; verify the
+  README matches the binding; then verify the Owner's merge and read-back of the record and
+  manifest.
+- **Evidence:**
+  [Drecoder/Engineering_Excellence_Playbook#209](https://github.com/Drecoder/Engineering_Excellence_Playbook/issues/209)
+  (the finding); Public rule: Engineering Excellence Playbook AGENTS.md#Agent Rules. Internal source
+  reconciliation and authorization references: KAN-159. No qualifying workflow run or automated
+  merge was observed.
+- **Status:** open.
+
+## 2026-12-09: The agent-pr authorship control (F-0096) refuses Drecoder-authored AI-assisted commits that the Owner's standing authorization of 2026-12-09 directs to be used for Research Lab and Specs work
+
+- **Rule:** Agent work is authored by an agent identity, never as a person (AGENTS.md Agent Rules
+  and Security Rules; F-0096 control: the agent-pr workflow refuses any commit not authored by an
+  agent identity). The Owner's standing authorization of 2026-12-09 says to use Drecoder for
+  AI-assisted commits, pushes and PR creation within approved work scope, while preserving commit
+  signing, AI attribution, independent CI, and human-only merge and deletion.
+- **Problem:** Two written authorities now disagree about the same action. Specs PR 132 (head
+  5b6d0548fadb6b7991eee08204c793cb99e795d5) has commits authored by Drecoder
+  <25732951+Drecoder@users.noreply.github.com> with a Co-authored-by copilot-swe-agent[bot] trailer.
+  The `open / open` job of the agent-pr caller failed with "commits not authored by an agent
+  identity (F-0096): 5b6d054 authored by Drecoder". The control behaved as designed. The gap is that
+  the authorization and the control were not reconciled, and the Factory has no recorded rule for
+  attributing AI-assisted commits that a human identity pushes. This recurs the F-0096 fingerprint
+  (agent-acts-as-person) with a different cause: an explicit authorization, not an agent copying the
+  last commit's author.
+- **Detection:** Control detected it: Specs PR 132 check `open / open`, run 48254005286, job
+  148472057674, log line "##[error]commits not authored by an agent identity (F-0096): 5b6d054
+  authored by Drecoder". Other gates on the same head (additive-only authority, Trivy, features map,
+  Python) passed. Observed by the agent that opened the PR, 2026-12-09T16:36Z.
+- **Root cause (DRAFT):** Hypothesis, not established: the standing authorization was written for
+  the absence of a separate Copilot identity (KAN-159 provisioning assessment) and does not state
+  how it interacts with F-0096, which was closed on 2026-11-23 on the premise that every agent
+  commit is authored by an identity such as ddi-factory[bot]. The authorization neither amends
+  F-0096 nor says which authorship signal (author, committer, trailer) satisfies it. Unknown:
+  whether the Owner intends the control to apply to Research Lab and Specs PRs, or only to Factory
+  repositories that use the agent-pr workflow.
+- **Correction (DRAFT):** Proposed for the Owner, to be executed only through the existing
+  governance correction process (its own reviewed PR, with its own authorization): 1. Do not waive
+  the control, do not change commit authorship to look like an agent, and do not remove the
+  Co-authored-by or description-level AI attribution. 2. Owner decides one of: (a) provision the
+  approved agent identity (KAN-159 route, existing Copilot cloud agent or ddi-factory) for these
+  repositories so commits satisfy F-0096; or (b) amend the governing rule and control through a
+  reviewed PR to define an explicit, attributable human-pushed AI-assisted route (named
+  repositories, required trailer, required PR disclosure), with the control checking those signals
+  instead of ignoring them. 3. Until decided, treat the specs PR 132 `open / open` check as an
+  unresolved control failure, not a pass.
+- **Preventive action (DRAFT):** When an Owner authorization touches an existing control, reconcile
+  it with the register and the control tests before use (acceptance: the authorization names the
+  control it modifies or states that it does not; a test case in tests/gates/agent-pr/cases.sh
+  covers the approved route and a designed-to-fail case covers an unlisted one).
+- **Verification (DRAFT):** Independent evidence required for closure: the chosen route is merged
+  through a reviewed PR; the agent-pr control passes on a commit made by that route on its exact
+  head; a designed-to-fail case still refuses an unattributed human-authored commit; attribution
+  (trailer and PR disclosure) is present on the passing commit.
+- **Evidence:**
+  [Drecoder/Engineering_Excellence_Playbook#210](https://github.com/Drecoder/Engineering_Excellence_Playbook/issues/210)
+  (the finding); - Specs PR 132, head 5b6d0548fadb6b7991eee08204c793cb99e795d5:
+  <https://github.com/Drecoder/software-factory-specs/pull/132>
+  - Run 48254005286, job 148472057674:
+    <https://github.com/Drecoder/software-factory-specs/actions/runs/48254005286/job/148472057674>
+  - Register row F-0096 (fixed 2026-11-23, fingerprint agent-acts-as-person); related open CAPA 175
+    (update-branch merge commits, a different fingerprint) and 96
+  - Owner standing authorization, 2026-12-09 (session instruction); no credentials, permissions or
+    identities were modified
+- **Status:** open.
