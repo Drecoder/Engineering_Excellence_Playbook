@@ -79,15 +79,13 @@ class Evaluation(unittest.TestCase):
             record["provenance"]["agent_declarations"] = ["verified", "trusted agent"]
             self.assertEqual(self.run_case(record), self.run_case(case["record"]), case["name"])
 
-    def test_unknown_never_becomes_verified(self):
-        for name in CAPABILITIES:
+    def test_an_unknown_identity_capability_never_becomes_verified(self):
+        for name in ("own_push_identity", "signer_unique_to_agent", "verifiable_session_link"):
             agent = copy.deepcopy(REGISTRY["factory-builder"])
             agent["capabilities"][name] = "unknown"
             registry = {**REGISTRY, "factory-builder": agent}
-            record = VECTORS["cases"][0]["record"]
-            outcome, _ = evaluate(registry, PEOPLE, VECTORS["now"], record)
-            if name in ("own_push_identity", "signer_unique_to_agent", "verifiable_session_link"):
-                self.assertNotEqual(outcome, "verified", name)
+            outcome, _ = evaluate(registry, PEOPLE, VECTORS["now"], VECTORS["cases"][0]["record"])
+            self.assertEqual(outcome, "unverified", name)
 
     def test_a_refusal_outranks_every_other_reason(self):
         record = copy.deepcopy(VECTORS["cases"][3]["record"])  # Codex today: unverified

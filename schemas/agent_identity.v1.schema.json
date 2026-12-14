@@ -1,0 +1,458 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Drecoder/Engineering_Excellence_Playbook/schemas/agent_identity.v1.schema.json",
+  "title": "agent_identity.v1",
+  "description": "The Factory's provider-independent agent identity (KAN-169). Two documents share one contract. An 'agent' document is one owner-approved registry entry (layer 1, agent identity): who the agent is, which provider runs it, what that provider can prove (each capability 'supported', 'unsupported' or 'unknown', never omitted), the signers registered to it, and the GitHub principals it pushes as. An 'action' document is one action by that agent, carrying layer 2 (authenticated execution identity: the principal and session that acted and who authenticated it), layer 3 (authorization: ticket, role, session, lease, expiry, revocation) and layer 4 (verifiable provenance: repository, commit, push actor, and the signature with its verifier and signer). A commit email and an agent's own declarations are recorded as information only and never establish identity; a signature counts only with its signer named and a verifier other than the agent. How a record is judged is specified by tests/contracts/agent_identity_reference.py and its vectors (schemas/examples/agent_identity/vectors.v1.json). Contract only: nothing enforces it yet.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "kind"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "agent_identity.v1"
+    },
+    "kind": {
+      "enum": [
+        "agent",
+        "action"
+      ]
+    }
+  },
+  "oneOf": [
+    {
+      "$ref": "#/$defs/agent"
+    },
+    {
+      "$ref": "#/$defs/action"
+    }
+  ],
+  "$defs": {
+    "agent_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{1,62}$"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "github_principal": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9-]{0,38}(\\[bot\\])?$"
+    },
+    "capability": {
+      "enum": [
+        "supported",
+        "unsupported",
+        "unknown"
+      ],
+      "description": "What the provider can prove, as established by evidence. 'unknown' until checked; unknown is never treated as supported."
+    },
+    "signer": {
+      "type": "object",
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "ssh",
+            "gpg",
+            "x509",
+            "github"
+          ],
+          "description": "github: GitHub signed on behalf of an App or bot account."
+        },
+        "fingerprint": {
+          "type": "string",
+          "minLength": 8
+        },
+        "github_account": {
+          "$ref": "#/$defs/github_principal"
+        }
+      },
+      "anyOf": [
+        {
+          "required": [
+            "fingerprint"
+          ]
+        },
+        {
+          "required": [
+            "github_account"
+          ]
+        }
+      ]
+    },
+    "agent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "kind",
+        "agent_id",
+        "provider",
+        "product",
+        "class",
+        "status",
+        "approved_by",
+        "approved_at",
+        "capabilities",
+        "signers",
+        "push_principals"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "agent_identity.v1"
+        },
+        "kind": {
+          "const": "agent"
+        },
+        "agent_id": {
+          "$ref": "#/$defs/agent_id"
+        },
+        "provider": {
+          "enum": [
+            "anthropic",
+            "openai",
+            "github",
+            "factory",
+            "other"
+          ]
+        },
+        "product": {
+          "type": "string",
+          "minLength": 3
+        },
+        "class": {
+          "enum": [
+            "external",
+            "custom"
+          ],
+          "description": "external: a third-party agent product; custom: a Factory agent (Builder, Reviewer, fixer)."
+        },
+        "status": {
+          "enum": [
+            "active",
+            "suspended",
+            "revoked"
+          ]
+        },
+        "revoked_at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "approved_by": {
+          "$ref": "#/$defs/github_principal",
+          "description": "The person who approved the entry. Agents never approve registry entries."
+        },
+        "approved_at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "capabilities": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "own_push_identity",
+            "commit_signing",
+            "signer_unique_to_agent",
+            "verifiable_session_link",
+            "short_lived_credentials"
+          ],
+          "properties": {
+            "own_push_identity": {
+              "$ref": "#/$defs/capability",
+              "description": "Pushes reach GitHub as the agent's own principal, not a person's."
+            },
+            "commit_signing": {
+              "$ref": "#/$defs/capability"
+            },
+            "signer_unique_to_agent": {
+              "$ref": "#/$defs/capability",
+              "description": "The signing key identifies this agent, not every user of the provider's product."
+            },
+            "verifiable_session_link": {
+              "$ref": "#/$defs/capability",
+              "description": "A session reference the Factory can check with the provider, not only a self-written trailer."
+            },
+            "short_lived_credentials": {
+              "$ref": "#/$defs/capability"
+            }
+          }
+        },
+        "signers": {
+          "type": "array",
+          "items": {
+            "allOf": [
+              {
+                "$ref": "#/$defs/signer"
+              },
+              {
+                "type": "object",
+                "required": [
+                  "scope"
+                ],
+                "properties": {
+                  "scope": {
+                    "enum": [
+                      "agent",
+                      "product"
+                    ],
+                    "description": "product: the same key signs for every user of the product."
+                  }
+                }
+              }
+            ],
+            "unevaluatedProperties": false
+          }
+        },
+        "push_principals": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/github_principal"
+          },
+          "uniqueItems": true
+        }
+      },
+      "if": {
+        "properties": {
+          "status": {
+            "const": "revoked"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "required": [
+          "revoked_at"
+        ]
+      }
+    },
+    "action": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "kind",
+        "action_id",
+        "agent_id",
+        "execution",
+        "authorization",
+        "provenance"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "agent_identity.v1"
+        },
+        "kind": {
+          "const": "action"
+        },
+        "action_id": {
+          "type": "string",
+          "minLength": 3
+        },
+        "agent_id": {
+          "$ref": "#/$defs/agent_id"
+        },
+        "execution": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "principal_type",
+            "principal",
+            "authenticated_by",
+            "session_id"
+          ],
+          "properties": {
+            "principal_type": {
+              "enum": [
+                "github_app",
+                "github_bot",
+                "github_user",
+                "oidc_workload",
+                "unknown"
+              ]
+            },
+            "principal": {
+              "type": "string",
+              "minLength": 1
+            },
+            "authenticated_by": {
+              "enum": [
+                "provider",
+                "platform",
+                "self_declared",
+                "none"
+              ],
+              "description": "platform: the Factory's own identity (App token, OIDC). self_declared and none never authenticate."
+            },
+            "session_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "session_ref": {
+              "type": "string",
+              "format": "uri"
+            }
+          }
+        },
+        "authorization": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "ticket",
+            "role",
+            "session_id",
+            "lease_token",
+            "lease_holder",
+            "issued_at",
+            "expires_at",
+            "revoked"
+          ],
+          "properties": {
+            "ticket": {
+              "type": "string",
+              "pattern": "^[A-Z][A-Z0-9]+-[0-9]+$"
+            },
+            "role": {
+              "enum": [
+                "builder",
+                "reviewer",
+                "fixer",
+                "assistant"
+              ]
+            },
+            "session_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "lease_token": {
+              "type": "string",
+              "minLength": 4
+            },
+            "lease_holder": {
+              "$ref": "#/$defs/agent_id"
+            },
+            "issued_at": {
+              "$ref": "#/$defs/timestamp"
+            },
+            "expires_at": {
+              "$ref": "#/$defs/timestamp"
+            },
+            "revoked": {
+              "type": "boolean"
+            },
+            "revoked_at": {
+              "$ref": "#/$defs/timestamp"
+            }
+          },
+          "if": {
+            "properties": {
+              "revoked": {
+                "const": true
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "revoked_at"
+            ]
+          }
+        },
+        "provenance": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "repository",
+            "action",
+            "commit_sha",
+            "push_actor",
+            "signature"
+          ],
+          "properties": {
+            "repository": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9-]+/[A-Za-z0-9._-]+$"
+            },
+            "action": {
+              "enum": [
+                "push",
+                "commit",
+                "pull_request"
+              ]
+            },
+            "commit_sha": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{40}$"
+            },
+            "push_actor": {
+              "$ref": "#/$defs/github_principal"
+            },
+            "commit_author_email": {
+              "type": "string",
+              "description": "Information only. Never an identity."
+            },
+            "agent_declarations": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "What the agent says about itself (trailers, messages). Claims only."
+            },
+            "signature": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "status",
+                "verified_by"
+              ],
+              "properties": {
+                "status": {
+                  "enum": [
+                    "verified",
+                    "unverified",
+                    "absent",
+                    "unknown"
+                  ]
+                },
+                "verified_by": {
+                  "enum": [
+                    "github",
+                    "factory_verifier",
+                    "none"
+                  ],
+                  "description": "Who checked the signature. The agent never verifies its own."
+                },
+                "signer": {
+                  "$ref": "#/$defs/signer",
+                  "unevaluatedProperties": false
+                }
+              },
+              "if": {
+                "properties": {
+                  "status": {
+                    "const": "verified"
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "signer"
+                ],
+                "properties": {
+                  "verified_by": {
+                    "enum": [
+                      "github",
+                      "factory_verifier"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
