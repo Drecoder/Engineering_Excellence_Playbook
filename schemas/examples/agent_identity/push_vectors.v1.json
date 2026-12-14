@@ -1,0 +1,1091 @@
+{
+  "description": "Push identity vectors for agent_identity.v1 (KAN-169 slice 3; 06_AgentZone/13_Authenticated_Push_Identity.md). Each case is judged by tests/contracts/push_identity_reference.py: the registry gate first (the verifier holds only the pinned, owner-approved registry revision and fails closed otherwise), then the existing reference evaluator unchanged. 'current' cases use the real registry/agents.v1.json; 'target' cases use the illustrative registry below. Nothing enforces these yet.",
+  "now": "2026-12-14T12:30:00Z",
+  "people": [
+    "Drecoder"
+  ],
+  "writer": "ddi-factory[bot]",
+  "pinned_registry": {
+    "commit": "41baa898f54904d434a907df63d6bc9732549661",
+    "sha256": "eb0350133552b684e361e27405f5e7e2b1f841110c7652e1169aef627ec2bb51"
+  },
+  "target_registry": {
+    "description": "Illustrative only, not evidence and not approved: what the registry would have to say, after evidence and owner review, for a push to be verified. Claude Code and the custom Factory Builder push through the shared Factory writer and are attributed by an agent-scoped signer; Copilot pushes as its own bot; Codex stays all unknown. Example key fingerprints are placeholders.",
+    "agents": [
+      {
+        "schema_version": "agent_identity.v1",
+        "kind": "agent",
+        "agent_id": "claude-code",
+        "provider": "anthropic",
+        "product": "Claude Code cloud sessions",
+        "class": "external",
+        "status": "active",
+        "approved_by": "Drecoder",
+        "approved_at": "2026-12-14T12:00:00Z",
+        "capabilities": {
+          "own_push_identity": "supported",
+          "commit_signing": "supported",
+          "signer_unique_to_agent": "supported",
+          "verifiable_session_link": "supported",
+          "short_lived_credentials": "supported"
+        },
+        "signers": [
+          {
+            "type": "ssh",
+            "fingerprint": "SHA256:example-claude-code-agent-key",
+            "scope": "agent"
+          },
+          {
+            "type": "github",
+            "github_account": "ddi-factory[bot]",
+            "scope": "product"
+          }
+        ],
+        "push_principals": [
+          "ddi-factory[bot]"
+        ]
+      },
+      {
+        "schema_version": "agent_identity.v1",
+        "kind": "agent",
+        "agent_id": "codex-cloud",
+        "provider": "openai",
+        "product": "Codex cloud",
+        "class": "external",
+        "status": "active",
+        "approved_by": "Drecoder",
+        "approved_at": "2026-12-14T12:00:00Z",
+        "capabilities": {
+          "own_push_identity": "unknown",
+          "commit_signing": "unknown",
+          "signer_unique_to_agent": "unknown",
+          "verifiable_session_link": "unknown",
+          "short_lived_credentials": "unknown"
+        },
+        "signers": [],
+        "push_principals": []
+      },
+      {
+        "schema_version": "agent_identity.v1",
+        "kind": "agent",
+        "agent_id": "copilot-coding-agent",
+        "provider": "github",
+        "product": "GitHub Copilot coding agent",
+        "class": "external",
+        "status": "active",
+        "approved_by": "Drecoder",
+        "approved_at": "2026-12-14T12:00:00Z",
+        "capabilities": {
+          "own_push_identity": "supported",
+          "commit_signing": "supported",
+          "signer_unique_to_agent": "supported",
+          "verifiable_session_link": "supported",
+          "short_lived_credentials": "supported"
+        },
+        "signers": [
+          {
+            "type": "github",
+            "github_account": "Copilot",
+            "scope": "agent"
+          }
+        ],
+        "push_principals": [
+          "Copilot"
+        ]
+      },
+      {
+        "schema_version": "agent_identity.v1",
+        "kind": "agent",
+        "agent_id": "factory-builder",
+        "provider": "factory",
+        "product": "Factory Builder",
+        "class": "custom",
+        "status": "active",
+        "approved_by": "Drecoder",
+        "approved_at": "2026-12-14T12:00:00Z",
+        "capabilities": {
+          "own_push_identity": "supported",
+          "commit_signing": "supported",
+          "signer_unique_to_agent": "supported",
+          "verifiable_session_link": "supported",
+          "short_lived_credentials": "supported"
+        },
+        "signers": [
+          {
+            "type": "ssh",
+            "fingerprint": "SHA256:example-factory-builder-agent-key",
+            "scope": "agent"
+          },
+          {
+            "type": "github",
+            "github_account": "ddi-factory[bot]",
+            "scope": "product"
+          }
+        ],
+        "push_principals": [
+          "ddi-factory[bot]"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "Claude Code today: pushed on the owner's credential, product-wide signer",
+      "registry": "current",
+      "presented_registry": {
+        "commit": "41baa898f54904d434a907df63d6bc9732549661",
+        "sha256": "eb0350133552b684e361e27405f5e7e2b1f841110c7652e1169aef627ec2bb51"
+      },
+      "record": {
+        "schema_version": "agent_identity.v1",
+        "kind": "action",
+        "action_id": "push-0001",
+        "agent_id": "claude-code",
+        "execution": {
+          "principal_type": "github_user",
+          "principal": "Drecoder",
+          "authenticated_by": "platform",
+          "session_id": "s-0001"
+        },
+        "authorization": {
+          "ticket": "KAN-169",
+          "role": "builder",
+          "session_id": "s-0001",
+          "lease_token": "lease-0001",
+          "lease_holder": "claude-code",
+          "issued_at": "2026-12-14T12:00:00Z",
+          "expires_at": "2026-12-14T13:00:00Z",
+          "revoked": false
+        },
+        "provenance": {
+          "repository": "Drecoder/factory-sandbox",
+          "action": "push",
+          "commit_sha": "0000000000000000000000000000000000000001",
+          "push_actor": "Drecoder",
+          "commit_author_email": "noreply@anthropic.com",
+          "signature": {
+            "status": "verified",
+            "verified_by": "github",
+            "signer": {
+              "type": "ssh",
+              "fingerprint": "SHA256:32dP45eSMmVSt/G/CGvcxl/P+MO3Nwj9xeTh/GSA2wc",
+              "github_account": "claude"
+            }
+          }
+        }
+      },
+      "expect": {
+        "outcome": "unverified",
+        "reasons": [
+          "push_as_person",
+          "signer_not_unique_to_agent",
+          "session_link_unverifiable"
+        ]
+      }
+    },
+    {
+      "name": "Codex today: unsigned, pushed on the owner's credential",
+      "registry": "current",
+      "presented_registry": {
+        "commit": "41baa898f54904d434a907df63d6bc9732549661",
+        "sha256": "eb0350133552b684e361e27405f5e7e2b1f841110c7652e1169aef627ec2bb51"
+      },
+      "record": {
+        "schema_version": "agent_identity.v1",
+        "kind": "action",
+        "action_id": "push-0002",
+        "agent_id": "codex-cloud",
+        "execution": {
+          "principal_type": "github_user",
+          "principal": "Drecoder",
+          "authenticated_by": "platform",
+          "session_id": "s-0002"
+        },
+        "authorization": {
+          "ticket": "KAN-169",
+          "role": "builder",
+          "session_id": "s-0002",
+          "lease_token": "lease-0002",
+          "lease_holder": "codex-cloud",
+          "issued_at": "2026-12-14T12:00:00Z",
+          "expires_at": "2026-12-14T13:00:00Z",
+          "revoked": false
+        },
+        "provenance": {
+          "repository": "Drecoder/factory-sandbox",
+          "action": "push",
+          "commit_sha": "0000000000000000000000000000000000000002",
+          "push_actor": "Drecoder",
+          "commit_author_email": "codex@users.noreply.github.com",
+          "signature": {
+            "status": "absent",
+            "verified_by": "none"
+          }
+        }
+      },
+      "expect": {
+        "outcome": "unverified",
+        "reasons": [
+          "push_as_person",
+          "signature_not_verified",
+          "capability_unknown:own_push_identity",
+          "capability_unknown:signer_unique_to_agent",
+          "session_link_unverifiable"
+        ]
+      }
+    },
+    {
+      "name": "Copilot pushing as its own bot before the registry names that principal",
+      "registry": "current",
+      "presented_registry": {
+        "commit": "41baa898f54904d434a907df63d6bc9732549661",
+        "sha256": "eb0350133552b684e361e27405f5e7e2b1f841110c7652e1169aef627ec2bb51"
+      },
+      "record": {
+        "schema_version": "agent_identity.v1",
+        "kind": "action",
+        "action_id": "push-0003",
+        "agent_id": "copilot-coding-agent",
+        "execution": {
+          "principal_type": "github_bot",
+          "principal": "Copilot",
+          "authenticated_by": "provider",
+          "session_id": "s-0003"
+        },
+        "authorization": {
+          "ticket": "KAN-169",
+          "role": "builder",
+          "session_id": "s-0003",
+          "lease_token": "lease-0003",
+          "lease_holder": "copilot-coding-agent",
+          "issued_at": "2026-12-14T12:00:00Z",
+          "expires_at": "2026-12-14T13:00:00Z",
+          "revoked": false
+        },
+        "provenance": {
+          "repository": "Drecoder/factory-sandbox",
+          "action": "push",
+          "commit_sha": "0000000000000000000000000000000000000003",
+          "push_actor": "Copilot",
+          "commit_author_email": "noreply@anthropic.com",
+          "signature": {
+            "status": "verified",
+            "verified_by": "github",
+            "signer": {
+              "type": "github",
+              "github_account": "Copilot"
+            }
+          }
+        }
+      },
+      "expect": {
+        "outcome": "refused",
+        "reasons": [
+          "signer_mismatch",
+          "push_principal_mismatch"
+        ]
+      }
+    },
+    {
+      "name": "Claude Code through the Factory writer before the registry names the writer",
+      "registry": "current",
+      "presented_registry": {
+        "commit": "41baa898f54904d434a907df63d6bc9732549661",
+        "sha256": "eb0350133552b684e361e27405f5e7e2b1f841110c7652e1169aef627ec2bb51"
+      },
+      "record": {
+        "schema_version": "agent_identity.v1",
+        "kind": "action",
+        "action_id": "push-0004",
+        "agent_id": "claude-code",
+        "execution": {
+          "principal_type": "oidc_workload",
+          "principal": "claude-code-workload",
+          "authenticated_by": "platform",
+          "session_id": "s-0004"
+        },
+        "authorization": {
+          "ticket": "KAN-169",
+          "role": "builder",
+          "session_id": "s-0004",
+          "lease_token": "lease-0004",
+          "lease_holder": "claude-code",
+          "issued_at": "2026-12-14T12:00:00Z",
+          "expires_at": "2026-12-14T13:00:00Z",
+          "revoked": false
+        },
+        "provenance": {
+          "repository": "Drecoder/factory-sandbox",
+          "action": "push",
+          "commit_sha": "0000000000000000000000000000000000000004",
+          "push_actor": "ddi-factory[bot]",
+          "commit_author_email": "noreply@anthropic.com",
+          "signature": {
+            "status": "verified",
+            "verified_by": "factory_verifier",
+            "signer": {
+              "type": "ssh",
+              "fingerprint": "SHA256:example-claude-code-agent-key"
+            }
+          }
+        }
+      },
+      "expect": {
+        "outcome": "refused",
+        "reasons": [
+          "signer_mismatch",
+          "push_principal_mismatch"
+        ]
+      }
+    },
+    {
+      "name": "registry unavailable: the verifier refuses before evaluating",
+      "registry": "target",
+      "presented_registry": null,
+      "record": {
+        "schema_version": "agent_identity.v1",
+        "kind": "action",
+        "action_id": "push-0005",
+        "agent_id": "claude-code",
+        "execution": {
+          "principal_type": "oidc_workload",
+          "principal": "claude-code-workload",
+          "authenticated_by": "platform",
+          "session_id": "s-0005"
+        },
+        "authorization": {
+          "ticket": "KAN-169",
+          "role": "builder",
+          "session_id": "s-0005",
+          "lease_token": "lease-0005",
+          "lease_holder": "claude-code",
+          "issued_at": "2026-12-14T12:00:00Z",
+          "expires_at": "2026-12-14T13:00:00Z",
+          "revoked": false
+        },
+        "provenance": {
+          "repository": "Drecoder/factory-sandbox",
+          "action": "push",
+          "commit_sha": "0000000000000000000000000000000000000005",
+          "push_actor": "ddi-factory[bot]",
+          "commit_author_email": "noreply@anthropic.com",
+          "signature": {
+            "status": "verified",
+            "verified_by": "factory_verifier",
+            "signer": {
+              "type": "ssh",
+              "fingerprint": "SHA256:example-claude-code-agent-key"
+            }
+          }
+        }
+      },
+      "expect": {
+        "outcome": "refused",
+        "reasons": [
+          "registry_unavailable"
+        ]
+      }
+    },
+    {
+      "name": "stale registry: an older approved revision",
+      "registry": "target",
+      "presented_registry": {
+        "commit": "27b06856d8c1d1b1bb17e3fa9a54d6ac8a9c1e2f",
+        "sha256": "eb0350133552b684e361e27405f5e7e2b1f841110c7652e1169aef627ec2bb51"
+      },
+      "record": {
+        "schema_version": "agent_identity.v1",
+        "kind": "action",
+        "action_id": "push-0006",
+        "agent_id": "claude-code",
+        "execution": {
+          "principal_type": "oidc_workload",
+          "principal": "claude-code-workload",
+          "authenticated_by": "platform",
+          "session_id": "s-0006"
+        },
+        "authorization": {
+          "ticket": "KAN-169",
+          "role": "builder",
+          "session_id": "s-0006",
+          "lease_token": "lease-0006",
+          "lease_holder": "claude-code",
+          "issued_at": "2026-12-14T12:00:00Z",
+          "expires_at": "2026-12-14T13:00:00Z",
+          "revoked": false
+        },
+        "provenance": {
+          "repository": "Drecoder/factory-sandbox",
+          "action": "push",
+          "commit_sha": "0000000000000000000000000000000000000006",
+          "push_actor": "ddi-factory[bot]",
+          "commit_author_email": "noreply@anthropic.com",
+          "signature": {
+            "status": "verified",
+            "verified_by": "factory_verifier",
+            "signer": {
+              "type": "ssh",
+              "fingerprint": "SHA256:example-claude-code-agent-key"
+            }
+          }
+        }
+      },
+      "expect": {
+        "outcome": "refused",
+        "reasons": [
+          "registry_revision_stale"
+        ]
+      }
+    },
+    {
+      "name": "altered registry: the pinned commit with a different digest",
+      "registry": "target",
+      "presented_registry": {
+        "commit": "41baa898f54904d434a907df63d6bc9732549661",
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "record": {
+        "schema_version": "agent_identity.v1",
+        "kind": "action",
+        "action_id": "push-0007",
+        "agent_id": "claude-code",
+        "execution": {
+          "principal_type": "oidc_workload",
+          "principal": "claude-code-workload",
+          "authenticated_by": "platform",
+          "session_id": "s-0007"
+        },
+        "authorization": {
+          "ticket": "KAN-169",
+          "role": "builder",
+          "session_id": "s-0007",
+          "lease_token": "lease-0007",
+          "lease_holder": "claude-code",
+          "issued_at": "2026-12-14T12:00:00Z",
+          "expires_at": "2026-12-14T13:00:00Z",
+          "revoked": false
+        },
+        "provenance": {
+          "repository": "Drecoder/factory-sandbox",
+          "action": "push",
+          "commit_sha": "0000000000000000000000000000000000000007",
+          "push_actor": "ddi-factory[bot]",
+          "commit_author_email": "noreply@anthropic.com",
+          "signature": {
+            "status": "verified",
+            "verified_by": "factory_verifier",
+            "signer": {
+              "type": "ssh",
+              "fingerprint": "SHA256:example-claude-code-agent-key"
+            }
+          }
+        }
+      },
+      "expect": {
+        "outcome": "refused",
+        "reasons": [
+          "registry_digest_mismatch"
+        ]
+      }
+    },
+    {
+      "name": "target: Claude Code through the Factory writer, agent-scoped signer, current lease",
+      "registry": "target",
+      "presented_registry": {
+        "commit": "41baa898f54904d434a907df63d6bc9732549661",
+        "sha256": "eb0350133552b684e361e27405f5e7e2b1f841110c7652e1169aef627ec2bb51"
+      },
+      "record": {
+        "schema_version": "agent_identity.v1",
+        "kind": "action",
+        "action_id": "push-0008",
+        "agent_id": "claude-code",
+        "execution": {
+          "principal_type": "oidc_workload",
+          "principal": "claude-code-workload",
+          "authenticated_by": "platform",
+          "session_id": "s-0008"
+        },
+        "authorization": {
+          "ticket": "KAN-169",
+          "role": "builder",
+          "session_id": "s-0008",
+          "lease_token": "lease-0008",
+          "lease_holder": "claude-code",
+          "issued_at": "2026-12-14T12:00:00Z",
+          "expires_at": "2026-12-14T13:00:00Z",
+          "revoked": false
+        },
+        "provenance": {
+          "repository": "Drecoder/factory-sandbox",
+          "action": "push",
+          "commit_sha": "0000000000000000000000000000000000000008",
+          "push_actor": "ddi-factory[bot]",
+          "commit_author_email": "noreply@anthropic.com",
+          "signature": {
+            "status": "verified",
+            "verified_by": "factory_verifier",
+            "signer": {
+              "type": "ssh",
+              "fingerprint": "SHA256:example-claude-code-agent-key"
+            }
+          }
+        }
+      },
+      "expect": {
+        "outcome": "verified",
+        "reasons": []
+      }
+    },
+    {
+      "name": "target: custom Factory Builder through the Factory writer",
+      "registry": "target",
+      "presented_registry": {
+        "commit": "41baa898f54904d434a907df63d6bc9732549661",
+        "sha256": "eb0350133552b684e361e27405f5e7e2b1f841110c7652e1169aef627ec2bb51"
+      },
+      "record": {
+        "schema_version": "agent_identity.v1",
+        "kind": "action",
+        "action_id": "push-0009",
+        "agent_id": "factory-builder",
+        "execution": {
+          "principal_type": "oidc_workload",
+          "principal": "factory-builder-workload",
+          "authenticated_by": "platform",
+          "session_id": "s-0009"
+        },
+        "authorization": {
+          "ticket": "KAN-169",
+          "role": "builder",
+          "session_id": "s-0009",
+          "lease_token": "lease-0009",
+          "lease_holder": "factory-builder",
+          "issued_at": "2026-12-14T12:00:00Z",
+          "expires_at": "2026-12-14T13:00:00Z",
+          "revoked": false
+        },
+        "provenance": {
+          "repository": "Drecoder/factory-sandbox",
+          "action": "push",
+          "commit_sha": "0000000000000000000000000000000000000009",
+          "push_actor": "ddi-factory[bot]",
+          "commit_author_email": "noreply@anthropic.com",
+          "signature": {
+            "status": "verified",
+            "verified_by": "factory_verifier",
+            "signer": {
+              "type": "ssh",
+              "fingerprint": "SHA256:example-factory-builder-agent-key"
+            }
+          }
+        }
+      },
+      "expect": {
+        "outcome": "verified",
+        "reasons": []
+      }
+    },
+    {
+      "name": "target: Copilot through its own bot identity and session",
+      "registry": "target",
+      "presented_registry": {
+        "commit": "41baa898f54904d434a907df63d6bc9732549661",
+        "sha256": "eb0350133552b684e361e27405f5e7e2b1f841110c7652e1169aef627ec2bb51"
+      },
+      "record": {
+        "schema_version": "agent_identity.v1",
+        "kind": "action",
+        "action_id": "push-0010",
+        "agent_id": "copilot-coding-agent",
+        "execution": {
+          "principal_type": "github_bot",
+          "principal": "Copilot",
+          "authenticated_by": "provider",
+          "session_id": "s-0010"
+        },
+        "authorization": {
+          "ticket": "KAN-169",
+          "role": "builder",
+          "session_id": "s-0010",
+          "lease_token": "lease-0010",
+          "lease_holder": "copilot-coding-agent",
+          "issued_at": "2026-12-14T12:00:00Z",
+          "expires_at": "2026-12-14T13:00:00Z",
+          "revoked": false
+        },
+        "provenance": {
+          "repository": "Drecoder/factory-sandbox",
+          "action": "push",
+          "commit_sha": "000000000000000000000000000000000000000a",
+          "push_actor": "Copilot",
+          "commit_author_email": "noreply@anthropic.com",
+          "signature": {
+            "status": "verified",
+            "verified_by": "github",
+            "signer": {
+              "type": "github",
+              "github_account": "Copilot"
+            }
+          }
+        }
+      },
+      "expect": {
+        "outcome": "verified",
+        "reasons": []
+      }
+    },
+    {
+      "name": "target: signed only by the shared Factory writer, so not attributed to the agent",
+      "registry": "target",
+      "presented_registry": {
+        "commit": "41baa898f54904d434a907df63d6bc9732549661",
+        "sha256": "eb0350133552b684e361e27405f5e7e2b1f841110c7652e1169aef627ec2bb51"
+      },
+      "record": {
+        "schema_version": "agent_identity.v1",
+        "kind": "action",
+        "action_id": "push-0011",
+        "agent_id": "claude-code",
+        "execution": {
+          "principal_type": "oidc_workload",
+          "principal": "claude-code-workload",
+          "authenticated_by": "platform",
+          "session_id": "s-0011"
+        },
+        "authorization": {
+          "ticket": "KAN-169",
+          "role": "builder",
+          "session_id": "s-0011",
+          "lease_token": "lease-0011",
+          "lease_holder": "claude-code",
+          "issued_at": "2026-12-14T12:00:00Z",
+          "expires_at": "2026-12-14T13:00:00Z",
+          "revoked": false
+        },
+        "provenance": {
+          "repository": "Drecoder/factory-sandbox",
+          "action": "push",
+          "commit_sha": "000000000000000000000000000000000000000b",
+          "push_actor": "ddi-factory[bot]",
+          "commit_author_email": "noreply@anthropic.com",
+          "signature": {
+            "status": "verified",
+            "verified_by": "github",
+            "signer": {
+              "type": "github",
+              "github_account": "ddi-factory[bot]"
+            }
+          }
+        }
+      },
+      "expect": {
+        "outcome": "unverified",
+        "reasons": [
+          "signer_not_unique_to_agent"
+        ]
+      }
+    },
+    {
+      "name": "target: stale writer, now equals the lease's expires_at",
+      "registry": "target",
+      "presented_registry": {
+        "commit": "41baa898f54904d434a907df63d6bc9732549661",
+        "sha256": "eb0350133552b684e361e27405f5e7e2b1f841110c7652e1169aef627ec2bb51"
+      },
+      "record": {
+        "schema_version": "agent_identity.v1",
+        "kind": "action",
+        "action_id": "push-0012",
+        "agent_id": "claude-code",
+        "execution": {
+          "principal_type": "oidc_workload",
+          "principal": "claude-code-workload",
+          "authenticated_by": "platform",
+          "session_id": "s-0012"
+        },
+        "authorization": {
+          "ticket": "KAN-169",
+          "role": "builder",
+          "session_id": "s-0012",
+          "lease_token": "lease-0012",
+          "lease_holder": "claude-code",
+          "issued_at": "2026-12-14T12:00:00Z",
+          "expires_at": "2026-12-14T12:30:00Z",
+          "revoked": false
+        },
+        "provenance": {
+          "repository": "Drecoder/factory-sandbox",
+          "action": "push",
+          "commit_sha": "000000000000000000000000000000000000000c",
+          "push_actor": "ddi-factory[bot]",
+          "commit_author_email": "noreply@anthropic.com",
+          "signature": {
+            "status": "verified",
+            "verified_by": "factory_verifier",
+            "signer": {
+              "type": "ssh",
+              "fingerprint": "SHA256:example-claude-code-agent-key"
+            }
+          }
+        }
+      },
+      "expect": {
+        "outcome": "refused",
+        "reasons": [
+          "authorization_expired"
+        ]
+      }
+    },
+    {
+      "name": "target: lease revoked early",
+      "registry": "target",
+      "presented_registry": {
+        "commit": "41baa898f54904d434a907df63d6bc9732549661",
+        "sha256": "eb0350133552b684e361e27405f5e7e2b1f841110c7652e1169aef627ec2bb51"
+      },
+      "record": {
+        "schema_version": "agent_identity.v1",
+        "kind": "action",
+        "action_id": "push-0013",
+        "agent_id": "claude-code",
+        "execution": {
+          "principal_type": "oidc_workload",
+          "principal": "claude-code-workload",
+          "authenticated_by": "platform",
+          "session_id": "s-0013"
+        },
+        "authorization": {
+          "ticket": "KAN-169",
+          "role": "builder",
+          "session_id": "s-0013",
+          "lease_token": "lease-0013",
+          "lease_holder": "claude-code",
+          "issued_at": "2026-12-14T12:00:00Z",
+          "expires_at": "2026-12-14T13:00:00Z",
+          "revoked": true,
+          "revoked_at": "2026-12-14T12:20:00Z"
+        },
+        "provenance": {
+          "repository": "Drecoder/factory-sandbox",
+          "action": "push",
+          "commit_sha": "000000000000000000000000000000000000000d",
+          "push_actor": "ddi-factory[bot]",
+          "commit_author_email": "noreply@anthropic.com",
+          "signature": {
+            "status": "verified",
+            "verified_by": "factory_verifier",
+            "signer": {
+              "type": "ssh",
+              "fingerprint": "SHA256:example-claude-code-agent-key"
+            }
+          }
+        }
+      },
+      "expect": {
+        "outcome": "refused",
+        "reasons": [
+          "authorization_revoked"
+        ]
+      }
+    },
+    {
+      "name": "target: lease reassigned to another agent",
+      "registry": "target",
+      "presented_registry": {
+        "commit": "41baa898f54904d434a907df63d6bc9732549661",
+        "sha256": "eb0350133552b684e361e27405f5e7e2b1f841110c7652e1169aef627ec2bb51"
+      },
+      "record": {
+        "schema_version": "agent_identity.v1",
+        "kind": "action",
+        "action_id": "push-0014",
+        "agent_id": "claude-code",
+        "execution": {
+          "principal_type": "oidc_workload",
+          "principal": "claude-code-workload",
+          "authenticated_by": "platform",
+          "session_id": "s-0014"
+        },
+        "authorization": {
+          "ticket": "KAN-169",
+          "role": "builder",
+          "session_id": "s-0014",
+          "lease_token": "lease-0014",
+          "lease_holder": "factory-builder",
+          "issued_at": "2026-12-14T12:00:00Z",
+          "expires_at": "2026-12-14T13:00:00Z",
+          "revoked": false
+        },
+        "provenance": {
+          "repository": "Drecoder/factory-sandbox",
+          "action": "push",
+          "commit_sha": "000000000000000000000000000000000000000e",
+          "push_actor": "ddi-factory[bot]",
+          "commit_author_email": "noreply@anthropic.com",
+          "signature": {
+            "status": "verified",
+            "verified_by": "factory_verifier",
+            "signer": {
+              "type": "ssh",
+              "fingerprint": "SHA256:example-claude-code-agent-key"
+            }
+          }
+        }
+      },
+      "expect": {
+        "outcome": "refused",
+        "reasons": [
+          "lease_reassigned"
+        ]
+      }
+    },
+    {
+      "name": "target: another agent's key signed the push",
+      "registry": "target",
+      "presented_registry": {
+        "commit": "41baa898f54904d434a907df63d6bc9732549661",
+        "sha256": "eb0350133552b684e361e27405f5e7e2b1f841110c7652e1169aef627ec2bb51"
+      },
+      "record": {
+        "schema_version": "agent_identity.v1",
+        "kind": "action",
+        "action_id": "push-0015",
+        "agent_id": "claude-code",
+        "execution": {
+          "principal_type": "oidc_workload",
+          "principal": "claude-code-workload",
+          "authenticated_by": "platform",
+          "session_id": "s-0015"
+        },
+        "authorization": {
+          "ticket": "KAN-169",
+          "role": "builder",
+          "session_id": "s-0015",
+          "lease_token": "lease-0015",
+          "lease_holder": "claude-code",
+          "issued_at": "2026-12-14T12:00:00Z",
+          "expires_at": "2026-12-14T13:00:00Z",
+          "revoked": false
+        },
+        "provenance": {
+          "repository": "Drecoder/factory-sandbox",
+          "action": "push",
+          "commit_sha": "000000000000000000000000000000000000000f",
+          "push_actor": "ddi-factory[bot]",
+          "commit_author_email": "noreply@anthropic.com",
+          "signature": {
+            "status": "verified",
+            "verified_by": "factory_verifier",
+            "signer": {
+              "type": "ssh",
+              "fingerprint": "SHA256:example-factory-builder-agent-key"
+            }
+          }
+        }
+      },
+      "expect": {
+        "outcome": "refused",
+        "reasons": [
+          "signer_mismatch"
+        ]
+      }
+    },
+    {
+      "name": "target: unknown agent",
+      "registry": "target",
+      "presented_registry": {
+        "commit": "41baa898f54904d434a907df63d6bc9732549661",
+        "sha256": "eb0350133552b684e361e27405f5e7e2b1f841110c7652e1169aef627ec2bb51"
+      },
+      "record": {
+        "schema_version": "agent_identity.v1",
+        "kind": "action",
+        "action_id": "push-0016",
+        "agent_id": "unregistered-agent",
+        "execution": {
+          "principal_type": "oidc_workload",
+          "principal": "unregistered-agent-workload",
+          "authenticated_by": "platform",
+          "session_id": "s-0016"
+        },
+        "authorization": {
+          "ticket": "KAN-169",
+          "role": "builder",
+          "session_id": "s-0016",
+          "lease_token": "lease-0016",
+          "lease_holder": "unregistered-agent",
+          "issued_at": "2026-12-14T12:00:00Z",
+          "expires_at": "2026-12-14T13:00:00Z",
+          "revoked": false
+        },
+        "provenance": {
+          "repository": "Drecoder/factory-sandbox",
+          "action": "push",
+          "commit_sha": "0000000000000000000000000000000000000010",
+          "push_actor": "ddi-factory[bot]",
+          "commit_author_email": "noreply@anthropic.com",
+          "signature": {
+            "status": "verified",
+            "verified_by": "factory_verifier",
+            "signer": {
+              "type": "ssh",
+              "fingerprint": "SHA256:example-unregistered-agent-agent-key"
+            }
+          }
+        }
+      },
+      "expect": {
+        "outcome": "refused",
+        "reasons": [
+          "unknown_agent"
+        ]
+      }
+    },
+    {
+      "name": "target: Codex through the Factory writer stays refused while its capabilities are unknown",
+      "registry": "target",
+      "presented_registry": {
+        "commit": "41baa898f54904d434a907df63d6bc9732549661",
+        "sha256": "eb0350133552b684e361e27405f5e7e2b1f841110c7652e1169aef627ec2bb51"
+      },
+      "record": {
+        "schema_version": "agent_identity.v1",
+        "kind": "action",
+        "action_id": "push-0017",
+        "agent_id": "codex-cloud",
+        "execution": {
+          "principal_type": "oidc_workload",
+          "principal": "codex-cloud-workload",
+          "authenticated_by": "platform",
+          "session_id": "s-0017"
+        },
+        "authorization": {
+          "ticket": "KAN-169",
+          "role": "builder",
+          "session_id": "s-0017",
+          "lease_token": "lease-0017",
+          "lease_holder": "codex-cloud",
+          "issued_at": "2026-12-14T12:00:00Z",
+          "expires_at": "2026-12-14T13:00:00Z",
+          "revoked": false
+        },
+        "provenance": {
+          "repository": "Drecoder/factory-sandbox",
+          "action": "push",
+          "commit_sha": "0000000000000000000000000000000000000011",
+          "push_actor": "ddi-factory[bot]",
+          "commit_author_email": "noreply@anthropic.com",
+          "signature": {
+            "status": "absent",
+            "verified_by": "none"
+          }
+        }
+      },
+      "expect": {
+        "outcome": "refused",
+        "reasons": [
+          "push_principal_mismatch"
+        ]
+      }
+    },
+    {
+      "name": "target: execution identity only declared by the agent",
+      "registry": "target",
+      "presented_registry": {
+        "commit": "41baa898f54904d434a907df63d6bc9732549661",
+        "sha256": "eb0350133552b684e361e27405f5e7e2b1f841110c7652e1169aef627ec2bb51"
+      },
+      "record": {
+        "schema_version": "agent_identity.v1",
+        "kind": "action",
+        "action_id": "push-0018",
+        "agent_id": "claude-code",
+        "execution": {
+          "principal_type": "oidc_workload",
+          "principal": "claude-code-workload",
+          "authenticated_by": "self_declared",
+          "session_id": "s-0018"
+        },
+        "authorization": {
+          "ticket": "KAN-169",
+          "role": "builder",
+          "session_id": "s-0018",
+          "lease_token": "lease-0018",
+          "lease_holder": "claude-code",
+          "issued_at": "2026-12-14T12:00:00Z",
+          "expires_at": "2026-12-14T13:00:00Z",
+          "revoked": false
+        },
+        "provenance": {
+          "repository": "Drecoder/factory-sandbox",
+          "action": "push",
+          "commit_sha": "0000000000000000000000000000000000000012",
+          "push_actor": "ddi-factory[bot]",
+          "commit_author_email": "noreply@anthropic.com",
+          "signature": {
+            "status": "verified",
+            "verified_by": "factory_verifier",
+            "signer": {
+              "type": "ssh",
+              "fingerprint": "SHA256:example-claude-code-agent-key"
+            }
+          }
+        }
+      },
+      "expect": {
+        "outcome": "unverified",
+        "reasons": [
+          "execution_not_authenticated"
+        ]
+      }
+    },
+    {
+      "name": "target: unverifiable provenance, signature present but checked by no one",
+      "registry": "target",
+      "presented_registry": {
+        "commit": "41baa898f54904d434a907df63d6bc9732549661",
+        "sha256": "eb0350133552b684e361e27405f5e7e2b1f841110c7652e1169aef627ec2bb51"
+      },
+      "record": {
+        "schema_version": "agent_identity.v1",
+        "kind": "action",
+        "action_id": "push-0019",
+        "agent_id": "factory-builder",
+        "execution": {
+          "principal_type": "oidc_workload",
+          "principal": "factory-builder-workload",
+          "authenticated_by": "platform",
+          "session_id": "s-0019"
+        },
+        "authorization": {
+          "ticket": "KAN-169",
+          "role": "builder",
+          "session_id": "s-0019",
+          "lease_token": "lease-0019",
+          "lease_holder": "factory-builder",
+          "issued_at": "2026-12-14T12:00:00Z",
+          "expires_at": "2026-12-14T13:00:00Z",
+          "revoked": false
+        },
+        "provenance": {
+          "repository": "Drecoder/factory-sandbox",
+          "action": "push",
+          "commit_sha": "0000000000000000000000000000000000000013",
+          "push_actor": "ddi-factory[bot]",
+          "commit_author_email": "noreply@anthropic.com",
+          "signature": {
+            "status": "unverified",
+            "verified_by": "none"
+          }
+        }
+      },
+      "expect": {
+        "outcome": "unverified",
+        "reasons": [
+          "signature_not_verified"
+        ]
+      }
+    }
+  ]
+}
