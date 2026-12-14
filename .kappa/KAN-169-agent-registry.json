@@ -1,0 +1,212 @@
+{
+ "schema_version": "kappa_learning.v1",
+ "agent": "builder",
+ "work": {
+  "ticket": "KAN-169",
+  "repository": "Drecoder/Engineering_Excellence_Playbook",
+  "problem": "KAN-169 slice 2 (owner decision 2026-12-14 18:30Z): registry/agents.v1.json, the version-controlled, owner-approved agent identity registry, each entry an agent_identity.v1 agent document. Registered identity, verified capability and active authorization stay separate: registration grants no write authority, capabilities are set only from evidence, and authorization comes only from the orchestrator's lease state. Codex's capabilities stay unknown. No agent-pr change, credentials, permissions or infrastructure; the controlled-write design follows separately and does not assume agent-pr becomes the writer."
+ },
+ "kappa": {
+  "status": "consulted",
+  "register_sha256": "8bbbb8db0d3a45f4c534b80cfe82a6b6c399815a2d6a08eeb92a8d377d7e4772",
+  "journal_sha256": "a6dbc97ffc98e37a386e654f61b499ba51bfd1d87e5bf828f6f64fd000231f6b"
+ },
+ "query": {
+  "component": "playbook",
+  "rule_ids": [
+   "AGENTS.md#Agent Rules",
+   "AGENTS.md#Security Rules",
+   "AGENTS.md#Reuse Rules"
+  ],
+  "fingerprints": [
+   "agent-acts-as-person"
+  ]
+ },
+ "result": "matches",
+ "classification": "related",
+ "findings": [
+  {
+   "id": "F-0014",
+   "relation": "not_applicable",
+   "applies": false,
+   "reason": "The journal's append-only check; this change appends one journal entry and edits none, so that check covers it unchanged.",
+   "reuses_correction": false
+  },
+  {
+   "id": "F-0019",
+   "relation": "related",
+   "applies": true,
+   "reason": "Control attribution is a recorded claim, not verified evidence. The same principle shapes this contract: a provider or agent declaration stays a claim, and only independently verified evidence makes an action verified.",
+   "reuses_correction": false
+  },
+  {
+   "id": "F-0022",
+   "relation": "not_applicable",
+   "applies": false,
+   "reason": "The board ticket format; this change adds no ticket contract. KAN-169 exists in Jira before this commit.",
+   "reuses_correction": false
+  },
+  {
+   "id": "F-0025",
+   "relation": "not_applicable",
+   "applies": false,
+   "reason": "Branch protection incident journaling; unchanged by this change.",
+   "reuses_correction": false
+  },
+  {
+   "id": "F-0029",
+   "relation": "not_applicable",
+   "applies": false,
+   "reason": "builder.spec.v1 and the price table; untouched.",
+   "reuses_correction": false
+  },
+  {
+   "id": "F-0030",
+   "relation": "not_applicable",
+   "applies": false,
+   "reason": "CAPA field checks for the journal; the new entry follows the same CAPA fields as its neighbours.",
+   "reuses_correction": false
+  },
+  {
+   "id": "F-0035",
+   "relation": "not_applicable",
+   "applies": false,
+   "reason": "Playbook pin bumps in consumers; the registry is vendored only on their next sync, and nothing reads it yet.",
+   "reuses_correction": false
+  },
+  {
+   "id": "F-0037",
+   "relation": "not_applicable",
+   "applies": false,
+   "reason": "The sync action's source naming; action.yml is untouched.",
+   "reuses_correction": false
+  },
+  {
+   "id": "F-0046",
+   "relation": "related",
+   "applies": true,
+   "reason": "Fixed PR authorship only. The registry lists no write principal for Claude Code or Codex, because their pushes still use the owner's credential; it does not reopen F-0046.",
+   "reuses_correction": false
+  },
+  {
+   "id": "F-0047",
+   "relation": "not_applicable",
+   "applies": false,
+   "reason": "dependency_patch autonomy; untouched.",
+   "reuses_correction": false
+  },
+  {
+   "id": "F-0060",
+   "relation": "not_applicable",
+   "applies": false,
+   "reason": "Governance baseline dry run; untouched.",
+   "reuses_correction": false
+  },
+  {
+   "id": "F-0096",
+   "relation": "related",
+   "applies": true,
+   "reason": "Its correction trusts a self-set commit email. The registry carries no email field, so nothing reading it can repeat that trust.",
+   "reuses_correction": false
+  },
+  {
+   "id": "F-0099",
+   "relation": "not_applicable",
+   "applies": false,
+   "reason": "Tickets for fixed findings; the new finding cites KAN-169, which exists.",
+   "reuses_correction": false
+  },
+  {
+   "id": "F-0124",
+   "relation": "related",
+   "applies": true,
+   "reason": "Agent PRs opened under the owner's account. Same fingerprint (agent-acts-as-person); this contract separates the four identity layers so the person and the agent are distinguishable on evidence, not metadata.",
+   "reuses_correction": false
+  },
+  {
+   "id": "F-0129",
+   "relation": "not_applicable",
+   "applies": false,
+   "reason": "Skill copies drifting; no skill is changed.",
+   "reuses_correction": false
+  },
+  {
+   "id": "F-0143",
+   "relation": "not_applicable",
+   "applies": false,
+   "reason": "Metric index; no metric is added.",
+   "reuses_correction": false
+  },
+  {
+   "id": "F-0152",
+   "relation": "not_applicable",
+   "applies": false,
+   "reason": "Acceptance tests without a ticket; the new contract test maps to KAN-169 and to code in this PR.",
+   "reuses_correction": false
+  },
+  {
+   "id": "F-0184",
+   "relation": "not_applicable",
+   "applies": false,
+   "reason": "Store restore tests; the contract defines no store.",
+   "reuses_correction": false
+  },
+  {
+   "id": "F-0186",
+   "relation": "not_applicable",
+   "applies": false,
+   "reason": "Shared Intelligence copies; unchanged.",
+   "reuses_correction": false
+  },
+  {
+   "id": "F-0202",
+   "relation": "not_applicable",
+   "applies": false,
+   "reason": "GOV-013 AWS statements; untouched.",
+   "reuses_correction": false
+  },
+  {
+   "id": "F-0203",
+   "relation": "not_applicable",
+   "applies": false,
+   "reason": "AWS budget alarm; untouched.",
+   "reuses_correction": false
+  },
+  {
+   "id": "F-0205",
+   "relation": "not_applicable",
+   "applies": false,
+   "reason": "Comprehension evaluation budget; untouched.",
+   "reuses_correction": false
+  },
+  {
+   "id": "F-0206",
+   "relation": "not_applicable",
+   "applies": false,
+   "reason": "Product-owner intelligence record; untouched.",
+   "reuses_correction": false
+  },
+  {
+   "id": "F-0207",
+   "relation": "related",
+   "applies": true,
+   "reason": "Its preventive action is applied: KAN-169 exists in Jira and the owner confirmed this slice on the ticket before this record.",
+   "reuses_correction": false
+  },
+  {
+   "id": "F-0208",
+   "relation": "related",
+   "applies": true,
+   "reason": "This slice is part of F-0208's correction: it records which agents are registered and what each can prove, with capabilities set from evidence only. Registration grants no write authority, no enforcement changes, so F-0208 stays open with verification not_verified.",
+   "reuses_correction": false
+  }
+ ],
+ "lessons": [
+  "A capability documented by a vendor but not observed in the Factory's own repositories is recorded as unknown; only evidence read from GitHub sets supported or unsupported.",
+  "Registration, capability and authorization are three facts with three owners (the owner's review, evidence, the orchestrator's lease). Keeping them in separate documents keeps any one of them from granting the others."
+ ],
+ "uncertainty": [
+  "Copilot's documented own identity, signing and session logs are not yet observed in a Factory repository, so they stay unknown until a Copilot change is read.",
+  "The registry's top level is a plain container named by its file version; each entry carries agent_identity.v1. Whether the container needs its own versioned contract is left to the owner."
+ ]
+}
