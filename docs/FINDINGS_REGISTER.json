@@ -3079,7 +3079,10 @@
       "detected_by": "control",
       "found": "2026-12-14",
       "due": "2027-03-14",
-      "status": "open",
+      "status": "fixed",
+      "closed": "2026-12-14",
+      "verification": "Preventive action stakeholder-relay #15 (KAN-147, merged as 8a001f4) publishes each successful snapshot run as one immutable release with a SHA-256 manifest. Run 49389449305 published snapshot-49389449305-1; a Claude Code cloud session fetched it over the REST release-asset route without a manual download or new network permission, and snapshot_release.py verify from 8a001f4 accepted it (integrity, freshness, provenance, coverage of fastapi/fastapi) and refused tampered, stale, wrong-commit and over-scoped checks on the same assets (CAPA_EVIDENCE 2026-12-14; KAN-147).",
+      "ticket": "KAN-147",
       "refs": {
         "rule_ids": [
           "AGENTS.md#Agent Rules"
