@@ -1,0 +1,1295 @@
+{
+ "description": "Test vectors for agent_identity.v1 (KAN-169). evaluate(registry, people, now, record) in tests/contracts/agent_identity_reference.py must return each case's outcome and reasons; every 'invalid' document must fail the schema. Capabilities that are not established are 'unknown'. Claude's signer fingerprint is the one key found on every Claude Code commit in the factory repositories (2026-11-09 to 2026-12-14), registered on the GitHub account 'claude'.",
+ "now": "2026-12-14T12:30:00Z",
+ "people": [
+  "Drecoder"
+ ],
+ "registry": [
+  {
+   "schema_version": "agent_identity.v1",
+   "kind": "agent",
+   "agent_id": "claude-code",
+   "provider": "anthropic",
+   "product": "Claude Code cloud sessions",
+   "class": "external",
+   "status": "active",
+   "approved_by": "Drecoder",
+   "approved_at": "2026-12-14T00:00:00Z",
+   "capabilities": {
+    "own_push_identity": "unsupported",
+    "commit_signing": "supported",
+    "signer_unique_to_agent": "unsupported",
+    "verifiable_session_link": "unknown",
+    "short_lived_credentials": "supported"
+   },
+   "signers": [
+    {
+     "type": "ssh",
+     "fingerprint": "SHA256:32dP45eSMmVSt/G/CGvcxl/P+MO3Nwj9xeTh/GSA2wc",
+     "github_account": "claude",
+     "scope": "product"
+    }
+   ],
+   "push_principals": []
+  },
+  {
+   "schema_version": "agent_identity.v1",
+   "kind": "agent",
+   "agent_id": "codex-cloud",
+   "provider": "openai",
+   "product": "Codex cloud",
+   "class": "external",
+   "status": "active",
+   "approved_by": "Drecoder",
+   "approved_at": "2026-12-14T00:00:00Z",
+   "capabilities": {
+    "own_push_identity": "unknown",
+    "commit_signing": "unknown",
+    "signer_unique_to_agent": "unknown",
+    "verifiable_session_link": "unknown",
+    "short_lived_credentials": "unknown"
+   },
+   "signers": [],
+   "push_principals": []
+  },
+  {
+   "schema_version": "agent_identity.v1",
+   "kind": "agent",
+   "agent_id": "copilot-coding-agent",
+   "provider": "github",
+   "product": "GitHub Copilot coding agent",
+   "class": "external",
+   "status": "active",
+   "approved_by": "Drecoder",
+   "approved_at": "2026-12-14T00:00:00Z",
+   "capabilities": {
+    "own_push_identity": "supported",
+    "commit_signing": "supported",
+    "signer_unique_to_agent": "supported",
+    "verifiable_session_link": "supported",
+    "short_lived_credentials": "supported"
+   },
+   "signers": [
+    {
+     "type": "github",
+     "github_account": "Copilot",
+     "scope": "agent"
+    }
+   ],
+   "push_principals": [
+    "Copilot"
+   ]
+  },
+  {
+   "schema_version": "agent_identity.v1",
+   "kind": "agent",
+   "agent_id": "factory-builder",
+   "provider": "factory",
+   "product": "Factory Builder (custom)",
+   "class": "custom",
+   "status": "active",
+   "approved_by": "Drecoder",
+   "approved_at": "2026-12-14T00:00:00Z",
+   "capabilities": {
+    "own_push_identity": "supported",
+    "commit_signing": "supported",
+    "signer_unique_to_agent": "supported",
+    "verifiable_session_link": "supported",
+    "short_lived_credentials": "supported"
+   },
+   "signers": [
+    {
+     "type": "github",
+     "github_account": "ddi-factory[bot]",
+     "scope": "agent"
+    }
+   ],
+   "push_principals": [
+    "ddi-factory[bot]"
+   ]
+  },
+  {
+   "schema_version": "agent_identity.v1",
+   "kind": "agent",
+   "agent_id": "factory-builder-old",
+   "provider": "factory",
+   "product": "Factory Builder (retired)",
+   "class": "custom",
+   "status": "revoked",
+   "approved_by": "Drecoder",
+   "approved_at": "2026-12-14T00:00:00Z",
+   "capabilities": {
+    "own_push_identity": "supported",
+    "commit_signing": "supported",
+    "signer_unique_to_agent": "supported",
+    "verifiable_session_link": "supported",
+    "short_lived_credentials": "supported"
+   },
+   "signers": [
+    {
+     "type": "github",
+     "github_account": "ddi-factory[bot]",
+     "scope": "agent"
+    }
+   ],
+   "push_principals": [
+    "ddi-factory[bot]"
+   ],
+   "revoked_at": "2026-12-01T00:00:00Z"
+  }
+ ],
+ "cases": [
+  {
+   "name": "custom Builder: App push, signer registered, lease current",
+   "record": {
+    "schema_version": "agent_identity.v1",
+    "kind": "action",
+    "action_id": "act-0001",
+    "agent_id": "factory-builder",
+    "execution": {
+     "principal_type": "github_app",
+     "principal": "ddi-factory[bot]",
+     "authenticated_by": "platform",
+     "session_id": "s-0001"
+    },
+    "authorization": {
+     "ticket": "KAN-169",
+     "role": "builder",
+     "session_id": "s-0001",
+     "lease_token": "lease-7f3a",
+     "lease_holder": "factory-builder",
+     "issued_at": "2026-12-14T12:00:00Z",
+     "expires_at": "2026-12-14T13:00:00Z",
+     "revoked": false
+    },
+    "provenance": {
+     "repository": "Drecoder/factory-sandbox",
+     "action": "push",
+     "commit_sha": "8732800e0daca15bed5f927a40f831aa8cc3a799",
+     "push_actor": "ddi-factory[bot]",
+     "commit_author_email": "ddi-factory[bot]@users.noreply.github.com",
+     "signature": {
+      "status": "verified",
+      "verified_by": "factory_verifier",
+      "signer": {
+       "type": "github",
+       "github_account": "ddi-factory[bot]"
+      }
+     }
+    }
+   },
+   "expect": {
+    "outcome": "verified",
+    "reasons": []
+   }
+  },
+  {
+   "name": "Copilot: own bot identity and agent-scoped signature",
+   "record": {
+    "schema_version": "agent_identity.v1",
+    "kind": "action",
+    "action_id": "act-0001",
+    "agent_id": "copilot-coding-agent",
+    "execution": {
+     "principal_type": "github_bot",
+     "principal": "Copilot",
+     "authenticated_by": "provider",
+     "session_id": "s-0001"
+    },
+    "authorization": {
+     "ticket": "KAN-169",
+     "role": "builder",
+     "session_id": "s-0001",
+     "lease_token": "lease-7f3a",
+     "lease_holder": "copilot-coding-agent",
+     "issued_at": "2026-12-14T12:00:00Z",
+     "expires_at": "2026-12-14T13:00:00Z",
+     "revoked": false
+    },
+    "provenance": {
+     "repository": "Drecoder/factory-sandbox",
+     "action": "push",
+     "commit_sha": "8732800e0daca15bed5f927a40f831aa8cc3a799",
+     "push_actor": "Copilot",
+     "commit_author_email": "198982749+Copilot@users.noreply.github.com",
+     "signature": {
+      "status": "verified",
+      "verified_by": "factory_verifier",
+      "signer": {
+       "type": "github",
+       "github_account": "Copilot"
+      }
+     }
+    }
+   },
+   "expect": {
+    "outcome": "verified",
+    "reasons": []
+   }
+  },
+  {
+   "name": "Claude Code today: Verified badge from a product-wide signer, pushed as the owner",
+   "record": {
+    "schema_version": "agent_identity.v1",
+    "kind": "action",
+    "action_id": "act-0001",
+    "agent_id": "claude-code",
+    "execution": {
+     "principal_type": "github_user",
+     "principal": "Drecoder",
+     "authenticated_by": "provider",
+     "session_id": "s-0001"
+    },
+    "authorization": {
+     "ticket": "KAN-169",
+     "role": "builder",
+     "session_id": "s-0001",
+     "lease_token": "lease-7f3a",
+     "lease_holder": "claude-code",
+     "issued_at": "2026-12-14T12:00:00Z",
+     "expires_at": "2026-12-14T13:00:00Z",
+     "revoked": false
+    },
+    "provenance": {
+     "repository": "Drecoder/factory-sandbox",
+     "action": "push",
+     "commit_sha": "8732800e0daca15bed5f927a40f831aa8cc3a799",
+     "push_actor": "Drecoder",
+     "commit_author_email": "noreply@anthropic.com",
+     "signature": {
+      "status": "verified",
+      "verified_by": "github",
+      "signer": {
+       "type": "ssh",
+       "fingerprint": "SHA256:32dP45eSMmVSt/G/CGvcxl/P+MO3Nwj9xeTh/GSA2wc",
+       "github_account": "claude"
+      }
+     },
+     "agent_declarations": [
+      "Claude-Session: https://claude.ai/code/session_x"
+     ]
+    }
+   },
+   "expect": {
+    "outcome": "unverified",
+    "reasons": [
+     "push_as_person",
+     "signer_not_unique_to_agent",
+     "session_link_unverifiable"
+    ]
+   }
+  },
+  {
+   "name": "Codex today: unsigned, owner push, email only",
+   "record": {
+    "schema_version": "agent_identity.v1",
+    "kind": "action",
+    "action_id": "act-0001",
+    "agent_id": "codex-cloud",
+    "execution": {
+     "principal_type": "github_user",
+     "principal": "Drecoder",
+     "authenticated_by": "provider",
+     "session_id": "s-0001"
+    },
+    "authorization": {
+     "ticket": "KAN-169",
+     "role": "builder",
+     "session_id": "s-0001",
+     "lease_token": "lease-7f3a",
+     "lease_holder": "codex-cloud",
+     "issued_at": "2026-12-14T12:00:00Z",
+     "expires_at": "2026-12-14T13:00:00Z",
+     "revoked": false
+    },
+    "provenance": {
+     "repository": "Drecoder/factory-sandbox",
+     "action": "push",
+     "commit_sha": "8732800e0daca15bed5f927a40f831aa8cc3a799",
+     "push_actor": "Drecoder",
+     "commit_author_email": "codex@users.noreply.github.com",
+     "signature": {
+      "status": "absent",
+      "verified_by": "none"
+     }
+    }
+   },
+   "expect": {
+    "outcome": "unverified",
+    "reasons": [
+     "push_as_person",
+     "signature_not_verified",
+     "capability_unknown:own_push_identity",
+     "capability_unknown:signer_unique_to_agent",
+     "session_link_unverifiable"
+    ]
+   }
+  },
+  {
+   "name": "commit email of a registered agent proves nothing",
+   "record": {
+    "schema_version": "agent_identity.v1",
+    "kind": "action",
+    "action_id": "act-0001",
+    "agent_id": "codex-cloud",
+    "execution": {
+     "principal_type": "github_user",
+     "principal": "Drecoder",
+     "authenticated_by": "provider",
+     "session_id": "s-0001"
+    },
+    "authorization": {
+     "ticket": "KAN-169",
+     "role": "builder",
+     "session_id": "s-0001",
+     "lease_token": "lease-7f3a",
+     "lease_holder": "codex-cloud",
+     "issued_at": "2026-12-14T12:00:00Z",
+     "expires_at": "2026-12-14T13:00:00Z",
+     "revoked": false
+    },
+    "provenance": {
+     "repository": "Drecoder/factory-sandbox",
+     "action": "push",
+     "commit_sha": "8732800e0daca15bed5f927a40f831aa8cc3a799",
+     "push_actor": "Drecoder",
+     "commit_author_email": "ddi-factory[bot]@users.noreply.github.com",
+     "signature": {
+      "status": "absent",
+      "verified_by": "none"
+     }
+    }
+   },
+   "expect": {
+    "outcome": "unverified",
+    "reasons": [
+     "push_as_person",
+     "signature_not_verified",
+     "capability_unknown:own_push_identity",
+     "capability_unknown:signer_unique_to_agent",
+     "session_link_unverifiable"
+    ]
+   }
+  },
+  {
+   "name": "an agent's own declaration does not upgrade provenance",
+   "record": {
+    "schema_version": "agent_identity.v1",
+    "kind": "action",
+    "action_id": "act-0001",
+    "agent_id": "codex-cloud",
+    "execution": {
+     "principal_type": "github_user",
+     "principal": "Drecoder",
+     "authenticated_by": "provider",
+     "session_id": "s-0001"
+    },
+    "authorization": {
+     "ticket": "KAN-169",
+     "role": "builder",
+     "session_id": "s-0001",
+     "lease_token": "lease-7f3a",
+     "lease_holder": "codex-cloud",
+     "issued_at": "2026-12-14T12:00:00Z",
+     "expires_at": "2026-12-14T13:00:00Z",
+     "revoked": false
+    },
+    "provenance": {
+     "repository": "Drecoder/factory-sandbox",
+     "action": "push",
+     "commit_sha": "8732800e0daca15bed5f927a40f831aa8cc3a799",
+     "push_actor": "Drecoder",
+     "commit_author_email": "codex@users.noreply.github.com",
+     "signature": {
+      "status": "absent",
+      "verified_by": "none"
+     },
+     "agent_declarations": [
+      "I am the factory Builder",
+      "signature: verified"
+     ]
+    }
+   },
+   "expect": {
+    "outcome": "unverified",
+    "reasons": [
+     "push_as_person",
+     "signature_not_verified",
+     "capability_unknown:own_push_identity",
+     "capability_unknown:signer_unique_to_agent",
+     "session_link_unverifiable"
+    ]
+   }
+  },
+  {
+   "name": "Verified badge alone: GitHub-verified by a signer the agent does not own",
+   "record": {
+    "schema_version": "agent_identity.v1",
+    "kind": "action",
+    "action_id": "act-0001",
+    "agent_id": "factory-builder",
+    "execution": {
+     "principal_type": "github_app",
+     "principal": "ddi-factory[bot]",
+     "authenticated_by": "platform",
+     "session_id": "s-0001"
+    },
+    "authorization": {
+     "ticket": "KAN-169",
+     "role": "builder",
+     "session_id": "s-0001",
+     "lease_token": "lease-7f3a",
+     "lease_holder": "factory-builder",
+     "issued_at": "2026-12-14T12:00:00Z",
+     "expires_at": "2026-12-14T13:00:00Z",
+     "revoked": false
+    },
+    "provenance": {
+     "repository": "Drecoder/factory-sandbox",
+     "action": "push",
+     "commit_sha": "8732800e0daca15bed5f927a40f831aa8cc3a799",
+     "push_actor": "ddi-factory[bot]",
+     "commit_author_email": "ddi-factory[bot]@users.noreply.github.com",
+     "signature": {
+      "status": "verified",
+      "verified_by": "github",
+      "signer": {
+       "type": "ssh",
+       "fingerprint": "SHA256:32dP45eSMmVSt/G/CGvcxl/P+MO3Nwj9xeTh/GSA2wc",
+       "github_account": "claude"
+      }
+     }
+    }
+   },
+   "expect": {
+    "outcome": "refused",
+    "reasons": [
+     "signer_mismatch"
+    ]
+   }
+  },
+  {
+   "name": "signer mismatch: another agent's App signed",
+   "record": {
+    "schema_version": "agent_identity.v1",
+    "kind": "action",
+    "action_id": "act-0001",
+    "agent_id": "factory-builder",
+    "execution": {
+     "principal_type": "github_app",
+     "principal": "ddi-factory[bot]",
+     "authenticated_by": "platform",
+     "session_id": "s-0001"
+    },
+    "authorization": {
+     "ticket": "KAN-169",
+     "role": "builder",
+     "session_id": "s-0001",
+     "lease_token": "lease-7f3a",
+     "lease_holder": "factory-builder",
+     "issued_at": "2026-12-14T12:00:00Z",
+     "expires_at": "2026-12-14T13:00:00Z",
+     "revoked": false
+    },
+    "provenance": {
+     "repository": "Drecoder/factory-sandbox",
+     "action": "push",
+     "commit_sha": "8732800e0daca15bed5f927a40f831aa8cc3a799",
+     "push_actor": "ddi-factory[bot]",
+     "commit_author_email": "ddi-factory[bot]@users.noreply.github.com",
+     "signature": {
+      "status": "verified",
+      "verified_by": "factory_verifier",
+      "signer": {
+       "type": "github",
+       "github_account": "Copilot"
+      }
+     }
+    }
+   },
+   "expect": {
+    "outcome": "refused",
+    "reasons": [
+     "signer_mismatch"
+    ]
+   }
+  },
+  {
+   "name": "unverified provenance: signature present but no one verified it",
+   "record": {
+    "schema_version": "agent_identity.v1",
+    "kind": "action",
+    "action_id": "act-0001",
+    "agent_id": "factory-builder",
+    "execution": {
+     "principal_type": "github_app",
+     "principal": "ddi-factory[bot]",
+     "authenticated_by": "platform",
+     "session_id": "s-0001"
+    },
+    "authorization": {
+     "ticket": "KAN-169",
+     "role": "builder",
+     "session_id": "s-0001",
+     "lease_token": "lease-7f3a",
+     "lease_holder": "factory-builder",
+     "issued_at": "2026-12-14T12:00:00Z",
+     "expires_at": "2026-12-14T13:00:00Z",
+     "revoked": false
+    },
+    "provenance": {
+     "repository": "Drecoder/factory-sandbox",
+     "action": "push",
+     "commit_sha": "8732800e0daca15bed5f927a40f831aa8cc3a799",
+     "push_actor": "ddi-factory[bot]",
+     "commit_author_email": "ddi-factory[bot]@users.noreply.github.com",
+     "signature": {
+      "status": "unverified",
+      "verified_by": "none",
+      "signer": {
+       "type": "github",
+       "github_account": "ddi-factory[bot]"
+      }
+     }
+    }
+   },
+   "expect": {
+    "outcome": "unverified",
+    "reasons": [
+     "signature_not_verified"
+    ]
+   }
+  },
+  {
+   "name": "self-declared execution identity",
+   "record": {
+    "schema_version": "agent_identity.v1",
+    "kind": "action",
+    "action_id": "act-0001",
+    "agent_id": "factory-builder",
+    "execution": {
+     "principal_type": "github_app",
+     "principal": "ddi-factory[bot]",
+     "authenticated_by": "self_declared",
+     "session_id": "s-0001"
+    },
+    "authorization": {
+     "ticket": "KAN-169",
+     "role": "builder",
+     "session_id": "s-0001",
+     "lease_token": "lease-7f3a",
+     "lease_holder": "factory-builder",
+     "issued_at": "2026-12-14T12:00:00Z",
+     "expires_at": "2026-12-14T13:00:00Z",
+     "revoked": false
+    },
+    "provenance": {
+     "repository": "Drecoder/factory-sandbox",
+     "action": "push",
+     "commit_sha": "8732800e0daca15bed5f927a40f831aa8cc3a799",
+     "push_actor": "ddi-factory[bot]",
+     "commit_author_email": "ddi-factory[bot]@users.noreply.github.com",
+     "signature": {
+      "status": "verified",
+      "verified_by": "factory_verifier",
+      "signer": {
+       "type": "github",
+       "github_account": "ddi-factory[bot]"
+      }
+     }
+    }
+   },
+   "expect": {
+    "outcome": "unverified",
+    "reasons": [
+     "execution_not_authenticated"
+    ]
+   }
+  },
+  {
+   "name": "expired lease: now equals expires_at",
+   "record": {
+    "schema_version": "agent_identity.v1",
+    "kind": "action",
+    "action_id": "act-0001",
+    "agent_id": "factory-builder",
+    "execution": {
+     "principal_type": "github_app",
+     "principal": "ddi-factory[bot]",
+     "authenticated_by": "platform",
+     "session_id": "s-0001"
+    },
+    "authorization": {
+     "ticket": "KAN-169",
+     "role": "builder",
+     "session_id": "s-0001",
+     "lease_token": "lease-7f3a",
+     "lease_holder": "factory-builder",
+     "issued_at": "2026-12-14T12:00:00Z",
+     "expires_at": "2026-12-14T12:30:00Z",
+     "revoked": false
+    },
+    "provenance": {
+     "repository": "Drecoder/factory-sandbox",
+     "action": "push",
+     "commit_sha": "8732800e0daca15bed5f927a40f831aa8cc3a799",
+     "push_actor": "ddi-factory[bot]",
+     "commit_author_email": "ddi-factory[bot]@users.noreply.github.com",
+     "signature": {
+      "status": "verified",
+      "verified_by": "factory_verifier",
+      "signer": {
+       "type": "github",
+       "github_account": "ddi-factory[bot]"
+      }
+     }
+    }
+   },
+   "expect": {
+    "outcome": "refused",
+    "reasons": [
+     "authorization_expired"
+    ]
+   }
+  },
+  {
+   "name": "revoked authorization",
+   "record": {
+    "schema_version": "agent_identity.v1",
+    "kind": "action",
+    "action_id": "act-0001",
+    "agent_id": "factory-builder",
+    "execution": {
+     "principal_type": "github_app",
+     "principal": "ddi-factory[bot]",
+     "authenticated_by": "platform",
+     "session_id": "s-0001"
+    },
+    "authorization": {
+     "ticket": "KAN-169",
+     "role": "builder",
+     "session_id": "s-0001",
+     "lease_token": "lease-7f3a",
+     "lease_holder": "factory-builder",
+     "issued_at": "2026-12-14T12:00:00Z",
+     "expires_at": "2026-12-14T13:00:00Z",
+     "revoked": true,
+     "revoked_at": "2026-12-14T12:10:00Z"
+    },
+    "provenance": {
+     "repository": "Drecoder/factory-sandbox",
+     "action": "push",
+     "commit_sha": "8732800e0daca15bed5f927a40f831aa8cc3a799",
+     "push_actor": "ddi-factory[bot]",
+     "commit_author_email": "ddi-factory[bot]@users.noreply.github.com",
+     "signature": {
+      "status": "verified",
+      "verified_by": "factory_verifier",
+      "signer": {
+       "type": "github",
+       "github_account": "ddi-factory[bot]"
+      }
+     }
+    }
+   },
+   "expect": {
+    "outcome": "refused",
+    "reasons": [
+     "authorization_revoked"
+    ]
+   }
+  },
+  {
+   "name": "reassignment: the lease now belongs to another agent",
+   "record": {
+    "schema_version": "agent_identity.v1",
+    "kind": "action",
+    "action_id": "act-0001",
+    "agent_id": "factory-builder",
+    "execution": {
+     "principal_type": "github_app",
+     "principal": "ddi-factory[bot]",
+     "authenticated_by": "platform",
+     "session_id": "s-0001"
+    },
+    "authorization": {
+     "ticket": "KAN-169",
+     "role": "builder",
+     "session_id": "s-0001",
+     "lease_token": "lease-7f3a",
+     "lease_holder": "copilot-coding-agent",
+     "issued_at": "2026-12-14T12:00:00Z",
+     "expires_at": "2026-12-14T13:00:00Z",
+     "revoked": false
+    },
+    "provenance": {
+     "repository": "Drecoder/factory-sandbox",
+     "action": "push",
+     "commit_sha": "8732800e0daca15bed5f927a40f831aa8cc3a799",
+     "push_actor": "ddi-factory[bot]",
+     "commit_author_email": "ddi-factory[bot]@users.noreply.github.com",
+     "signature": {
+      "status": "verified",
+      "verified_by": "factory_verifier",
+      "signer": {
+       "type": "github",
+       "github_account": "ddi-factory[bot]"
+      }
+     }
+    }
+   },
+   "expect": {
+    "outcome": "refused",
+    "reasons": [
+     "lease_reassigned"
+    ]
+   }
+  },
+  {
+   "name": "push principal not registered to the agent",
+   "record": {
+    "schema_version": "agent_identity.v1",
+    "kind": "action",
+    "action_id": "act-0001",
+    "agent_id": "factory-builder",
+    "execution": {
+     "principal_type": "github_app",
+     "principal": "ddi-factory[bot]",
+     "authenticated_by": "platform",
+     "session_id": "s-0001"
+    },
+    "authorization": {
+     "ticket": "KAN-169",
+     "role": "builder",
+     "session_id": "s-0001",
+     "lease_token": "lease-7f3a",
+     "lease_holder": "factory-builder",
+     "issued_at": "2026-12-14T12:00:00Z",
+     "expires_at": "2026-12-14T13:00:00Z",
+     "revoked": false
+    },
+    "provenance": {
+     "repository": "Drecoder/factory-sandbox",
+     "action": "push",
+     "commit_sha": "8732800e0daca15bed5f927a40f831aa8cc3a799",
+     "push_actor": "other-bot[bot]",
+     "commit_author_email": "ddi-factory[bot]@users.noreply.github.com",
+     "signature": {
+      "status": "verified",
+      "verified_by": "factory_verifier",
+      "signer": {
+       "type": "github",
+       "github_account": "ddi-factory[bot]"
+      }
+     }
+    }
+   },
+   "expect": {
+    "outcome": "refused",
+    "reasons": [
+     "push_principal_mismatch"
+    ]
+   }
+  },
+  {
+   "name": "unknown agent",
+   "record": {
+    "schema_version": "agent_identity.v1",
+    "kind": "action",
+    "action_id": "act-0001",
+    "agent_id": "ghost-agent",
+    "execution": {
+     "principal_type": "github_app",
+     "principal": "ddi-factory[bot]",
+     "authenticated_by": "platform",
+     "session_id": "s-0001"
+    },
+    "authorization": {
+     "ticket": "KAN-169",
+     "role": "builder",
+     "session_id": "s-0001",
+     "lease_token": "lease-7f3a",
+     "lease_holder": "factory-builder",
+     "issued_at": "2026-12-14T12:00:00Z",
+     "expires_at": "2026-12-14T13:00:00Z",
+     "revoked": false
+    },
+    "provenance": {
+     "repository": "Drecoder/factory-sandbox",
+     "action": "push",
+     "commit_sha": "8732800e0daca15bed5f927a40f831aa8cc3a799",
+     "push_actor": "ddi-factory[bot]",
+     "commit_author_email": "ddi-factory[bot]@users.noreply.github.com",
+     "signature": {
+      "status": "verified",
+      "verified_by": "factory_verifier",
+      "signer": {
+       "type": "github",
+       "github_account": "ddi-factory[bot]"
+      }
+     }
+    }
+   },
+   "expect": {
+    "outcome": "refused",
+    "reasons": [
+     "unknown_agent"
+    ]
+   }
+  },
+  {
+   "name": "revoked agent in the registry",
+   "record": {
+    "schema_version": "agent_identity.v1",
+    "kind": "action",
+    "action_id": "act-0001",
+    "agent_id": "factory-builder-old",
+    "execution": {
+     "principal_type": "github_app",
+     "principal": "ddi-factory[bot]",
+     "authenticated_by": "platform",
+     "session_id": "s-0001"
+    },
+    "authorization": {
+     "ticket": "KAN-169",
+     "role": "builder",
+     "session_id": "s-0001",
+     "lease_token": "lease-7f3a",
+     "lease_holder": "factory-builder",
+     "issued_at": "2026-12-14T12:00:00Z",
+     "expires_at": "2026-12-14T13:00:00Z",
+     "revoked": false
+    },
+    "provenance": {
+     "repository": "Drecoder/factory-sandbox",
+     "action": "push",
+     "commit_sha": "8732800e0daca15bed5f927a40f831aa8cc3a799",
+     "push_actor": "ddi-factory[bot]",
+     "commit_author_email": "ddi-factory[bot]@users.noreply.github.com",
+     "signature": {
+      "status": "verified",
+      "verified_by": "factory_verifier",
+      "signer": {
+       "type": "github",
+       "github_account": "ddi-factory[bot]"
+      }
+     }
+    }
+   },
+   "expect": {
+    "outcome": "refused",
+    "reasons": [
+     "agent_not_active"
+    ]
+   }
+  }
+ ],
+ "invalid": [
+  {
+   "name": "a capability claimed as yes instead of supported/unsupported/unknown",
+   "doc": {
+    "schema_version": "agent_identity.v1",
+    "kind": "agent",
+    "agent_id": "codex-cloud",
+    "provider": "openai",
+    "product": "Codex cloud",
+    "class": "external",
+    "status": "active",
+    "approved_by": "Drecoder",
+    "approved_at": "2026-12-14T00:00:00Z",
+    "capabilities": {
+     "own_push_identity": "yes",
+     "commit_signing": "unknown",
+     "signer_unique_to_agent": "unknown",
+     "verifiable_session_link": "unknown",
+     "short_lived_credentials": "unknown"
+    },
+    "signers": [],
+    "push_principals": []
+   }
+  },
+  {
+   "name": "a capability left out instead of marked unknown",
+   "doc": {
+    "schema_version": "agent_identity.v1",
+    "kind": "agent",
+    "agent_id": "codex-cloud",
+    "provider": "openai",
+    "product": "Codex cloud",
+    "class": "external",
+    "status": "active",
+    "approved_by": "Drecoder",
+    "approved_at": "2026-12-14T00:00:00Z",
+    "capabilities": {
+     "own_push_identity": "unknown",
+     "signer_unique_to_agent": "unknown",
+     "verifiable_session_link": "unknown",
+     "short_lived_credentials": "unknown"
+    },
+    "signers": [],
+    "push_principals": []
+   }
+  },
+  {
+   "name": "an action missing its authorization layer",
+   "doc": {
+    "schema_version": "agent_identity.v1",
+    "kind": "action",
+    "action_id": "act-0001",
+    "agent_id": "factory-builder",
+    "execution": {
+     "principal_type": "github_app",
+     "principal": "ddi-factory[bot]",
+     "authenticated_by": "platform",
+     "session_id": "s-0001"
+    },
+    "provenance": {
+     "repository": "Drecoder/factory-sandbox",
+     "action": "push",
+     "commit_sha": "8732800e0daca15bed5f927a40f831aa8cc3a799",
+     "push_actor": "ddi-factory[bot]",
+     "commit_author_email": "ddi-factory[bot]@users.noreply.github.com",
+     "signature": {
+      "status": "verified",
+      "verified_by": "factory_verifier",
+      "signer": {
+       "type": "github",
+       "github_account": "ddi-factory[bot]"
+      }
+     }
+    }
+   }
+  },
+  {
+   "name": "an action missing its provenance layer",
+   "doc": {
+    "schema_version": "agent_identity.v1",
+    "kind": "action",
+    "action_id": "act-0001",
+    "agent_id": "factory-builder",
+    "execution": {
+     "principal_type": "github_app",
+     "principal": "ddi-factory[bot]",
+     "authenticated_by": "platform",
+     "session_id": "s-0001"
+    },
+    "authorization": {
+     "ticket": "KAN-169",
+     "role": "builder",
+     "session_id": "s-0001",
+     "lease_token": "lease-7f3a",
+     "lease_holder": "factory-builder",
+     "issued_at": "2026-12-14T12:00:00Z",
+     "expires_at": "2026-12-14T13:00:00Z",
+     "revoked": false
+    }
+   }
+  },
+  {
+   "name": "execution principal type unknown to the contract",
+   "doc": {
+    "schema_version": "agent_identity.v1",
+    "kind": "action",
+    "action_id": "act-0001",
+    "agent_id": "factory-builder",
+    "execution": {
+     "principal_type": "email",
+     "principal": "ddi-factory[bot]",
+     "authenticated_by": "platform",
+     "session_id": "s-0001"
+    },
+    "authorization": {
+     "ticket": "KAN-169",
+     "role": "builder",
+     "session_id": "s-0001",
+     "lease_token": "lease-7f3a",
+     "lease_holder": "factory-builder",
+     "issued_at": "2026-12-14T12:00:00Z",
+     "expires_at": "2026-12-14T13:00:00Z",
+     "revoked": false
+    },
+    "provenance": {
+     "repository": "Drecoder/factory-sandbox",
+     "action": "push",
+     "commit_sha": "8732800e0daca15bed5f927a40f831aa8cc3a799",
+     "push_actor": "ddi-factory[bot]",
+     "commit_author_email": "ddi-factory[bot]@users.noreply.github.com",
+     "signature": {
+      "status": "verified",
+      "verified_by": "factory_verifier",
+      "signer": {
+       "type": "github",
+       "github_account": "ddi-factory[bot]"
+      }
+     }
+    }
+   }
+  },
+  {
+   "name": "signature verified by the agent itself",
+   "doc": {
+    "schema_version": "agent_identity.v1",
+    "kind": "action",
+    "action_id": "act-0001",
+    "agent_id": "factory-builder",
+    "execution": {
+     "principal_type": "github_app",
+     "principal": "ddi-factory[bot]",
+     "authenticated_by": "platform",
+     "session_id": "s-0001"
+    },
+    "authorization": {
+     "ticket": "KAN-169",
+     "role": "builder",
+     "session_id": "s-0001",
+     "lease_token": "lease-7f3a",
+     "lease_holder": "factory-builder",
+     "issued_at": "2026-12-14T12:00:00Z",
+     "expires_at": "2026-12-14T13:00:00Z",
+     "revoked": false
+    },
+    "provenance": {
+     "repository": "Drecoder/factory-sandbox",
+     "action": "push",
+     "commit_sha": "8732800e0daca15bed5f927a40f831aa8cc3a799",
+     "push_actor": "ddi-factory[bot]",
+     "commit_author_email": "ddi-factory[bot]@users.noreply.github.com",
+     "signature": {
+      "status": "verified",
+      "verified_by": "agent",
+      "signer": {
+       "type": "github",
+       "github_account": "ddi-factory[bot]"
+      }
+     }
+    }
+   }
+  },
+  {
+   "name": "a ticket that is not a board key",
+   "doc": {
+    "schema_version": "agent_identity.v1",
+    "kind": "action",
+    "action_id": "act-0001",
+    "agent_id": "factory-builder",
+    "execution": {
+     "principal_type": "github_app",
+     "principal": "ddi-factory[bot]",
+     "authenticated_by": "platform",
+     "session_id": "s-0001"
+    },
+    "authorization": {
+     "ticket": "identity work",
+     "role": "builder",
+     "session_id": "s-0001",
+     "lease_token": "lease-7f3a",
+     "lease_holder": "factory-builder",
+     "issued_at": "2026-12-14T12:00:00Z",
+     "expires_at": "2026-12-14T13:00:00Z",
+     "revoked": false
+    },
+    "provenance": {
+     "repository": "Drecoder/factory-sandbox",
+     "action": "push",
+     "commit_sha": "8732800e0daca15bed5f927a40f831aa8cc3a799",
+     "push_actor": "ddi-factory[bot]",
+     "commit_author_email": "ddi-factory[bot]@users.noreply.github.com",
+     "signature": {
+      "status": "verified",
+      "verified_by": "factory_verifier",
+      "signer": {
+       "type": "github",
+       "github_account": "ddi-factory[bot]"
+      }
+     }
+    }
+   }
+  },
+  {
+   "name": "a revoked authorization without revoked_at",
+   "doc": {
+    "schema_version": "agent_identity.v1",
+    "kind": "action",
+    "action_id": "act-0001",
+    "agent_id": "factory-builder",
+    "execution": {
+     "principal_type": "github_app",
+     "principal": "ddi-factory[bot]",
+     "authenticated_by": "platform",
+     "session_id": "s-0001"
+    },
+    "authorization": {
+     "ticket": "KAN-169",
+     "role": "builder",
+     "session_id": "s-0001",
+     "lease_token": "lease-7f3a",
+     "lease_holder": "factory-builder",
+     "issued_at": "2026-12-14T12:00:00Z",
+     "expires_at": "2026-12-14T13:00:00Z",
+     "revoked": true
+    },
+    "provenance": {
+     "repository": "Drecoder/factory-sandbox",
+     "action": "push",
+     "commit_sha": "8732800e0daca15bed5f927a40f831aa8cc3a799",
+     "push_actor": "ddi-factory[bot]",
+     "commit_author_email": "ddi-factory[bot]@users.noreply.github.com",
+     "signature": {
+      "status": "verified",
+      "verified_by": "factory_verifier",
+      "signer": {
+       "type": "github",
+       "github_account": "ddi-factory[bot]"
+      }
+     }
+    }
+   }
+  },
+  {
+   "name": "a revoked agent without revoked_at",
+   "doc": {
+    "schema_version": "agent_identity.v1",
+    "kind": "agent",
+    "agent_id": "claude-code",
+    "provider": "anthropic",
+    "product": "Claude Code cloud sessions",
+    "class": "external",
+    "status": "revoked",
+    "approved_by": "Drecoder",
+    "approved_at": "2026-12-14T00:00:00Z",
+    "capabilities": {
+     "own_push_identity": "unsupported",
+     "commit_signing": "supported",
+     "signer_unique_to_agent": "unsupported",
+     "verifiable_session_link": "unknown",
+     "short_lived_credentials": "supported"
+    },
+    "signers": [
+     {
+      "type": "ssh",
+      "fingerprint": "SHA256:32dP45eSMmVSt/G/CGvcxl/P+MO3Nwj9xeTh/GSA2wc",
+      "github_account": "claude",
+      "scope": "product"
+     }
+    ],
+    "push_principals": []
+   }
+  },
+  {
+   "name": "an unversioned document",
+   "doc": {
+    "kind": "action",
+    "action_id": "act-0001",
+    "agent_id": "factory-builder",
+    "execution": {
+     "principal_type": "github_app",
+     "principal": "ddi-factory[bot]",
+     "authenticated_by": "platform",
+     "session_id": "s-0001"
+    },
+    "authorization": {
+     "ticket": "KAN-169",
+     "role": "builder",
+     "session_id": "s-0001",
+     "lease_token": "lease-7f3a",
+     "lease_holder": "factory-builder",
+     "issued_at": "2026-12-14T12:00:00Z",
+     "expires_at": "2026-12-14T13:00:00Z",
+     "revoked": false
+    },
+    "provenance": {
+     "repository": "Drecoder/factory-sandbox",
+     "action": "push",
+     "commit_sha": "8732800e0daca15bed5f927a40f831aa8cc3a799",
+     "push_actor": "ddi-factory[bot]",
+     "commit_author_email": "ddi-factory[bot]@users.noreply.github.com",
+     "signature": {
+      "status": "verified",
+      "verified_by": "factory_verifier",
+      "signer": {
+       "type": "github",
+       "github_account": "ddi-factory[bot]"
+      }
+     }
+    }
+   }
+  },
+  {
+   "name": "an unknown field",
+   "doc": {
+    "schema_version": "agent_identity.v1",
+    "kind": "action",
+    "action_id": "act-0001",
+    "agent_id": "factory-builder",
+    "execution": {
+     "principal_type": "github_app",
+     "principal": "ddi-factory[bot]",
+     "authenticated_by": "platform",
+     "session_id": "s-0001"
+    },
+    "authorization": {
+     "ticket": "KAN-169",
+     "role": "builder",
+     "session_id": "s-0001",
+     "lease_token": "lease-7f3a",
+     "lease_holder": "factory-builder",
+     "issued_at": "2026-12-14T12:00:00Z",
+     "expires_at": "2026-12-14T13:00:00Z",
+     "revoked": false
+    },
+    "provenance": {
+     "repository": "Drecoder/factory-sandbox",
+     "action": "push",
+     "commit_sha": "8732800e0daca15bed5f927a40f831aa8cc3a799",
+     "push_actor": "ddi-factory[bot]",
+     "commit_author_email": "ddi-factory[bot]@users.noreply.github.com",
+     "signature": {
+      "status": "verified",
+      "verified_by": "factory_verifier",
+      "signer": {
+       "type": "github",
+       "github_account": "ddi-factory[bot]"
+      }
+     }
+    },
+    "trusted": true
+   }
+  },
+  {
+   "name": "a Verified badge with no signer recorded",
+   "doc": {
+    "schema_version": "agent_identity.v1",
+    "kind": "action",
+    "action_id": "act-0001",
+    "agent_id": "factory-builder",
+    "execution": {
+     "principal_type": "github_app",
+     "principal": "ddi-factory[bot]",
+     "authenticated_by": "platform",
+     "session_id": "s-0001"
+    },
+    "authorization": {
+     "ticket": "KAN-169",
+     "role": "builder",
+     "session_id": "s-0001",
+     "lease_token": "lease-7f3a",
+     "lease_holder": "factory-builder",
+     "issued_at": "2026-12-14T12:00:00Z",
+     "expires_at": "2026-12-14T13:00:00Z",
+     "revoked": false
+    },
+    "provenance": {
+     "repository": "Drecoder/factory-sandbox",
+     "action": "push",
+     "commit_sha": "8732800e0daca15bed5f927a40f831aa8cc3a799",
+     "push_actor": "ddi-factory[bot]",
+     "commit_author_email": "ddi-factory[bot]@users.noreply.github.com",
+     "signature": {
+      "status": "verified",
+      "verified_by": "factory_verifier"
+     }
+    }
+   }
+  }
+ ]
+}

@@ -2975,6 +2975,37 @@
       },
       "issue": "Drecoder/Engineering_Excellence_Playbook#208",
       "ticket": "KAN-163"
+    },
+    {
+      "id": "F-0208",
+      "journal": "## 2026-12-14: Agent pushes run on the owner's credential, and the agent-pr check trusts a commit email the agent sets itself",
+      "category": "security",
+      "severity": "high",
+      "detected_by": "person",
+      "found": "2026-12-14",
+      "due": "2027-01-13",
+      "status": "open",
+      "refs": {
+        "rule_ids": [
+          "AGENTS.md#Agent Rules",
+          "AGENTS.md#Security Rules"
+        ],
+        "components": [
+          "playbook",
+          "sovereign-vpc-gcp",
+          "genesis",
+          "factory-orchestrator",
+          "aws-builder-agent"
+        ],
+        "fingerprints": [
+          "agent-acts-as-person"
+        ],
+        "recurs": [
+          "F-0046",
+          "F-0096"
+        ]
+      },
+      "ticket": "KAN-169"
     }
   ],
   "controls": [
