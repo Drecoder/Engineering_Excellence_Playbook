@@ -1,0 +1,258 @@
+{
+  "schema_version": "kappa_learning.v1",
+  "agent": "builder",
+  "work": {
+    "ticket": "KAN-94",
+    "repository": "Drecoder/Engineering_Excellence_Playbook",
+    "problem": "Owner direction 2026-12-14 18:46Z: correct the Journal failure on main through the CAPA process. CAPA issue #210's Ticket section held a paragraph, so capa_project.py --check refused it and main's Journal check has failed since 2026-12-09, leaving #209 and #210 unprojected. The Ticket section now reads KAN-159 (the original text is kept verbatim in an issue comment); this change commits the projector's output for #209 (F-0209) and #210 (F-0210). Neither finding is closed: #210's authorship-control conflict keeps its own correction and verification."
+  },
+  "kappa": {
+    "status": "consulted",
+    "register_sha256": "8bbbb8db0d3a45f4c534b80cfe82a6b6c399815a2d6a08eeb92a8d377d7e4772",
+    "journal_sha256": "a6dbc97ffc98e37a386e654f61b499ba51bfd1d87e5bf828f6f64fd000231f6b"
+  },
+  "query": {
+    "component": "playbook",
+    "rule_ids": [
+      "AGENTS.md#Observability Rules",
+      "AGENTS.md#Agent Rules",
+      "AGENTS.md#Security Rules"
+    ],
+    "fingerprints": [
+      "agent-acts-as-person",
+      "standing-authorization-conflicts-with-agent-authorship-control",
+      "reporting-auto-merge-bypasses-owner"
+    ]
+  },
+  "result": "matches",
+  "classification": "related",
+  "findings": [
+    {
+      "id": "F-0014",
+      "relation": "related",
+      "applies": true,
+      "reason": "The projector appends two entries and rewrites none; the append-only check covers this change unchanged.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0017",
+      "relation": "related",
+      "applies": true,
+      "reason": "Severity and due date come from the issues as filed and the rubric the projector applies (F-0209 high, due 2027-01-08; F-0210 medium, due 2027-03-09); both stay the owner's to change.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0019",
+      "relation": "related",
+      "applies": false,
+      "reason": "F-0209 is detected_by person and F-0210 by control, as filed; the attribution is the issue author's, not verified here.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0022",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Not touched: this change only appends the projector's output for issues #209 and #210 to the journal and register, and changes no rule, control, contract or workflow.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0025",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Not touched: this change only appends the projector's output for issues #209 and #210 to the journal and register, and changes no rule, control, contract or workflow.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0029",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Not touched: this change only appends the projector's output for issues #209 and #210 to the journal and register, and changes no rule, control, contract or workflow.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0030",
+      "relation": "related",
+      "applies": false,
+      "reason": "The register check (register.py) is run on the result; no change to which journal fields are checked.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0035",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Not touched: this change only appends the projector's output for issues #209 and #210 to the journal and register, and changes no rule, control, contract or workflow.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0037",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Not touched: this change only appends the projector's output for issues #209 and #210 to the journal and register, and changes no rule, control, contract or workflow.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0046",
+      "relation": "related",
+      "applies": false,
+      "reason": "Shares agent-acts-as-person; fixed, and nothing about PR authoring changes here.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0047",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Not touched: this change only appends the projector's output for issues #209 and #210 to the journal and register, and changes no rule, control, contract or workflow.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0060",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Not touched: this change only appends the projector's output for issues #209 and #210 to the journal and register, and changes no rule, control, contract or workflow.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0087",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Not touched: this change only appends the projector's output for issues #209 and #210 to the journal and register, and changes no rule, control, contract or workflow.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0089",
+      "relation": "related",
+      "applies": true,
+      "reason": "No hand projection: both rows and entries are the unedited output of capa_project.py run on the issues as filed.",
+      "reuses_correction": true,
+      "revalidation": "Ran capa_project.py on the live capa issues on 2026-12-14 and committed its output byte for byte; a second run reports nothing left to project."
+    },
+    {
+      "id": "F-0096",
+      "relation": "related",
+      "applies": true,
+      "reason": "F-0210 recurs F-0096 as filed (same fingerprint, different cause: a standing authorization, not a copied author). Projection records it; the control and its conflict are not changed here.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0098",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Not touched: this change only appends the projector's output for issues #209 and #210 to the journal and register, and changes no rule, control, contract or workflow.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0099",
+      "relation": "related",
+      "applies": true,
+      "reason": "Both issues name KAN-159 in their Ticket section, so both rows are linked at projection; the work is not Done while either is open.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0100",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Not touched: this change only appends the projector's output for issues #209 and #210 to the journal and register, and changes no rule, control, contract or workflow.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0112",
+      "relation": "related",
+      "applies": true,
+      "reason": "This restores the projector check F-0112 added: #210's prose Ticket section made --check refuse every issue, so #209 and #210 stayed unprojected and main's Journal check failed from 2026-12-09.",
+      "reuses_correction": true,
+      "revalidation": "Read journal.yml on main: it still runs capa_project.py --check in fail mode on pushes and the daily run; ran --check against the result locally and it passes."
+    },
+    {
+      "id": "F-0124",
+      "relation": "related",
+      "applies": true,
+      "reason": "The projector warns that F-0210 shares agent-acts-as-person with open F-0124. Kept as a separate row as filed: F-0210's cause is the standing authorization; merging them is the owner's decision.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0129",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Not touched: this change only appends the projector's output for issues #209 and #210 to the journal and register, and changes no rule, control, contract or workflow.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0143",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Not touched: this change only appends the projector's output for issues #209 and #210 to the journal and register, and changes no rule, control, contract or workflow.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0152",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Not touched: this change only appends the projector's output for issues #209 and #210 to the journal and register, and changes no rule, control, contract or workflow.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0184",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Not touched: this change only appends the projector's output for issues #209 and #210 to the journal and register, and changes no rule, control, contract or workflow.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0186",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Not touched: this change only appends the projector's output for issues #209 and #210 to the journal and register, and changes no rule, control, contract or workflow.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0202",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Not touched: this change only appends the projector's output for issues #209 and #210 to the journal and register, and changes no rule, control, contract or workflow.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0203",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Not touched: this change only appends the projector's output for issues #209 and #210 to the journal and register, and changes no rule, control, contract or workflow.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0205",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Not touched: this change only appends the projector's output for issues #209 and #210 to the journal and register, and changes no rule, control, contract or workflow.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0206",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Not touched: this change only appends the projector's output for issues #209 and #210 to the journal and register, and changes no rule, control, contract or workflow.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0207",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Not touched: this change only appends the projector's output for issues #209 and #210 to the journal and register, and changes no rule, control, contract or workflow.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0208",
+      "relation": "related",
+      "applies": true,
+      "reason": "The projector warns that F-0210 shares agent-acts-as-person with open F-0208. Kept separate as filed: F-0208 is the push credential and email trust, F-0210 the authorization conflict. F-0208 stays open.",
+      "reuses_correction": false
+    }
+  ],
+  "lessons": [
+    "A form section that the projector reads as a key (Ticket) must hold only the key; explanation goes in a comment, or one prose answer blocks every later capa issue from projection.",
+    "A green Journal check proves the issues are projected, not that the findings are corrected; F-0209 and F-0210 stay open."
+  ],
+  "uncertainty": [
+    "Whether F-0210 should instead update F-0124 or F-0208 (shared fingerprint agent-acts-as-person) is the owner's decision.",
+    "F-0209 is an open high governance finding, so it counts against production readiness until it is fixed; its severity is as filed."
+  ]
+}

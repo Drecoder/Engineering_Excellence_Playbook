@@ -3006,6 +3006,58 @@
         ]
       },
       "ticket": "KAN-169"
+    },
+    {
+      "id": "F-0209",
+      "journal": "## 2026-12-09: A reporting handoff route can merge without Owner action, and its documentation is stale",
+      "category": "governance",
+      "severity": "high",
+      "detected_by": "person",
+      "found": "2026-12-09",
+      "due": "2027-01-08",
+      "status": "open",
+      "refs": {
+        "rule_ids": [
+          "AGENTS.md#Agent Rules"
+        ],
+        "components": [
+          "playbook"
+        ],
+        "fingerprints": [
+          "reporting-auto-merge-bypasses-owner"
+        ]
+      },
+      "issue": "Drecoder/Engineering_Excellence_Playbook#209",
+      "ticket": "KAN-159"
+    },
+    {
+      "id": "F-0210",
+      "journal": "## 2026-12-09: The agent-pr authorship control (F-0096) refuses Drecoder-authored AI-assisted commits that the Owner's standing authorization of 2026-12-09 directs to be used for Research Lab and Specs work",
+      "category": "governance",
+      "severity": "medium",
+      "detected_by": "control",
+      "found": "2026-12-09",
+      "due": "2027-03-09",
+      "status": "open",
+      "refs": {
+        "rule_ids": [
+          "AGENTS.md#Agent Rules",
+          "AGENTS.md#Security Rules"
+        ],
+        "components": [
+          "sovereign-vpc-gcp",
+          "factory-orchestrator"
+        ],
+        "fingerprints": [
+          "agent-acts-as-person",
+          "standing-authorization-conflicts-with-agent-authorship-control"
+        ],
+        "recurs": [
+          "F-0096"
+        ]
+      },
+      "issue": "Drecoder/Engineering_Excellence_Playbook#210",
+      "ticket": "KAN-159"
     }
   ],
   "controls": [
