@@ -1,0 +1,213 @@
+{
+  "schema_version": "kappa_learning.v1",
+  "agent": "builder",
+  "work": {
+    "ticket": "KAN-169",
+    "repository": "Drecoder/Engineering_Excellence_Playbook",
+    "problem": "KAN-169 slice 3 (owner, option B, 2026-12-14 18:46Z): a design document plus agent_identity.v1 push vectors for authenticated push identity. It covers the independent identity verifier kept separate from the Factory App writer; a pinned, owner-approved registry revision; fail-closed behaviour for unknown identities, signer mismatch, stale registry revisions, expired or reassigned leases and unverifiable provenance. It covers Claude Code, Codex, Copilot and a Factory-controlled writer without assuming any capability is verified today. It reuses the existing reference evaluator, and existing contracts stay unchanged. No runtime enforcement, credentials, infrastructure, workflow permissions or deployment."
+  },
+  "kappa": {
+    "status": "consulted",
+    "register_sha256": "8bbbb8db0d3a45f4c534b80cfe82a6b6c399815a2d6a08eeb92a8d377d7e4772",
+    "journal_sha256": "a6dbc97ffc98e37a386e654f61b499ba51bfd1d87e5bf828f6f64fd000231f6b"
+  },
+  "query": {
+    "component": "playbook",
+    "rule_ids": [
+      "AGENTS.md#Agent Rules",
+      "AGENTS.md#Security Rules",
+      "AGENTS.md#Reuse Rules"
+    ],
+    "fingerprints": [
+      "agent-acts-as-person"
+    ]
+  },
+  "result": "matches",
+  "classification": "related",
+  "findings": [
+    {
+      "id": "F-0014",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "The journal's append-only check; this slice adds no journal entry, so it is unaffected.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0019",
+      "relation": "related",
+      "applies": true,
+      "reason": "Control attribution is a recorded claim, not verified evidence. The same principle shapes this contract: a provider or agent declaration stays a claim, and only independently verified evidence makes an action verified.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0022",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "The board ticket format; this change adds no ticket contract. KAN-169 exists in Jira before this commit.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0025",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Branch protection incident journaling; unchanged by this change.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0029",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "builder.spec.v1 and the price table; untouched.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0030",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "CAPA field checks for the journal; this slice adds no journal entry.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0035",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Playbook pin bumps in consumers; per the owner (18:41Z) the registry is not vendored, and the design pins an EEP commit in the verifier instead. Nothing reads the registry yet.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0037",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "The sync action's source naming; action.yml is untouched.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0046",
+      "relation": "related",
+      "applies": true,
+      "reason": "Fixed PR authorship only. The design keeps PR opening with the existing Factory App and adds no new route; it does not reopen F-0046.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0047",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "dependency_patch autonomy; untouched.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0060",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Governance baseline dry run; untouched.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0096",
+      "relation": "related",
+      "applies": true,
+      "reason": "Its correction trusts a self-set commit email. The design's verifier never reads the email or the agent's declarations, and the push vectors assert that changing either never changes an outcome.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0099",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Tickets for fixed findings; this slice cites KAN-169, which exists, and adds no finding.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0124",
+      "relation": "related",
+      "applies": true,
+      "reason": "Agent PRs opened under the owner's account (agent-acts-as-person). The push vectors show today's owner-credential pushes stay unverified for Claude Code and Codex, and a registered agent pushing through an unregistered writer is refused.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0129",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Skill copies drifting; no skill is changed.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0143",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Metric index; no metric is added.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0152",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Acceptance tests without a ticket; the new push-vector test maps to KAN-169 slice 3 and to the vectors and design in this PR.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0184",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Store restore tests; the contract defines no store.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0186",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Shared Intelligence copies; unchanged.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0202",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "GOV-013 AWS statements; untouched.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0203",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "AWS budget alarm; untouched.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0205",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Comprehension evaluation budget; untouched.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0206",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Product-owner intelligence record; untouched.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0207",
+      "relation": "related",
+      "applies": true,
+      "reason": "Its preventive action is applied: KAN-169 exists in Jira and the owner confirmed this slice (option B, 18:46Z) before this record.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0208",
+      "relation": "related",
+      "applies": true,
+      "reason": "This slice is part of F-0208's correction: it designs the push identity (independent verifier, separate Factory App writer, pinned registry revision, fail closed) and adds vectors for it. No enforcement, credentials or workflow changes, so F-0208 stays open.",
+      "reuses_correction": false
+    }
+  ],
+  "lessons": [
+    "Verification and execution stay apart: the verifier decides from evidence and holds no write credential, and the writer acts only on a verified decision it cannot produce itself.",
+    "A shared writer identity (one Factory App for every agent) cannot attribute an action to an agent by itself; attribution needs evidence unique to the agent, so a push signed only by the shared App stays unverified."
+  ],
+  "uncertainty": [
+    "Whether each agent's provider can present a platform-authenticated execution identity to the verifier is not established; the target registry in the vectors is illustrative, not evidence.",
+    "The reference evaluator does not compare the execution session with the lease's session; competing-session exclusion is left to KAN-56 and listed as an open decision.",
+    "The registry revision check is specified as a precondition before evaluate(); which existing pin carries the approved revision is the owner's decision."
+  ]
+}
