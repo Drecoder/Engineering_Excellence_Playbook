@@ -185,6 +185,18 @@
       "kind": "repository",
       "name": "factory-sandbox (the G1 dry-run target)",
       "depends_on": []
+    },
+    {
+      "id": "stakeholder-relay",
+      "kind": "repository",
+      "name": "stakeholder-relay (OSS Lab metadata acquisition)",
+      "depends_on": []
+    },
+    {
+      "id": "oss-lab",
+      "kind": "repository",
+      "name": "oss-research-lab (the OSS Research Lab)",
+      "depends_on": []
     }
   ],
   "findings": [
