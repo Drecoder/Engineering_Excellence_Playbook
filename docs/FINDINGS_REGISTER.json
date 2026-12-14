@@ -3096,6 +3096,30 @@
         ]
       },
       "issue": "Drecoder/Engineering_Excellence_Playbook#219"
+    },
+    {
+      "id": "F-0222",
+      "journal": "## 2026-12-14: OSS Lab discovery has no written search and funnel method: agents screened about 2% of the eligible inventory, mostly in label queues already crowded with competitors, used a filter that the standard does not contain, and kept no per-issue rejection reasons",
+      "category": "quality",
+      "severity": "medium",
+      "detected_by": "person",
+      "found": "2026-12-14",
+      "due": "2027-03-14",
+      "status": "open",
+      "refs": {
+        "rule_ids": [
+          "06_AgentZone/skills/oss-contribution-discovery/SKILL.md#OSS Contribution Discovery"
+        ],
+        "components": [
+          "oss-lab",
+          "stakeholder-relay"
+        ],
+        "fingerprints": [
+          "discovery-coverage-unmeasured",
+          "screening-criterion-drift"
+        ]
+      },
+      "issue": "Drecoder/Engineering_Excellence_Playbook#222"
     }
   ],
   "controls": [
