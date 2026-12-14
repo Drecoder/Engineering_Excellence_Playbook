@@ -3149,3 +3149,55 @@ Status: open.
   - Related but different: F-0095 (a stopped download) and F-0186 (GitHub as the only authoritative
     copy)
 - **Status:** open.
+
+## 2026-12-14: OSS Lab discovery has no written search and funnel method: agents screened about 2% of the eligible inventory, mostly in label queues already crowded with competitors, used a filter that the standard does not contain, and kept no per-issue rejection reasons
+
+- **Rule:** The governing playbook rule is the OSS Contribution Discovery skill; the factory
+  standard it applies is software-factory-specs
+  sub-factories/oss-lab/wip-control-procedure.md#Readiness. Readiness requires 10 qualified
+  stakeholder engagement opportunities a day, judged by the existing screening standard: verified
+  upstream issue and contribution policy, ownership and competing-PR checks, observed defect,
+  Fowler, Principal and Interest, MoSCoW, RICE. A shortage is reported with its cause, and the
+  standard is never lowered.
+- **Problem:** December 14 ended at 0 of 10. The Owner asked for a process assessment, and it found
+  four gaps:
+  1. **Coverage.** 317 unique issues were screened. That is 1.7% of the 18,652 open issues on the 18
+  GitHub-tracked stakeholders, and about 2.2% of the roughly 14,400 that are contribution-eligible.
+  2. **Search strategy.** Most screens drew on `help wanted` and `good first issue` queues. Those
+  queues are where competing PRs and claims pile up. In the agent's label-queue round, 14 of 15
+  issues were rejected for a competing PR or claim, and none qualified. A recency-first search for
+  triaged bugs opened since 2026-11-30, with no linked PR, turned up 4 unclaimed issues with no PR
+  out of 9 checked. 3. **Criterion drift.** The agent rejected 66 of 134 triaged issues (49%) as
+  "NO-MAINTAINER-INVITE". A maintainer invitation is a FastAPI-specific policy, not part of the
+  global standard. When 8 of those 66 were re-screened under the written standard, 1 became an
+  outreach candidate, so the outcome was mostly right but for the wrong reason. 4. **No dedupe
+  trail.** The Dec 14 ledger records 285 keys, but per-key rejection reasons exist for only 9 of the
+  151 deeper screens. In one session 3 of 35 issues were screened a second time.
+- **Detection:** The Owner noticed (2026-12-14T20:34Z) that the target kept being missed and asked
+  for a funnel and a 5W1H analysis. The figures come from
+  `daily-scrum/oss-sub-factory/codex/2026-12-14/stakeholder-outreach-shortlist.md`,
+  `claude/2026-12-14/unscreened-134-triage.tsv`, and GitHub search counts taken 2026-12-14 ~20:35Z.
+- **Root cause (DRAFT):** This is a hypothesis. The standard defines what counts as qualified but
+  not how to search: no inventory sampling, no recency strategy, no coverage measure, and no ledger
+  format. Each session improvises queries under a 60 per hour unauthenticated API budget, and the
+  Relay snapshot, which would cover the bulk inventory, could not be read (F-0219).
+- **Correction:** 1. Re-screen the 66 NO-MAINTAINER-INVITE issues under the written standard. The
+  corrected criterion counts as materially new evidence for this. 2. Record a rejection reason for
+  every screened key in the daily ledger.
+- **Preventive action (DRAFT):** Draft for the Owner: add a short discovery-method paragraph to
+  wip-control-procedure.md through a reviewed PR. It would cover:
+  - recency-first triaged-bug and docs queries for each stakeholder, ahead of label queues
+  - a coverage figure in each shortage report (screened ÷ eligible open issues)
+  - one rejection-reason code per key in the ledger, checked before any screen
+  - stakeholder-specific gates applied per stakeholder, never globally
+  Acceptance: a shortage report shows the funnel and its coverage, and no ledger key is screened
+  twice without new evidence.
+- **Verification:** To close: two consecutive reporting days with funnel and coverage in the
+  shortlist, zero duplicate screens in the ledger, and a stakeholder-specific gate applied only to
+  its own stakeholder.
+- **Evidence:**
+  [Drecoder/Engineering_Excellence_Playbook#222](https://github.com/Drecoder/Engineering_Excellence_Playbook/issues/222)
+  (the finding); - Assessment of the Dec 14 discovery process (Claude Doc, linked in the OSS Lab
+  thread)
+  - Related: F-0219 (the Relay snapshot cannot be read, which limits acquisition)
+- **Status:** open.
