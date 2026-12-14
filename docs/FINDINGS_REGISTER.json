@@ -3116,7 +3116,8 @@
           "screening-criterion-drift"
         ]
       },
-      "issue": "Drecoder/Engineering_Excellence_Playbook#222"
+      "issue": "Drecoder/Engineering_Excellence_Playbook#222",
+      "ticket": "KAN-171"
     }
   ],
   "controls": [
