@@ -1,0 +1,65 @@
+{
+  "description": "PR review feedback reconciliation vectors (KAN-170; rule in 06_AgentZone/skills/pr-hygiene/SKILL.md, Reconcile review feedback). Run by tests/contracts/test_review_reconciliation.py against tests/contracts/review_reconciliation_reference.py. The today_* cases are EEP #217 and stakeholder-relay #14 as recorded on 2026-12-14; tickets map a ticket key to the finding keys its record cites.",
+  "head": "1111111111111111111111111111111111111111",
+  "marker_prefix": "<!-- review-reconciliation:",
+  "classification": [
+    {
+      "id": "c1-mixed-sources",
+      "items": [
+        {"kind": "review", "id": "9001", "author": "owner", "created_at": "2026-12-14T19:00:00Z", "head": "1111111111111111111111111111111111111111", "state": "CHANGES_REQUESTED", "actionable": false, "body": "Please split the module."},
+        {"kind": "inline", "id": "9002", "author": "owner", "created_at": "2026-12-14T19:01:00Z", "head": "1111111111111111111111111111111111111111", "resolved": false, "actionable": false, "body": "Missing timeout."},
+        {"kind": "comment", "id": "9003", "author": "owner", "created_at": "2026-12-14T19:02:00Z", "head": "1111111111111111111111111111111111111111", "actionable": true, "body": "Also record the run id."},
+        {"kind": "comment", "id": "9004", "author": "owner", "created_at": "2026-12-14T19:03:00Z", "head": "1111111111111111111111111111111111111111", "actionable": false, "body": "Thanks, looks good."},
+        {"kind": "comment", "id": "9005", "author": "agent", "created_at": "2026-12-14T19:04:00Z", "head": "1111111111111111111111111111111111111111", "actionable": true, "body": "Acknowledged.\n<!-- review-reconciliation: w1 -->"},
+        {"kind": "inline", "id": "9006", "author": "owner", "created_at": "2026-12-14T19:05:00Z", "head": "1111111111111111111111111111111111111111", "resolved": true, "actionable": false, "body": "Resolved nit."}
+      ],
+      "expected": ["o/r#1:review:9001", "o/r#1:inline:9002", "o/r#1:comment:9003"]
+    },
+    {
+      "id": "c2-post-merge-comment-is-still-a-finding",
+      "items": [
+        {"kind": "comment", "id": "9101", "author": "owner", "created_at": "2026-12-15T10:00:00Z", "head": "1111111111111111111111111111111111111111", "actionable": true, "merged": true, "body": "After merge: the README link is wrong."}
+      ],
+      "expected": ["o/r#1:comment:9101"]
+    }
+  ],
+  "tickets": {
+    "KAN-1": ["o/r#1:comment:9003"],
+    "KAN-169": ["EEP#217:review:6338165728:R1", "EEP#217:review:6338165728:R2", "EEP#217:review:6338165728:R3", "EEP#217:review:6338165728:R4"],
+    "KAN-156": []
+  },
+  "rows": [
+    {"id": "r1-addressed-exact-head", "row": {"key": "o/r#1:inline:9002", "disposition": "addressed", "evidence": {"commit": "1111111111111111111111111111111111111111", "ci_head": "1111111111111111111111111111111111111111", "ci_conclusion": "success", "ci_run": "https://ci/1"}, "ack_text": "Addressed in 1111111 (CI run 1)."}, "errors": []},
+    {"id": "r2-addressed-ci-on-other-head", "row": {"key": "o/r#1:inline:9002", "disposition": "addressed", "evidence": {"commit": "1111111111111111111111111111111111111111", "ci_head": "2222222222222222222222222222222222222222", "ci_conclusion": "success", "ci_run": "https://ci/1"}}, "errors": ["addressed_without_exact_head_ci"]},
+    {"id": "r3-deferred-recorded", "row": {"key": "o/r#1:comment:9003", "disposition": "deferred", "evidence": {"ticket": "KAN-1", "rationale": "Separate scope."}, "ack_text": "Deferred to KAN-1."}, "errors": []},
+    {"id": "r4-deferred-ticket-does-not-record-it", "row": {"key": "o/r#1:review:9001", "disposition": "deferred", "evidence": {"ticket": "KAN-1", "rationale": "Separate scope."}}, "errors": ["deferral_not_recorded"]},
+    {"id": "r5-deferred-unknown-ticket", "row": {"key": "o/r#1:review:9001", "disposition": "deferred", "evidence": {"ticket": "KAN-999", "rationale": "Later."}}, "errors": ["deferral_ticket_unknown"]},
+    {"id": "r6-rejected-without-justification", "row": {"key": "o/r#1:review:9001", "disposition": "rejected", "evidence": {}}, "errors": ["rejection_without_justification"]},
+    {"id": "r7-rejected-with-justification", "row": {"key": "o/r#1:review:9001", "disposition": "rejected", "evidence": {"justification": "The split would duplicate the lease contract."}, "ack_text": "Rejected, awaiting Owner review: the split would duplicate the lease contract."}, "errors": []},
+    {"id": "r8-owner-decision-routed", "row": {"key": "o/r#1:review:9001", "disposition": "owner_decision", "evidence": {"owner_queue_ref": "KAN-1#comment-1"}}, "errors": []},
+    {"id": "r9-owner-decision-unrouted", "row": {"key": "o/r#1:review:9001", "disposition": "owner_decision", "evidence": {}}, "errors": ["owner_queue_missing"]},
+    {"id": "r10-blocked-incomplete", "row": {"key": "o/r#1:review:9001", "disposition": "blocked", "evidence": {"blocker": "No App route."}}, "errors": ["blocked_incomplete"]},
+    {"id": "r11-unknown-disposition", "row": {"key": "o/r#1:review:9001", "disposition": "adopted", "evidence": {}}, "errors": ["unknown_disposition"]},
+    {"id": "r12-ack-overstates-deferral", "row": {"key": "o/r#1:comment:9003", "disposition": "deferred", "evidence": {"ticket": "KAN-1", "rationale": "Separate scope."}, "ack_text": "Implemented in the next PR."}, "errors": ["ack_overstates"]},
+    {"id": "today-217-r1-as-posted", "row": {"key": "EEP#217:review:6338165728:R1", "disposition": "deferred", "evidence": {"ticket": "KAN-169", "rationale": "Owner decision 10542; lands in KAN-56 PR B."}, "ack_text": "Adopted as an owner decision. Implemented in KAN-56 PR B."}, "errors": ["ack_overstates"]},
+    {"id": "today-217-r1-corrected", "row": {"key": "EEP#217:review:6338165728:R1", "disposition": "deferred", "evidence": {"ticket": "KAN-169", "rationale": "Owner decision 10542; lands in KAN-56 PR B."}, "ack_text": "Deferred to KAN-56 PR B (factory-orchestrator #35, open, not accepted)."}, "errors": []},
+    {"id": "today-217-r3-as-posted", "row": {"key": "EEP#217:review:6338165728:R3", "disposition": "deferred", "evidence": {"ticket": "KAN-169", "rationale": "Deferred to the KAN-56 live-token slice, after KAN-69."}, "ack_text": "Adopted. It's deferred to the live-token slice of KAN-56, after KAN-69."}, "errors": []},
+    {"id": "today-relay14-f2-as-posted", "row": {"key": "Relay#14:external:owner-review-f2", "disposition": "deferred", "evidence": {"ticket": "KAN-169", "rationale": "Deferred to KAN-169 and KAN-56."}, "ack_text": "Deferred to KAN-169 and KAN-56."}, "errors": ["deferral_not_recorded"]},
+    {"id": "today-relay14-f2-before-kan156-records-it", "row": {"key": "Relay#14:external:owner-review-f2", "disposition": "deferred", "evidence": {"ticket": "KAN-156", "rationale": "KAN-156 is accountable; KAN-169 and KAN-56 are dependencies."}}, "errors": ["deferral_not_recorded"]}
+  ],
+  "readiness": [
+    {"id": "d1-all-dispositioned-and-acknowledged", "findings": ["o/r#1:inline:9002", "o/r#1:comment:9003"], "ledger": ["r1-addressed-exact-head", "r3-deferred-recorded"], "acked": ["o/r#1:inline:9002", "o/r#1:comment:9003"], "latest_watermark": "w2", "reconciled_watermark": "w2", "expected": ["ready", []]},
+    {"id": "d2-undispositioned-finding", "findings": ["o/r#1:inline:9002", "o/r#1:comment:9003"], "ledger": ["r1-addressed-exact-head"], "acked": ["o/r#1:inline:9002"], "latest_watermark": "w2", "reconciled_watermark": "w2", "expected": ["blocked", ["undispositioned:o/r#1:comment:9003"]]},
+    {"id": "d3-new-feedback-after-reconciliation", "findings": ["o/r#1:inline:9002"], "ledger": ["r1-addressed-exact-head"], "acked": ["o/r#1:inline:9002"], "latest_watermark": "w3", "reconciled_watermark": "w2", "expected": ["blocked", ["new_feedback"]]},
+    {"id": "d4-ack-pending", "findings": ["o/r#1:comment:9003"], "ledger": ["r3-deferred-recorded"], "acked": [], "latest_watermark": "w2", "reconciled_watermark": "w2", "expected": ["blocked", ["ack_pending:o/r#1:comment:9003"]]},
+    {"id": "d5-owner-decision-holds-readiness", "findings": ["o/r#1:review:9001"], "ledger": ["r8-owner-decision-routed"], "acked": ["o/r#1:review:9001"], "latest_watermark": "w2", "reconciled_watermark": "w2", "expected": ["blocked", ["awaiting:o/r#1:review:9001"]]},
+    {"id": "d6-invalid-row", "findings": ["o/r#1:review:9001"], "ledger": ["r4-deferred-ticket-does-not-record-it"], "acked": ["o/r#1:review:9001"], "latest_watermark": "w2", "reconciled_watermark": "w2", "expected": ["blocked", ["invalid:o/r#1:review:9001:deferral_not_recorded"]]},
+    {"id": "d7-addressed-on-superseded-head", "findings": ["o/r#1:inline:9002"], "ledger": ["r1-addressed-exact-head"], "acked": ["o/r#1:inline:9002"], "latest_watermark": "w2", "reconciled_watermark": "w2", "head": "3333333333333333333333333333333333333333", "expected": ["blocked", ["stale_head:o/r#1:inline:9002"]]}
+  ],
+  "publication": [
+    {"id": "p1-first-post", "keys": ["o/r#1:comment:9003"], "watermark": "w2", "writer_authorized": true, "comments": [], "expected": ["post", "<!-- review-reconciliation: w2 o/r#1:comment:9003 -->"]},
+    {"id": "p2-lost-response-reuses-existing", "keys": ["o/r#1:comment:9003"], "watermark": "w2", "writer_authorized": true, "comments": [{"id": "77", "body": "Deferred to KAN-1.\n<!-- review-reconciliation: w2 o/r#1:comment:9003 -->"}], "expected": ["reuse", "77"]},
+    {"id": "p3-unauthorized-writer-stays-pending", "keys": ["o/r#1:comment:9003"], "watermark": "w2", "writer_authorized": false, "comments": [], "expected": ["pending", "writer_unauthorized"]},
+    {"id": "p4-new-watermark-posts-again", "keys": ["o/r#1:comment:9003", "o/r#1:comment:9101"], "watermark": "w3", "writer_authorized": true, "comments": [{"id": "77", "body": "<!-- review-reconciliation: w2 o/r#1:comment:9003 -->"}], "expected": ["post", "<!-- review-reconciliation: w3 o/r#1:comment:9003 o/r#1:comment:9101 -->"]}
+  ]
+}
