@@ -1,0 +1,255 @@
+{
+  "schema_version": "kappa_learning.v1",
+  "agent": "builder",
+  "work": {
+    "ticket": "KAN-94",
+    "repository": "Drecoder/Engineering_Excellence_Playbook",
+    "problem": "Owner direction 2026-12-14 20:17Z: project CAPA #219 (F-0219) into the journal under KAN-94. #219 was filed at 19:48Z, after #218 restored projection, so main's Journal check failed again at 6ac2c71 on 'unprojected capa issue(s): F-0219'. This change commits the projector's unedited output for #219. Issue #219 is not modified, and F-0219 stays open until its corrective action is independently verified."
+  },
+  "kappa": {
+    "status": "consulted",
+    "register_sha256": "0e3b0ef2d06b92937f3d990478d8419472c57622f7b9f8463dddd62745d7c813",
+    "journal_sha256": "28ab223558b50565a34bab8de36e46b50068486e810a45d9c5a91b9d7f98fe3f"
+  },
+  "query": {
+    "component": "playbook",
+    "rule_ids": [
+      "AGENTS.md#Observability Rules",
+      "AGENTS.md#Agent Rules"
+    ],
+    "fingerprints": [
+      "artifact-retrieval-blocked-by-egress-allowlist"
+    ]
+  },
+  "result": "matches",
+  "classification": "related",
+  "findings": [
+    {
+      "id": "F-0014",
+      "relation": "related",
+      "applies": true,
+      "reason": "The projector appends one entry and one row and rewrites none; the append-only check covers this change unchanged.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0017",
+      "relation": "related",
+      "applies": true,
+      "reason": "Severity and due date come from the issue as filed and the rubric the projector applies (F-0219 medium, found 2026-12-14, due 2027-03-14); both stay the owner's to change.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0019",
+      "relation": "related",
+      "applies": false,
+      "reason": "F-0219 is detected_by control as filed (the session egress proxy refused the blob hosts); the attribution is the issue author's, not verified here.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0022",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Not touched: this change only appends the projector's output for issue #219 to the journal and register, and changes no rule, control, contract or workflow.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0029",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Not touched: this change only appends the projector's output for issue #219 to the journal and register, and changes no rule, control, contract or workflow.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0030",
+      "relation": "related",
+      "applies": false,
+      "reason": "The register check (register.py) is run on the result; no change to which journal fields are checked.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0035",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Not touched: this change only appends the projector's output for issue #219 to the journal and register, and changes no rule, control, contract or workflow.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0037",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Not touched: this change only appends the projector's output for issue #219 to the journal and register, and changes no rule, control, contract or workflow.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0046",
+      "relation": "related",
+      "applies": false,
+      "reason": "Fixed, and nothing about PR authoring changes here.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0047",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Not touched: this change only appends the projector's output for issue #219 to the journal and register, and changes no rule, control, contract or workflow.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0060",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Not touched: this change only appends the projector's output for issue #219 to the journal and register, and changes no rule, control, contract or workflow.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0087",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Not touched: this change only appends the projector's output for issue #219 to the journal and register, and changes no rule, control, contract or workflow.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0089",
+      "relation": "related",
+      "applies": true,
+      "reason": "No hand projection: the row and the entry are the unedited output of capa_project.py run on the capa issues as filed; issue #219 is not edited.",
+      "reuses_correction": true,
+      "revalidation": "Ran capa_project.py on the live capa issues on 2026-12-14 against main 6ac2c71 and committed its output byte for byte; --check then reports every capa issue projected."
+    },
+    {
+      "id": "F-0096",
+      "relation": "related",
+      "applies": false,
+      "reason": "Not changed: F-0219 is about artifact retrieval through the session egress allowlist, not PR authorship.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0098",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Not touched: this change only appends the projector's output for issue #219 to the journal and register, and changes no rule, control, contract or workflow.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0099",
+      "relation": "related",
+      "applies": true,
+      "reason": "Issue #219's Ticket section is empty, so the projector links nothing and warns that intake is incomplete until the issue names a ticket. The issue is not edited here (owner direction 20:17Z); the row stays unlinked as filed.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0100",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Not touched: this change only appends the projector's output for issue #219 to the journal and register, and changes no rule, control, contract or workflow.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0112",
+      "relation": "related",
+      "applies": true,
+      "reason": "This restores the projector check F-0112 added: #219 was filed after #218 merged and is the only issue --check now refuses, so main's Journal check went red again at 6ac2c71.",
+      "reuses_correction": true,
+      "revalidation": "Read the failing Journal run 49381207653 on main 6ac2c71: its only error is 'unprojected capa issue(s): F-0219'. journal.yml still runs --check in fail mode on pushes and the daily run; --check passes on this result locally."
+    },
+    {
+      "id": "F-0124",
+      "relation": "related",
+      "applies": false,
+      "reason": "Not changed: F-0124 is agent push identity, F-0219 artifact retrieval; no shared fingerprint.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0129",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Not touched: this change only appends the projector's output for issue #219 to the journal and register, and changes no rule, control, contract or workflow.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0143",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Not touched: this change only appends the projector's output for issue #219 to the journal and register, and changes no rule, control, contract or workflow.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0152",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Not touched: this change only appends the projector's output for issue #219 to the journal and register, and changes no rule, control, contract or workflow.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0184",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Not touched: this change only appends the projector's output for issue #219 to the journal and register, and changes no rule, control, contract or workflow.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0186",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Not touched: this change only appends the projector's output for issue #219 to the journal and register, and changes no rule, control, contract or workflow.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0202",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Not touched: this change only appends the projector's output for issue #219 to the journal and register, and changes no rule, control, contract or workflow.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0203",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Not touched: this change only appends the projector's output for issue #219 to the journal and register, and changes no rule, control, contract or workflow.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0205",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Not touched: this change only appends the projector's output for issue #219 to the journal and register, and changes no rule, control, contract or workflow.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0206",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Not touched: this change only appends the projector's output for issue #219 to the journal and register, and changes no rule, control, contract or workflow.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0207",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Not touched: this change only appends the projector's output for issue #219 to the journal and register, and changes no rule, control, contract or workflow.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0208",
+      "relation": "related",
+      "applies": false,
+      "reason": "Not changed: F-0208 stays open; F-0219 shares no fingerprint with it.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0209",
+      "relation": "related",
+      "applies": false,
+      "reason": "Open, unchanged: projected in #218; its correction (the reporting route's auto-merge call) is separate work.",
+      "reuses_correction": false
+    }
+  ],
+  "lessons": [
+    "A projection restores the Journal check only until the next capa issue is filed; a new issue turns main red again until it is projected, so projection is routine intake work, not a one-time fix.",
+    "A green Journal check proves the issue is projected, not that the finding is corrected; F-0219 stays open."
+  ],
+  "uncertainty": [
+    "Issue #219 names no ticket, so F-0219's intake stays incomplete until the owner adds one; the owner said not to modify #219 in this change.",
+    "F-0219's root cause is filed as a hypothesis (per-run Azure Blob artifact hosts outside the allowlist); it is recorded as filed, not verified here."
+  ]
+}
