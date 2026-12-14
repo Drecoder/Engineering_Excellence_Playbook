@@ -1,0 +1,72 @@
+{
+  "description": "The owner-approved agent identity registry (KAN-169; agent_identity.v1, one agent document per entry). Registration says who an agent is and grants no authority: write authority comes only from the orchestrator's lease state, recorded in an action's authorization layer, and only after verification. Capabilities are set only from evidence read in the Factory's own repositories; anything not observed there is 'unknown', and unknown never authorizes. Claude Code (2026-11-09 to 2026-12-14, Genesis, specs, aws-builder-agent, factory-orchestrator): every push arrived as the owner; every commit carried one product-wide ed25519 signer, verified by GitHub against the account 'claude'. Codex: commits unsigned, author email mapped to an unrelated GitHub account; no independent push identity established. GitHub Copilot: own identity, signing and session logs are documented by GitHub but not yet observed in a Factory repository. Changes need the owner's review; nothing reads this file yet.",
+  "agents": [
+    {
+      "schema_version": "agent_identity.v1",
+      "kind": "agent",
+      "agent_id": "claude-code",
+      "provider": "anthropic",
+      "product": "Claude Code cloud sessions",
+      "class": "external",
+      "status": "active",
+      "approved_by": "Drecoder",
+      "approved_at": "2026-12-14T18:30:29Z",
+      "capabilities": {
+        "own_push_identity": "unsupported",
+        "commit_signing": "supported",
+        "signer_unique_to_agent": "unsupported",
+        "verifiable_session_link": "unknown",
+        "short_lived_credentials": "unknown"
+      },
+      "signers": [
+        {
+          "type": "ssh",
+          "fingerprint": "SHA256:32dP45eSMmVSt/G/CGvcxl/P+MO3Nwj9xeTh/GSA2wc",
+          "github_account": "claude",
+          "scope": "product"
+        }
+      ],
+      "push_principals": []
+    },
+    {
+      "schema_version": "agent_identity.v1",
+      "kind": "agent",
+      "agent_id": "codex-cloud",
+      "provider": "openai",
+      "product": "Codex cloud",
+      "class": "external",
+      "status": "active",
+      "approved_by": "Drecoder",
+      "approved_at": "2026-12-14T18:30:29Z",
+      "capabilities": {
+        "own_push_identity": "unknown",
+        "commit_signing": "unknown",
+        "signer_unique_to_agent": "unknown",
+        "verifiable_session_link": "unknown",
+        "short_lived_credentials": "unknown"
+      },
+      "signers": [],
+      "push_principals": []
+    },
+    {
+      "schema_version": "agent_identity.v1",
+      "kind": "agent",
+      "agent_id": "copilot-coding-agent",
+      "provider": "github",
+      "product": "GitHub Copilot coding agent",
+      "class": "external",
+      "status": "active",
+      "approved_by": "Drecoder",
+      "approved_at": "2026-12-14T18:30:29Z",
+      "capabilities": {
+        "own_push_identity": "unknown",
+        "commit_signing": "unknown",
+        "signer_unique_to_agent": "unknown",
+        "verifiable_session_link": "unknown",
+        "short_lived_credentials": "unknown"
+      },
+      "signers": [],
+      "push_principals": []
+    }
+  ]
+}

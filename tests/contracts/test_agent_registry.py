@@ -79,8 +79,10 @@ class RegistrationGrantsNoAuthority(unittest.TestCase):
             entry[field] = "x"
             self.assertTrue(list(V.iter_errors(entry)), field)
 
-    def test_no_registered_agent_is_verified_on_registration_alone(self):
-        """The most favourable record each entry's own evidence allows, with a current lease."""
+    def test_no_registered_agent_is_verified_on_todays_evidence(self):
+        """The most favourable record each entry's registered evidence allows, even with a current
+        lease, stays unverified. When a capability is shown with evidence and its entry changes in a
+        reviewed PR, this test has to change with it, so the review sees the agent become verifiable."""
         for entry in AGENTS:
             signer = entry["signers"][0] if entry["signers"] else None
             record = {

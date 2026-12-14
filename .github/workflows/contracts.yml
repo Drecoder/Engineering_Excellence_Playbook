@@ -6,6 +6,7 @@ on:
   pull_request:
     paths:
       - "schemas/**"
+      - "registry/**"
       - "docs/FINDINGS_REGISTER.json"
       - ".kappa/**"
       - "tests/contracts/**"
@@ -16,6 +17,7 @@ on:
     branches: [main]
     paths:
       - "schemas/**"
+      - "registry/**"
       - "docs/FINDINGS_REGISTER.json"
       - ".kappa/**"
       - "tests/contracts/**"
