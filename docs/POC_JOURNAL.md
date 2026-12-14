@@ -3107,3 +3107,45 @@ Status: open.
   - Owner standing authorization, 2026-12-09 (session instruction); no credentials, permissions or
     identities were modified
 - **Status:** open.
+
+## 2026-12-14: Cloud agent sessions cannot retrieve Stakeholder Relay snapshot artifacts, because GitHub redirects each artifact download to a per-run Azure Blob host that the session egress allowlist does not cover
+
+- **Rule:** Discovery evidence must come from the verified snapshot and not be reconstructed (OSS
+  Lab onboarding brief: "Never reconstruct missing evidence from assumptions"). Network permissions
+  stay narrow. On 2026-12-14 the Owner said not to authorize a wildcard such as
+  `*.blob.core.windows.net` to avoid repeated prompts.
+- **Problem:** The Owner-dispatched Relay run 49374203327 (workflow_dispatch on main 8c9da15)
+  succeeded on all 20 requested repositories and produced artifact 16801416665
+  (`oss-snapshot-49374203327-1`, 4,775,933 bytes, digest
+  sha256:8eeacf9a148ce8f270df66fed4cacb79fb1f601b926097f8ecfb6eae92fdeff3). The agent could not
+  download it. `GET repos/Drecoder/stakeholder-relay/actions/artifacts/16801416665/zip` returns
+  GitHub's official 302 to `productionresultssa8.blob.core.windows.net`, and the session proxy
+  refuses that host. The same thing happened earlier the same day: branch run 49365572181 redirected
+  to `productionresultssa6.blob.core.windows.net`. The storage host changes from run to run, so
+  approving one host at a time does not hold, and the Owner ruled out the wildcard. As a result, the
+  snapshot reaches the agent only when the Owner downloads it by hand.
+- **Detection:** A control caught it: the session egress proxy refused both blob hosts (2026-12-14,
+  around 19:40Z). The Owner then denied the per-host environment change and chose a manual download.
+- **Root cause (DRAFT):** This is a hypothesis, not yet established. Relay publishes its output only
+  as an Actions artifact. GitHub serves that artifact from storage hosts it picks per run, and those
+  hosts are outside the stable GitHub API and raw hosts that the session allowlist covers.
+- **Correction:** For now, the Owner downloads the ZIP by hand and puts it in the workspace. The
+  agent then checks the file against the run's artifact digest before using it. No network
+  permissions were added.
+- **Preventive action (DRAFT):** Draft for the Owner. Pick one route through a reviewed change.
+  Option (a): Relay commits or releases the snapshot somewhere the agent can already read, such as a
+  branch or raw.githubusercontent.com, and records the digest. Option (b): the agent's session gets
+  a documented, narrow artifact-retrieval route. Acceptance: a cloud session gets the snapshot for a
+  new run without a manual step and without a wildcard host.
+- **Verification:** Required before this can close: a later Relay run's snapshot is retrieved by an
+  agent session through the chosen route, and its sha256 matches the run's artifact digest. Until
+  then, each run that needs a manual download counts as a recurrence.
+- **Evidence:**
+  [Drecoder/Engineering_Excellence_Playbook#219](https://github.com/Drecoder/Engineering_Excellence_Playbook/issues/219)
+  (the finding); - Run 49374203327:
+  <https://github.com/Drecoder/stakeholder-relay/actions/runs/49374203327>
+  - Run 49365572181 (the earlier sa6 redirect):
+    <https://github.com/Drecoder/stakeholder-relay/actions/runs/49365572181>
+  - Related but different: F-0095 (a stopped download) and F-0186 (GitHub as the only authoritative
+    copy)
+- **Status:** open.

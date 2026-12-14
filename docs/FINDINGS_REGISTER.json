@@ -3058,6 +3058,29 @@
       },
       "issue": "Drecoder/Engineering_Excellence_Playbook#210",
       "ticket": "KAN-159"
+    },
+    {
+      "id": "F-0219",
+      "journal": "## 2026-12-14: Cloud agent sessions cannot retrieve Stakeholder Relay snapshot artifacts, because GitHub redirects each artifact download to a per-run Azure Blob host that the session egress allowlist does not cover",
+      "category": "reliability",
+      "severity": "medium",
+      "detected_by": "control",
+      "found": "2026-12-14",
+      "due": "2027-03-14",
+      "status": "open",
+      "refs": {
+        "rule_ids": [
+          "AGENTS.md#Agent Rules"
+        ],
+        "components": [
+          "stakeholder-relay",
+          "oss-lab"
+        ],
+        "fingerprints": [
+          "artifact-retrieval-blocked-by-egress-allowlist"
+        ]
+      },
+      "issue": "Drecoder/Engineering_Excellence_Playbook#219"
     }
   ],
   "controls": [
