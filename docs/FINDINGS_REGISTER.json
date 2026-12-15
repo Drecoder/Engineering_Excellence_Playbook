@@ -2316,7 +2316,8 @@
           "metric-not-indexed"
         ]
       },
-      "issue": "Drecoder/Engineering_Excellence_Playbook#143"
+      "issue": "Drecoder/Engineering_Excellence_Playbook#143",
+      "ticket": "KAN-119"
     },
     {
       "id": "F-0144",
@@ -2338,7 +2339,8 @@
           "job-without-timeout"
         ]
       },
-      "issue": "Drecoder/Engineering_Excellence_Playbook#144"
+      "issue": "Drecoder/Engineering_Excellence_Playbook#144",
+      "ticket": "KAN-31"
     },
     {
       "id": "F-0145",
@@ -2361,7 +2363,8 @@
           "exception-expired-unwarned"
         ]
       },
-      "issue": "Drecoder/Engineering_Excellence_Playbook#145"
+      "issue": "Drecoder/Engineering_Excellence_Playbook#145",
+      "ticket": "KAN-173"
     },
     {
       "id": "F-0150",
@@ -2554,7 +2557,8 @@
           "agent-pr-guard-refuses-update-branch-merge"
         ]
       },
-      "issue": "Drecoder/Engineering_Excellence_Playbook#175"
+      "issue": "Drecoder/Engineering_Excellence_Playbook#175",
+      "ticket": "KAN-169"
     },
     {
       "id": "F-0176",
@@ -2577,7 +2581,8 @@
           "disk-need-unmeasured"
         ]
       },
-      "issue": "Drecoder/Engineering_Excellence_Playbook#176"
+      "issue": "Drecoder/Engineering_Excellence_Playbook#176",
+      "ticket": "KAN-174"
     },
     {
       "id": "F-0184",
@@ -2605,7 +2610,8 @@
           "behavior-never-verified"
         ]
       },
-      "issue": "Drecoder/Engineering_Excellence_Playbook#184"
+      "issue": "Drecoder/Engineering_Excellence_Playbook#184",
+      "ticket": "KAN-62"
     },
     {
       "id": "F-0185",
@@ -2628,7 +2634,8 @@
           "rule-without-control"
         ]
       },
-      "issue": "Drecoder/Engineering_Excellence_Playbook#185"
+      "issue": "Drecoder/Engineering_Excellence_Playbook#185",
+      "ticket": "KAN-127"
     },
     {
       "id": "F-0186",
@@ -2650,7 +2657,8 @@
           "rule-without-control"
         ]
       },
-      "issue": "Drecoder/Engineering_Excellence_Playbook#186"
+      "issue": "Drecoder/Engineering_Excellence_Playbook#186",
+      "ticket": "KAN-62"
     },
     {
       "id": "F-0187",
@@ -2698,7 +2706,8 @@
           "rerun-not-triggering-scaler"
         ]
       },
-      "issue": "Drecoder/Engineering_Excellence_Playbook#193"
+      "issue": "Drecoder/Engineering_Excellence_Playbook#193",
+      "ticket": "KAN-119"
     },
     {
       "id": "F-0194",
@@ -2722,7 +2731,8 @@
           "critical-cve-in-base-image"
         ]
       },
-      "issue": "Drecoder/Engineering_Excellence_Playbook#194"
+      "issue": "Drecoder/Engineering_Excellence_Playbook#194",
+      "ticket": "KAN-159"
     },
     {
       "id": "F-0195",
@@ -2746,7 +2756,8 @@
           "no-branch-protection"
         ]
       },
-      "issue": "Drecoder/Engineering_Excellence_Playbook#195"
+      "issue": "Drecoder/Engineering_Excellence_Playbook#195",
+      "ticket": "KAN-129"
     },
     {
       "id": "F-0196",
@@ -2770,7 +2781,8 @@
           "no-branch-protection"
         ]
       },
-      "issue": "Drecoder/Engineering_Excellence_Playbook#196"
+      "issue": "Drecoder/Engineering_Excellence_Playbook#196",
+      "ticket": "KAN-129"
     },
     {
       "id": "F-0197",
@@ -2796,7 +2808,8 @@
           "gate-requirement-unmet"
         ]
       },
-      "issue": "Drecoder/Engineering_Excellence_Playbook#197"
+      "issue": "Drecoder/Engineering_Excellence_Playbook#197",
+      "ticket": "KAN-159"
     },
     {
       "id": "F-0198",
@@ -2822,7 +2835,8 @@
           "F-0044"
         ]
       },
-      "issue": "Drecoder/Engineering_Excellence_Playbook#198"
+      "issue": "Drecoder/Engineering_Excellence_Playbook#198",
+      "ticket": "KAN-175"
     },
     {
       "id": "F-0199",
@@ -2845,7 +2859,8 @@
           "exception-expired-unwarned"
         ]
       },
-      "issue": "Drecoder/Engineering_Excellence_Playbook#199"
+      "issue": "Drecoder/Engineering_Excellence_Playbook#199",
+      "ticket": "KAN-176"
     },
     {
       "id": "F-0202",
@@ -2869,7 +2884,8 @@
           "scp-policy-objects-unprotected"
         ]
       },
-      "issue": "Drecoder/Engineering_Excellence_Playbook#202"
+      "issue": "Drecoder/Engineering_Excellence_Playbook#202",
+      "ticket": "KAN-76"
     },
     {
       "id": "F-0203",
@@ -2892,7 +2908,8 @@
           "budget-alarm-unprotected"
         ]
       },
-      "issue": "Drecoder/Engineering_Excellence_Playbook#203"
+      "issue": "Drecoder/Engineering_Excellence_Playbook#203",
+      "ticket": "KAN-76"
     },
     {
       "id": "F-0204",
