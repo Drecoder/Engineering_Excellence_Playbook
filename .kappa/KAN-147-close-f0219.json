@@ -8,7 +8,7 @@
   },
   "kappa": {
     "status": "consulted",
-    "register_sha256": "d520e303b23a7a9f37ebed25d26c754a43cc4973c0817145b4f61bce00f8099d",
+    "register_sha256": "e5f8697456d158682ae8d946470c723c144e0c36f32ab6b97bd73837bddb5781",
     "journal_sha256": "be594be138b7b80eb1dbf85d4b80f4d2df12e17ee57255e00c24072d9219c22e"
   },
   "query": {
@@ -35,7 +35,7 @@
       "id": "F-0222",
       "relation": "related",
       "applies": true,
-      "reason": "F-0222 (OSS Lab discovery method) names F-0219's unreadable Relay snapshot as one contributing cause of the 0/10 shortfall. This change closes F-0219 only; F-0222 stays open, and per owner direction 2026-12-14 20:35Z the discovery investigation continues independently: snapshot retrieval is not a substitute for evaluating the discovery method.",
+      "reason": "F-0222 (OSS Lab discovery method) names F-0219's unreadable Relay snapshot as one contributing cause of the 0/10 shortfall. This change closes F-0219 only; F-0222 stays open under its own ticket KAN-171, and per owner direction 2026-12-14 20:35Z the discovery investigation continues independently: snapshot retrieval is not a substitute for evaluating the discovery method.",
       "reuses_correction": false
     }
   ],
