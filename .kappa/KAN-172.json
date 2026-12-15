@@ -1,0 +1,253 @@
+{
+  "schema_version": "kappa_learning.v1",
+  "agent": "builder",
+  "work": {
+    "ticket": "KAN-172",
+    "repository": "Drecoder/Engineering_Excellence_Playbook",
+    "problem": "17 open findings (F-0143, F-0144, F-0145, F-0175, F-0176, F-0184, F-0185, F-0186, F-0193 to F-0199, F-0202, F-0203) were projected with empty Ticket sections, so the scheduled Journal run has failed daily on them (run 49488929839). Owner decision 2026-12-15: one systemic intake action (KAN-172), each row linked to the ticket that owns its work. The filer added each key to its capa issue's Ticket section. This change commits the projector's unedited output, which fills the 17 ticket fields."
+  },
+  "kappa": {
+    "status": "consulted",
+    "register_sha256": "8d4053a7e0fab0175389057d13bae9bbe909fd066de35ca23f118d6b44062122",
+    "journal_sha256": "be594be138b7b80eb1dbf85d4b80f4d2df12e17ee57255e00c24072d9219c22e"
+  },
+  "query": {
+    "component": "playbook",
+    "rule_ids": [
+      "AGENTS.md#Observability Rules",
+      "AGENTS.md#Work Tracking Rules"
+    ],
+    "fingerprints": [
+      "intake-incomplete"
+    ]
+  },
+  "result": "matches",
+  "classification": "related",
+  "findings": [
+    {
+      "id": "F-0014",
+      "relation": "related",
+      "applies": true,
+      "reason": "The projector rewrites no journal entry; this change adds no entry, and the append-only check covers it unchanged.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0017",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Not touched: this change only fills ticket fields on 17 existing register rows through the projector, and changes no rule, control, contract, workflow or journal entry.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0019",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Not touched: this change only fills ticket fields on 17 existing register rows through the projector, and changes no rule, control, contract, workflow or journal entry.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0022",
+      "relation": "related",
+      "applies": true,
+      "reason": "Ticket keys match the findings_register.v2 ticket pattern; the board ticket's own format is not changed here.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0029",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Not touched: this change only fills ticket fields on 17 existing register rows through the projector, and changes no rule, control, contract, workflow or journal entry.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0030",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Not touched: this change only fills ticket fields on 17 existing register rows through the projector, and changes no rule, control, contract, workflow or journal entry.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0035",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Not touched: this change only fills ticket fields on 17 existing register rows through the projector, and changes no rule, control, contract, workflow or journal entry.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0037",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Not touched: this change only fills ticket fields on 17 existing register rows through the projector, and changes no rule, control, contract, workflow or journal entry.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0046",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Not touched: this change only fills ticket fields on 17 existing register rows through the projector, and changes no rule, control, contract, workflow or journal entry.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0047",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Not touched: this change only fills ticket fields on 17 existing register rows through the projector, and changes no rule, control, contract, workflow or journal entry.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0060",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Not touched: this change only fills ticket fields on 17 existing register rows through the projector, and changes no rule, control, contract, workflow or journal entry.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0087",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Not touched: this change only fills ticket fields on 17 existing register rows through the projector, and changes no rule, control, contract, workflow or journal entry.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0089",
+      "relation": "related",
+      "applies": true,
+      "reason": "Hand projection cut text before; here only the projector's own output is committed, adding a ticket field to existing rows.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0096",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Not touched: this change only fills ticket fields on 17 existing register rows through the projector, and changes no rule, control, contract, workflow or journal entry.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0098",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Not touched: this change only fills ticket fields on 17 existing register rows through the projector, and changes no rule, control, contract, workflow or journal entry.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0099",
+      "relation": "related",
+      "applies": true,
+      "reason": "F-0099 is the earlier intake gap (findings with no ticket); its correction, the ticket-at-intake check (2102e11), is what reports these 17 rows. Re-checked on main 03af0fd: register.py lists 17 unlinked; this change links them through the same route, without changing the control.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0100",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Not touched: this change only fills ticket fields on 17 existing register rows through the projector, and changes no rule, control, contract, workflow or journal entry.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0112",
+      "relation": "related",
+      "applies": true,
+      "reason": "The projector is run unedited and its --check is run before and after; no row is hand-written.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0124",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Not touched: this change only fills ticket fields on 17 existing register rows through the projector, and changes no rule, control, contract, workflow or journal entry.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0129",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Not touched: this change only fills ticket fields on 17 existing register rows through the projector, and changes no rule, control, contract, workflow or journal entry.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0143",
+      "relation": "related",
+      "applies": true,
+      "reason": "F-0143 is one of the 17 unlinked rows; this change fills its ticket field from its capa issue's Ticket section (owner decision 2026-12-15, KAN-172). Its correction is not touched and it stays open.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0152",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Not touched: this change only fills ticket fields on 17 existing register rows through the projector, and changes no rule, control, contract, workflow or journal entry.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0184",
+      "relation": "related",
+      "applies": true,
+      "reason": "F-0184 is one of the 17 unlinked rows; this change fills its ticket field from its capa issue's Ticket section (owner decision 2026-12-15, KAN-172). Its correction is not touched and it stays open.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0186",
+      "relation": "related",
+      "applies": true,
+      "reason": "F-0186 is one of the 17 unlinked rows; this change fills its ticket field from its capa issue's Ticket section (owner decision 2026-12-15, KAN-172). Its correction is not touched and it stays open.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0202",
+      "relation": "related",
+      "applies": true,
+      "reason": "F-0202 is one of the 17 unlinked rows; this change fills its ticket field from its capa issue's Ticket section (owner decision 2026-12-15, KAN-172). Its correction is not touched and it stays open.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0203",
+      "relation": "related",
+      "applies": true,
+      "reason": "F-0203 is one of the 17 unlinked rows; this change fills its ticket field from its capa issue's Ticket section (owner decision 2026-12-15, KAN-172). Its correction is not touched and it stays open.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0205",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Not touched: this change only fills ticket fields on 17 existing register rows through the projector, and changes no rule, control, contract, workflow or journal entry.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0206",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Not touched: this change only fills ticket fields on 17 existing register rows through the projector, and changes no rule, control, contract, workflow or journal entry.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0207",
+      "relation": "related",
+      "applies": true,
+      "reason": "Every ticket key cited (KAN-31, 62, 76, 119, 127, 129, 159, 169, 172 to 176) was read back from Jira on 2026-12-15 before it was written to an issue.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0208",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Not touched: this change only fills ticket fields on 17 existing register rows through the projector, and changes no rule, control, contract, workflow or journal entry.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0209",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Not touched: this change only fills ticket fields on 17 existing register rows through the projector, and changes no rule, control, contract, workflow or journal entry.",
+      "reuses_correction": false
+    }
+  ],
+  "lessons": [
+    "Projecting a finding before its ticket exists left 17 rows unlinked for up to 15 days; the daily check reported them but the noise masked the Dec 11 overdue alerts.",
+    "Linking completes intake only; it verifies no correction, so all 17 stay open."
+  ],
+  "uncertainty": [
+    "Whether each owning ticket's scope fully covers its finding is the owner's call; the mapping is in KAN-172.",
+    "F-0194 and F-0197's fix (aws-builder-agent #47) is merged but not yet verified for closure."
+  ]
+}
