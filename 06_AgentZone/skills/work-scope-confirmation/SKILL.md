@@ -25,3 +25,11 @@ Ask the Owner to confirm or correct the scope once. Implementation may begin whe
 Append the confirmed fields, date, Owner decision source, work reference and predecessor to the approved Shared Intelligence record. Verify retrieval and integrity through the existing procedure. A successor agent inherits the confirmed scope. Reconcile material changes through the Owner before implementing them and append the superseding decision.
 
 Proceed autonomously through authorized implementation decisions and independent verification. Preserve existing architecture and governance. Additional repositories, workflows, registries, components or permissions require an explicit scope change. Escalate genuine blockers through the existing route. Scope confirmation leaves independent CI, IAM, publication, merge and contribution approvals in force.
+
+## Small diffs and architectural integrity
+
+Apply to every candidate patch, specification change and CI gate update within the confirmed scope.
+
+- **Scope.** Change only what the target issue or gate requirement needs. Make no unrequested refactor, new abstraction, retry, fallback or dependency change. Keep a structural change in its own change, apart from behavior.
+- **Boundaries.** Preserve existing system boundaries, ownership splits, contracts and failure semantics, such as a rejection code (for example `invalid_scope`), message deletion or acknowledgment settings (for example `delete_message_on_reception=False`), per-batch limits, timeouts and visibility-timeout behavior. Changing one of them is a scope change.
+- **Risks.** Name boundary and edge-case risks in the change record instead of resolving them silently: path filters that miss root-level build or wrapper files, non-standard test layouts, timing and visibility windows, and a patch whose SHA-256 or file count differs from its registered manifest. An unresolved risk that affects correctness holds the change.

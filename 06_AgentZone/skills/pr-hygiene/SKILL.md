@@ -15,6 +15,25 @@ Search the target repository for open and recently closed PRs by ticket, branch,
 
 Replace a PR only when its existing branch cannot carry the authorized correction or a documented workflow requirement requires a fresh branch. Record why, link the original and replacement in both directions, and carry forward relevant review, CI evidence, and unresolved decisions. Resolve the obsolete PR under existing authorization. If closing it needs owner action, leave it open, mark it superseded in the handoff, and record the action needed.
 
+## Verify before claiming readiness
+
+Readiness needs evidence on the exact head, kept separate from the implementer's assessment.
+
+1. **Red.** For a fix, show that the target tests fail on the unpatched baseline revision, or without the source change. Record test failures and errors separately: a setup, collection, import or compile error is not a red result.
+2. **Green.** Show that the same tests pass with the change, on the same pinned revision and environment.
+3. **Checks.** Record each linter and formatter the project requires and its result. Name every check that did not run, such as the full suite or a live or external check, as untested. An untested check is never reported as passing.
+4. **Consistency.** The patch verified must match the registered patch by SHA-256 and file count.
+
+Missing evidence leaves the change unverified. A failed check routes to remediation, never to readiness.
+
+## Attribution and contribution rules
+
+Keep two evidence tracks.
+
+- **Internal.** Factory and Lab artifacts keep their required AI attribution, CAPA and Kappa records. An upstream contribution without attribution never removes them.
+- **Upstream.** Follow the target project's contribution and AI policy as recorded in its project extension. Omit agent co-author trailers and generated-by footers where the project prohibits them. Disclose AI assistance where, and in the form, the project requires. Meet its commit rules, such as sign-off, a single commit or a fresh commit. Check its assignment rules first, because some projects close a pull request automatically when its issue is unassigned or still in triage.
+- **Owner gate.** Upstream comments and submissions, sign-offs, CLA or DCO actions, and merges to a protected branch need the Owner's explicit approval of that action. An agent never signs off on a person's behalf.
+
 ## Resolve actionable CI failures
 
 1. **Inspect.** Record the failed gate, exact revision, independent CI run or job, and the observed failure. Distinguish confirmed causes from hypotheses.
