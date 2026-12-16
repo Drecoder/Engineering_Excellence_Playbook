@@ -1,0 +1,220 @@
+{
+  "schema_version": "kappa_learning.v1",
+  "agent": "builder",
+  "work": {
+    "ticket": "KAN-180",
+    "repository": "Drecoder/Engineering_Excellence_Playbook",
+    "problem": "Work Scope Confirmation says to preserve architecture but gives no small-diff rule, and PR Hygiene defines no evidence standard for readiness or how internal AI attribution relates to an upstream project's own trailer, sign-off and disclosure rules. On 2026-12-16 LangChain rejected PRs carrying Claude trailers, Keycloak asked for one signed-off commit and a one-sentence AI note, Airflow needed a fresh commit without trailers, and triage bots auto-closed PRs on unassigned issues. Extend the two existing skills additively; no new skill, workflow or contract."
+  },
+  "kappa": {
+    "status": "consulted",
+    "register_sha256": "1cea3cf0f7aaf223ccb1241e861ed6f61153e08c51876740aa03e3a503440973",
+    "journal_sha256": "be594be138b7b80eb1dbf85d4b80f4d2df12e17ee57255e00c24072d9219c22e"
+  },
+  "query": {
+    "component": "playbook",
+    "rule_ids": [
+      "AGENTS.md#Agent Rules",
+      "06_AgentZone/skills/pr-hygiene/SKILL.md",
+      "06_AgentZone/skills/work-scope-confirmation/SKILL.md"
+    ],
+    "fingerprints": [
+      "agent-acts-as-person"
+    ]
+  },
+  "result": "matches",
+  "classification": "related",
+  "findings": [
+    {
+      "id": "F-0014",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change adds rule text to two existing skills (Work Scope Confirmation, PR Hygiene); it does not touch this finding's component, control or row.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0019",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change adds rule text to two existing skills (Work Scope Confirmation, PR Hygiene); it does not touch this finding's component, control or row.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0022",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change adds rule text to two existing skills (Work Scope Confirmation, PR Hygiene); it does not touch this finding's component, control or row.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0029",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change adds rule text to two existing skills (Work Scope Confirmation, PR Hygiene); it does not touch this finding's component, control or row.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0030",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change adds rule text to two existing skills (Work Scope Confirmation, PR Hygiene); it does not touch this finding's component, control or row.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0035",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change adds rule text to two existing skills (Work Scope Confirmation, PR Hygiene); it does not touch this finding's component, control or row.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0037",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change adds rule text to two existing skills (Work Scope Confirmation, PR Hygiene); it does not touch this finding's component, control or row.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0046",
+      "relation": "related",
+      "applies": false,
+      "reuses_correction": false,
+      "reason": "Fixed: agent PRs authored as the owner. Its correction (agent-pr route) is not changed or reused here; the new rule only distinguishes internal records from upstream trailers."
+    },
+    {
+      "id": "F-0047",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change adds rule text to two existing skills (Work Scope Confirmation, PR Hygiene); it does not touch this finding's component, control or row.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0060",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change adds rule text to two existing skills (Work Scope Confirmation, PR Hygiene); it does not touch this finding's component, control or row.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0096",
+      "relation": "related",
+      "applies": false,
+      "reuses_correction": false,
+      "reason": "Fixed authorship check; not changed. Upstream commits made fresh without agent trailers are outside the Factory repositories this check runs on."
+    },
+    {
+      "id": "F-0099",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change adds rule text to two existing skills (Work Scope Confirmation, PR Hygiene); it does not touch this finding's component, control or row.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0124",
+      "relation": "related",
+      "applies": true,
+      "reuses_correction": false,
+      "reason": "Agent PRs opened under the owner's account. Unchanged by this text; the PR for this change uses the documented EEP route (owner account, same as #217/#221) and the rule keeps upstream submissions with the Owner."
+    },
+    {
+      "id": "F-0129",
+      "relation": "related",
+      "applies": true,
+      "reuses_correction": false,
+      "reason": "Copies of shared skills drifted from the canonical source. The rules go only into the canonical EEP skill files; account-level copies stay pointers and pick the text up through the reviewed BINDINGS pin PR, never by editing a copy."
+    },
+    {
+      "id": "F-0143",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change adds rule text to two existing skills (Work Scope Confirmation, PR Hygiene); it does not touch this finding's component, control or row.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0152",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change adds rule text to two existing skills (Work Scope Confirmation, PR Hygiene); it does not touch this finding's component, control or row.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0184",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change adds rule text to two existing skills (Work Scope Confirmation, PR Hygiene); it does not touch this finding's component, control or row.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0186",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change adds rule text to two existing skills (Work Scope Confirmation, PR Hygiene); it does not touch this finding's component, control or row.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0202",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change adds rule text to two existing skills (Work Scope Confirmation, PR Hygiene); it does not touch this finding's component, control or row.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0203",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change adds rule text to two existing skills (Work Scope Confirmation, PR Hygiene); it does not touch this finding's component, control or row.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0205",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change adds rule text to two existing skills (Work Scope Confirmation, PR Hygiene); it does not touch this finding's component, control or row.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0206",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change adds rule text to two existing skills (Work Scope Confirmation, PR Hygiene); it does not touch this finding's component, control or row.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0207",
+      "relation": "related",
+      "applies": true,
+      "reuses_correction": false,
+      "reason": "A Kappa record once cited a ticket key Jira had not yet assigned. KAN-180 was created in Jira (2026-12-16 23:23Z) and read back before this record cites it."
+    },
+    {
+      "id": "F-0208",
+      "relation": "related",
+      "applies": true,
+      "reuses_correction": false,
+      "reason": "Agent pushes run on the owner's credential and commit email is self-declared attribution. The new attribution rule keeps internal AI attribution records intact and changes no authorship control; it only adds that upstream trailers and disclosure follow the target project's policy. F-0208 stays open with KAN-169."
+    },
+    {
+      "id": "F-0209",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change adds rule text to two existing skills (Work Scope Confirmation, PR Hygiene); it does not touch this finding's component, control or row.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0210",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change adds rule text to two existing skills (Work Scope Confirmation, PR Hygiene); it does not touch this finding's component, control or row.",
+      "reuses_correction": false
+    }
+  ],
+  "lessons": [
+    "Keep EEP skills generic: the per-project facts (LangChain trailer ban, Keycloak sign-off, Airflow fresh commit, triage bots) belong in each Sub-EEP extension, recorded through the existing sub-factory-eep-extension skill.",
+    "Internal attribution and upstream attribution are separate evidence tracks: removing a trailer upstream never removes the internal Kappa/CAPA/attribution record.",
+    "A red baseline counts only when the named tests fail as tests; collection, setup or compile errors are not a red result (KAN-179 red_mode)."
+  ],
+  "uncertainty": [
+    "QA observation of the new rules needs the reviewed QA pin PR in specs BINDINGS after merge.",
+    "No automated check enforces the small-diff rule; enforcement is review plus the orchestrator candidate gate (KAN-180 orchestrator slice)."
+  ]
+}
