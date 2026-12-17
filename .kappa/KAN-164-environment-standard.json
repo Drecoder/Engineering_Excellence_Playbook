@@ -1,0 +1,205 @@
+{
+  "schema_version": "kappa_learning.v1",
+  "agent": "builder",
+  "work": {
+    "ticket": "KAN-164",
+    "repository": "Drecoder/Engineering_Excellence_Playbook",
+    "problem": "Owner-directed environment standard and OSS Lab acceptance case for shared agent routing and operational continuity."
+  },
+  "kappa": {
+    "status": "consulted",
+    "register_sha256": "1cea3cf0f7aaf223ccb1241e861ed6f61153e08c51876740aa03e3a503440973",
+    "journal_sha256": "be594be138b7b80eb1dbf85d4b80f4d2df12e17ee57255e00c24072d9219c22e"
+  },
+  "query": {
+    "component": "playbook",
+    "rule_ids": [],
+    "fingerprints": []
+  },
+  "result": "matches",
+  "classification": "related",
+  "findings": [
+    {
+      "id": "F-0014",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "The finding concerns an existing control outside this documentation change; its implementation and acceptance remain with the existing workstream.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0019",
+      "relation": "related",
+      "applies": true,
+      "reason": "Keep verification evidence distinct from status or an agent claim.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0022",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "The finding concerns an existing control outside this documentation change; its implementation and acceptance remain with the existing workstream.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0029",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "The finding concerns an existing control outside this documentation change; its implementation and acceptance remain with the existing workstream.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0030",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "The finding concerns an existing control outside this documentation change; its implementation and acceptance remain with the existing workstream.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0035",
+      "relation": "related",
+      "applies": true,
+      "reason": "Keep the environment pin and its supporting evidence together in the reviewed change.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0037",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "The finding concerns an existing control outside this documentation change; its implementation and acceptance remain with the existing workstream.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0046",
+      "relation": "related",
+      "applies": true,
+      "reason": "Workspace names and commit authorship do not authenticate a workload.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0047",
+      "relation": "related",
+      "applies": true,
+      "reason": "Keep evidence thresholds and human promotion review intact.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0060",
+      "relation": "related",
+      "applies": true,
+      "reason": "Test environment denial before counting it as enforced.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0096",
+      "relation": "related",
+      "applies": true,
+      "reason": "Resolve execution identity from its configured authority and preserve attribution.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0099",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "The finding concerns an existing control outside this documentation change; its implementation and acceptance remain with the existing workstream.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0124",
+      "relation": "related",
+      "applies": true,
+      "reason": "Preserve the authorized PR route when an environment cannot supply it.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0129",
+      "relation": "related",
+      "applies": true,
+      "reason": "Reference one approved revision instead of copying rules to workspaces.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0143",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "The finding concerns an existing control outside this documentation change; its implementation and acceptance remain with the existing workstream.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0152",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "The finding concerns an existing control outside this documentation change; its implementation and acceptance remain with the existing workstream.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0184",
+      "relation": "related",
+      "applies": true,
+      "reason": "Require checkpoint recovery evidence before accepting a host release.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0186",
+      "relation": "related",
+      "applies": true,
+      "reason": "Reuse Shared Intelligence storage and record references; the proposal does not resolve its recovery gap.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0202",
+      "relation": "related",
+      "applies": true,
+      "reason": "Existing environment guardrails retain their independent enforcement.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0203",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "The finding concerns an existing control outside this documentation change; its implementation and acceptance remain with the existing workstream.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0205",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "The finding concerns an existing control outside this documentation change; its implementation and acceptance remain with the existing workstream.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0206",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "The finding concerns an existing control outside this documentation change; its implementation and acceptance remain with the existing workstream.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0207",
+      "relation": "related",
+      "applies": true,
+      "reason": "KAN-164, KAN-157 and KAN-168 were verified in Jira; each retains its recorded scope.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0208",
+      "relation": "related",
+      "applies": true,
+      "reason": "Require an authenticated identity and assignment independent of a directory name.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0209",
+      "relation": "related",
+      "applies": true,
+      "reason": "Preserve the Owner-reviewed promotion and rollback path.",
+      "reuses_correction": false
+    }
+  ],
+  "lessons": [
+    "Extend EEP environment rules and resolve release pins and assignments through Specs.",
+    "Preserve the last approved operational capability while a candidate is in DEV or QA."
+  ],
+  "uncertainty": [
+    "No approved end-to-end LangGraph host release has been verified for OSS Lab."
+  ]
+}
