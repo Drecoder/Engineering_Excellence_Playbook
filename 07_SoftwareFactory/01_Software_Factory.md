@@ -259,6 +259,42 @@ once elsewhere: separate environments with their own state and identity
   network; only the apply pipeline changes them, after a human-approved merge. Each denial is shown
   failing before it counts. The DDI harness detects violations; it never enforces or approves.
 
+### Shared Intelligence and workspace routing
+
+The Parent Factory and every sub-factory use this section as the shared environment standard.
+At session start and resume, every execution agent uses [Skill Application](../06_AgentZone/skills/skill-application/SKILL.md)
+to resolve it at the assigned EEP revision. The existing
+[Specs bindings](https://github.com/Drecoder/software-factory-specs/blob/main/skills/BINDINGS.md)
+supply approved pins, and the current Sprint planning record supplies the assignment. A local
+`AGENTS.md` or workspace configuration identifies the Factory, environment and Shared Intelligence
+binding and points to these records. Governance stays in the approved EEP source.
+
+For folder-backed workspaces, register each of the following as its own project root. Retain
+existing operational record paths and automation references. Workspace roots point to the
+canonical repositories and pinned revisions for their assigned work.
+
+```text
+<Factory or sub-factory workspace parent>/
+  <Factory name> — DEV/
+  <Factory name> — QA/
+  <Factory name> — PROD/
+```
+
+The project name routes context. Establish execution authority from the authenticated workload
+identity, current assignment and approved environment binding before work or writes. DEV routes
+capability changes through internal PRs and central CI. QA observes the exact verified candidate
+with its authorized identity, stores and evidence destinations. PROD uses the last approved
+release for normal operations. A missing or mismatched binding, identity, assignment or pin
+goes through the existing blocker disposition and preserves the current operational state.
+
+Record the candidate revision or digest, exact-revision independent CI, QA acceptance evidence,
+Owner approval and previous approved pin through the existing promotion records. Promote the
+same verified revision through a reviewed pin change. Roll back to a previously approved
+revision through the same route. Preserve stakeholder state, active work, handoffs and
+schedules across candidate development and promotion. Continue the authorized scope of the
+last approved PROD procedure while its replacement is in DEV or QA. When a capability has
+no verified approved baseline, record that gap and keep that capability gated.
+
 ### The lifecycle of a factory capability
 
 1. Version *n* runs in PROD.
