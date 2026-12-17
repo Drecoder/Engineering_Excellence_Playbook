@@ -120,6 +120,22 @@ Use one agreed measurement window and an Owner-approved envelope per proposed ba
 | Independently verified behavior | Keep acquisition, replay, reproduction and exact-head CI evidence in their owning records. The first reference baseline remains pending. |
 | External validation | Upstream submission and maintainer acceptance are pending. Track each separately. |
 
+### OSS Lab environment acceptance case
+
+Apply the [shared environment standard](01_Software_Factory.md#shared-intelligence-and-workspace-routing)
+to the existing Lab and Factory Orchestrator repositories and the current Specs bindings.
+
+| Environment | Initial acceptance evidence |
+| --- | --- |
+| DEV | The host change uses the existing `bindOssLabHost` entry point. Record the internal PR, exact head and independent central CI before proposing a QA pin. |
+| QA | Exercise that revision with the approved Lab bindings. Show restart recovery of the same session, denied unauthorized operations, exact-head signed CI verification and replay with one evidence record and one Jira outcome. An operational candidate must stop at Owner review. |
+| PROD | Read back the approved revision and operating scope. Verify that the existing stakeholder states, handoffs and Owner-triggered reminder remain available with their original references. The documented manual Daily Report is the reporting continuity reference. A LangGraph contribution release requires separate QA evidence and an Owner-approved pin. |
+
+Record the paths, assigned identities, pins, acceptance evidence and any missing capability
+through existing Shared Intelligence and Specs records. Verify that agents routed through all
+three workspace roots resolve the same approved standard via Skill Application. Documentation
+approval establishes the standard; OSS Lab operational acceptance requires the evidence above.
+
 ### First validation case
 
 The read-only pre-CI plan for [DuckDB #28082](https://github.com/duckdb/duckdb/issues/28082) is the first proposed validation case. The reference baseline must compare pinned versions on unchanged fixtures, record runtime memory separately from stored file size, and preserve results, errors, and environment provenance. Project-specific implementation, reproduction and upstream delivery require separate evidence. Documentation approval leaves the maturity classification at documented architecture pending operational validation.
