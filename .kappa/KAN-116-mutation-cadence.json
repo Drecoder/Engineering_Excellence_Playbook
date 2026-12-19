@@ -74,7 +74,8 @@
     "Retain complete applicable mutation verification for relevant changes and pre-release/promotion; distinguish evidence reuse from passing fresh checks and preserve exact-head independent gates.",
     "Use existing CAPA F-0115/KAN-116 for the shard launch failure.",
     "Controlled pinned-image and actual shard subset evidence showed orphaned zombies and misleading mutation outcomes; the init reaper restored process lifecycle. Integrate the demonstrated regression through existing CI and use deterministic resource telemetry.",
-    "Owner-directed Run 1 architecture uses shared DataOps validated Gold in Parquet, DuckDB on demand and Grafana only after secure connectivity verification. Existing KAN-23 and KAN-62 are Ready, KAN-78/KAN-126 remain post-Run-0 Backlog. Preparatory analytics never replace the ledger or establish actual billed costs."
+    "Owner-directed Run 1 architecture uses shared DataOps validated Gold in Parquet, DuckDB on demand and Grafana only after secure connectivity verification. Existing KAN-23 and KAN-62 are Ready, KAN-78/KAN-126 remain post-Run-0 Backlog. Preparatory analytics never replace the ledger or establish actual billed costs.",
+    "The pinned CI container exposes a kernel pids.events counter. An actual controlled PID-limit event now refuses a mutation count; keep genuine mutant outcomes separate from resource failure and preserve the existing complete-count gate."
   ],
   "uncertainty": [
     "The controlled and actual-subset local verification isolates the process reaping defect; full independent shard counts, accepted policy, and corrected harness CI remain pending."
