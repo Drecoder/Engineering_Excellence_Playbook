@@ -72,9 +72,10 @@
   "lessons": [
     "Seven unchanged-head public schedules consumed 1066.6 observed runner minutes without a complete mutation result; the repeated execution does not establish additional assurance.",
     "Retain complete applicable mutation verification for relevant changes and pre-release/promotion; distinguish evidence reuse from passing fresh checks and preserve exact-head independent gates.",
-    "Use existing CAPA F-0115/KAN-116 for the shard launch failure."
+    "Use existing CAPA F-0115/KAN-116 for the shard launch failure.",
+    "Controlled pinned-image and actual shard subset evidence showed orphaned zombies and misleading mutation outcomes; the init reaper restored process lifecycle. Integrate the demonstrated regression through existing CI and use deterministic resource telemetry."
   ],
   "uncertainty": [
-    "The observed EAGAIN symptom alone does not prove the resource exhaustion mechanism. Independent corrected policy and harness verification remain pending."
+    "The controlled and actual-subset local verification isolates the process reaping defect; full independent shard counts, accepted policy, and corrected harness CI remain pending."
   ]
 }

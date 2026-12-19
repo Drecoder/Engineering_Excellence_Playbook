@@ -47,6 +47,10 @@ are in `13_Supply_Chain.md`.
 - Full applicable verification remains mandatory before release or promotion. Follow Test Quality
   and the existing Policy Engine for mutation, coverage, evidence identity and quality thresholds.
   Measure avoidable compute through the existing throughput and CAPA procedures.
+- Apply [Resource Efficiency and Lifecycle Verification](../06_AgentZone/skills/resource-efficiency-verification/SKILL.md)
+  within each applicable test event. Use existing deterministic pre-, during- and post-execution
+  evidence for resource use and cleanup, with anomaly-triggered CAPA. Measure probe overhead and
+  establish workload-specific limits through existing review; no separate scheduled verification.
 
 ## 2️⃣ Self-Contained
 
