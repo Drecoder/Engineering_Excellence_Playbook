@@ -36,6 +36,8 @@ Keep two evidence tracks.
 
 ## Resolve actionable CI failures
 
+Invoke [CAPA Exception Handling](../capa-exception-handling/SKILL.md#failure-driven-stakeholder-standards-maintenance) through Skill Application at the existing failure boundary for evidenced stakeholder candidate, quality-gate or contribution-process failures. Reuse its reconciled evidence and disposition in the existing workflow checkpoint. This includes investigating a missed requirement or preparing a verified standards-gap correction through the authorized extension route.
+
 1. **Inspect.** Record the failed gate, exact revision, independent CI run or job, and the observed failure. Distinguish confirmed causes from hypotheses.
 2. **Reconcile and journal.** Check the CAPA proof journal, findings register, and Jira before proposing work. Match by cause and affected control. Append material evidence for an existing finding to the [CAPA evidence history](../../../docs/CAPA_EVIDENCE.md), even when a Jira ticket already exists. Include the finding ID, observation date, PR, exact revision, independent CI link, and factual observation. Use existing CAPA intake for a distinct actionable finding. Reuse the responsible finding and ticket and verify their links. For an unchanged recurrence, cite the existing evidence and next action. Keep private evidence in its authorized location.
 3. **Resolve.** Identify the responsible PR and ticket, the smallest justified correction, and who owns the next action. Prioritize critical-path blockers. Apply authorized fixes and preserve required gates and assertions. Record any blocked journal or correction step with its owner and required decision.

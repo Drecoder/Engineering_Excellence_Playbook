@@ -4,7 +4,7 @@
   "work": {
     "ticket": "KAN-180",
     "repository": "Drecoder/Engineering_Excellence_Playbook",
-    "problem": "Work Scope Confirmation says to preserve architecture but gives no small-diff rule, and PR Hygiene defines no evidence standard for readiness or how internal AI attribution relates to an upstream project's own trailer, sign-off and disclosure rules. On 2026-12-16 LangChain rejected PRs carrying Claude trailers, Keycloak asked for one signed-off commit and a one-sentence AI note, Airflow needed a fresh commit without trailers, and triage bots auto-closed PRs on unassigned issues. Extend the two existing skills additively; no new skill, workflow or contract."
+    "problem": "Work Scope Confirmation says to preserve architecture but gives no small-diff rule, and PR Hygiene defines no evidence standard for readiness or how internal AI attribution relates to an upstream project's own trailer, sign-off and disclosure rules. On 2026-12-16 LangChain rejected PRs carrying Claude trailers, Keycloak asked for one signed-off commit and a one-sentence AI note, Airflow needed a fresh commit without trailers, and triage bots auto-closed PRs on unassigned issues. Extend the two existing skills additively; no new skill, workflow or contract. Owner also requested failure-driven stakeholder standards maintenance and first-pass yield within the existing CAPA, PR Hygiene, Skill Application and throughput reporting procedures."
   },
   "kappa": {
     "status": "consulted",
@@ -16,10 +16,15 @@
     "rule_ids": [
       "AGENTS.md#Agent Rules",
       "06_AgentZone/skills/pr-hygiene/SKILL.md",
-      "06_AgentZone/skills/work-scope-confirmation/SKILL.md"
+      "06_AgentZone/skills/work-scope-confirmation/SKILL.md",
+      "06_AgentZone/skills/capa-exception-handling/SKILL.md",
+      "06_AgentZone/skills/skill-application/SKILL.md",
+      "06_AgentZone/skills/oss-daily-execution/SKILL.md",
+      "06_AgentZone/skills/session-handoff/SKILL.md"
     ],
     "fingerprints": [
-      "agent-acts-as-person"
+      "agent-acts-as-person",
+      "gate-requirement-unmet"
     ]
   },
   "result": "matches",
@@ -72,6 +77,13 @@
       "relation": "not_applicable",
       "applies": false,
       "reason": "This change adds rule text to two existing skills (Work Scope Confirmation, PR Hygiene); it does not touch this finding's component, control or row.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0042",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Genesis missing CI tooling and image declaration affect different controls and components; the preventive action here records upstream-specific requirements and their verification without changing infrastructure.",
       "reuses_correction": false
     },
     {
@@ -152,6 +164,13 @@
       "reuses_correction": false
     },
     {
+      "id": "F-0197",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "The consumer gate-contract repin failures concern different repositories and controls. The current work retains existing gates and attributes candidate, upstream baseline and environmental failures separately.",
+      "reuses_correction": false
+    },
+    {
       "id": "F-0202",
       "relation": "not_applicable",
       "applies": false,
@@ -211,10 +230,13 @@
   "lessons": [
     "Keep EEP skills generic: the per-project facts (LangChain trailer ban, Keycloak sign-off, Airflow fresh commit, triage bots) belong in each Sub-EEP extension, recorded through the existing sub-factory-eep-extension skill.",
     "Internal attribution and upstream attribution are separate evidence tracks: removing a trailer upstream never removes the internal Kappa/CAPA/attribution record.",
-    "A red baseline counts only when the named tests fail as tests; collection, setup or compile errors are not a red result (KAN-179 red_mode)."
+    "A red baseline counts only when the named tests fail as tests; collection, setup or compile errors are not a red result (KAN-179 red_mode).",
+    "A verified candidate-induced upstream check failure can justify a narrow extension amendment when the approved extension omits the check; a known requirement calls for enforcement review. Root cause, exact revision and candidate correction evidence should be retained through the original CAPA and handoff route.",
+    "First-pass yield uses the first submitted upstream head per distinct PR and ecosystem, with incomplete or unavailable CI outcomes indicated explicitly."
   ],
   "uncertainty": [
     "QA observation of the new rules needs the reviewed QA pin PR in specs BINDINGS after merge.",
-    "No automated check enforces the small-diff rule; enforcement is review plus the orchestrator candidate gate (KAN-180 orchestrator slice)."
+    "No automated check enforces the small-diff rule; enforcement is review plus the orchestrator candidate gate (KAN-180 orchestrator slice).",
+    "Live orchestration consumption of the promoted extension and updated skills requires authorized host evidence after Owner merge and promotion."
   ]
 }
