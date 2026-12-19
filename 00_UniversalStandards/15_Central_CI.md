@@ -35,6 +35,19 @@ are in `13_Supply_Chain.md`.
   such as the playbook's rule sync (`05_Standards_Distribution.md`) or the anti-pattern catalog's
   re-verification (`11_Anti_Pattern_Catalog.md`). They never repeat a gate.
 
+### Event-driven verification
+
+- Automated verification runs on relevant engineering events: source or test changes, pull-request
+  updates, relevant dependency, configuration or gate changes, release or promotion, and authorized
+  manual dispatch. Run every applicable independent check on the required revision.
+- CI execution resources scale to zero between workloads. Avoid superseded or redundant execution
+  when verification inputs and valid evidence are unchanged. Recurring testing requires a documented,
+  Owner-approved reason, including any mandatory assurance requirement. Idle repositories need no
+  scheduled testing. Operational monitoring and runner lifecycle controls retain their approved scope.
+- Full applicable verification remains mandatory before release or promotion. Follow Test Quality
+  and the existing Policy Engine for mutation, coverage, evidence identity and quality thresholds.
+  Measure avoidable compute through the existing throughput and CAPA procedures.
+
 ## 2️⃣ Self-Contained
 
 - No step reads a path from the caller's checkout except the code under test and the caller's own
