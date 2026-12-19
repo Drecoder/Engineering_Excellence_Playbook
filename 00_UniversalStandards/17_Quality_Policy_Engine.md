@@ -190,8 +190,9 @@ value, limit and baseline.
 ## 8️⃣ How This Fits What Exists
 
 - **Repository floors stay.** `.ci/quality.v1.json` still holds a total-coverage floor on every pull
-  request and a mutation floor in the nightly run (`14_Test_Quality.md`). The engine adds what the
-  floors cannot see: per-module ratchets, new-function limits and zones on the code a change touches.
+  request and a mutation floor in event-driven full applicable verification, including before release
+  or promotion (`14_Test_Quality.md`). The engine adds what the floors cannot see: per-module
+  ratchets, new-function limits and zones on the code a change touches.
 - **The CRAP Analysis Service spec v1 is superseded for measurement.** Off-the-shelf tools replace its
   adapters and core for the MVP. Its ideas that the MVP leaves out (a body fingerprint to follow
   renamed functions, branch coverage, a hash-chained journal) are candidates for a later policy

@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "quality.v1.schema.json",
   "title": "quality.v1",
-  "description": "A repository's test-quality floors (00_UniversalStandards/14_Test_Quality.md), committed as .ci/quality.v1.json and read by the central gates. The coverage floor blocks a pull request whose total line coverage falls below it; changed-line coverage is measured and reported on every pull request against changed_lines_target. The mutation floor is held by the nightly mutation run. A floor is raised freely and lowered only through a reviewed pull request named in approved_in; .ci/ is code-owned. A missing or invalid file fails the gate closed.",
+  "description": "A repository's test-quality floors (00_UniversalStandards/14_Test_Quality.md), committed as .ci/quality.v1.json and read by the central gates. The coverage floor blocks a pull request whose total line coverage falls below it; changed-line coverage is measured and reported on every pull request against changed_lines_target. The mutation floor is held by event-driven full applicable mutation verification, including before release or promotion. A floor is raised freely and lowered only through a reviewed pull request named in approved_in; .ci/ is code-owned. A missing or invalid file fails the gate closed.",
   "type": "object",
   "additionalProperties": false,
   "required": ["schema_version", "repo", "owner", "approved_in", "coverage"],
@@ -34,7 +34,7 @@
       "additionalProperties": false,
       "required": ["floor", "tool", "paths"],
       "properties": {
-        "floor": { "type": "number", "minimum": 0.5, "maximum": 1, "description": "Killed mutants over all mutants, held by the nightly run." },
+        "floor": { "type": "number", "minimum": 0.5, "maximum": 1, "description": "Killed mutants over all mutants, held by event-driven full applicable verification." },
         "tool": { "enum": ["mutmut", "stryker"] },
         "paths": {
           "type": "array",

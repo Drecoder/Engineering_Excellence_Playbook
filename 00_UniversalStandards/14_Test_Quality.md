@@ -41,8 +41,16 @@ done. This standard covers how good that evidence is. File-level test anti-patte
   mutation tool (Stryker for TypeScript, mutmut for Python, or equivalent) changes the code in small
   ways and checks that a test fails.
 - It runs on the modules a pull request changes, where the Policy Engine holds each module's score
-  to its baseline and to the zones (`17_Quality_Policy_Engine.md`), and nightly on a whole
-  repository, where the **mutation score** is a metric with a floor.
+  to its baseline and to the zones (`17_Quality_Policy_Engine.md`). Run applicable mutation
+  verification on relevant source, test, dependency, configuration, or verification-tool changes.
+  Verify the full applicable mutation population before release or promotion against the repository's
+  **mutation score** floor. Independent verification and all applicable thresholds remain mandatory.
+- Whole-repository mutation testing is event-driven. An unchanged revision may reuse valid
+  independent mutation evidence only when the repository, relevant source and test inputs, dependency
+  and configuration inputs, verification toolchain, parameters and policy are unchanged, and the
+  evidence is attributable, complete, successful and applicable. Missing, failed, stale or incompatible
+  evidence requires verification. Reuse does not waive fresh full verification before release or
+  promotion, or any other applicable exact-head CI check.
 - Surviving mutants on critical paths (authorization, money, data deletion) are findings.
 - **Cost is mutants × the cost of one test run.** Mutation testing reruns the tests once per mutant,
   so two levers matter, and they multiply: how many mutants a change touches (module boundaries:
