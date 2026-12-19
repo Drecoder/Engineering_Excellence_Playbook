@@ -56,7 +56,12 @@ the SHA-256 before use (`02_BackendZone/05_Application_Architecture.md`).
 
 ## 3️⃣ FinOps
 
-Cost telemetry, workload optimization and closed-loop control, on a lakehouse.
+Cost telemetry, workload optimization and closed-loop control through the shared DataOps pipe.
+The Owner's December 2026 architecture decision selects portable Parquet for durable analytical
+Gold records and DuckDB for on-demand SQL. Grafana is the intended common visualization layer,
+subject to verified secure data-source compatibility; OpenTelemetry and Prometheus retain their
+operational telemetry roles. This supersedes the Databricks-specific implementation proposal for
+Run 1 without introducing another service, monitoring agent or ledger.
 
 | Layer | What it does |
 | :--- | :--- |
@@ -67,7 +72,13 @@ Cost telemetry, workload optimization and closed-loop control, on a lakehouse.
 **Attached to the factory:** per-ticket spend from the token ledger (`token_record.v1`, priced by a
 versioned table) and the cloud spend of both clouds flow in; per-ticket budgets and the rule that
 compute runs only when called (`03_InfrastructureZone/05_Cost.md`) come back as gates. The FinOps
-compute itself is serverless, so it costs nothing when no query runs.
+query compute runs on demand and scales to zero when idle. Provider billing reconciliation and
+allocation use the same validated Gold records. Cost attribution is hierarchical: host platform or
+workstream, project, repository, ticket and execution, using canonical identifiers. The portfolio
+counts each underlying expenditure once; allocations distribute that expenditure for cost-center
+views without adding a second portfolio cost. Unresolved identities and unavailable costs remain
+explicit. Preparatory local evidence and visualization prototypes do not establish Run 1 completion
+or change its Run 0 prerequisite.
 
 ## 4️⃣ MLOps: CAPA to Institutional Learning
 

@@ -96,6 +96,31 @@ accepted change come from records, not estimates.
 - **Only factory work is metered.** Budgets and their alerts per ticket are in
   `06_AgentZone/01_Agent_Standards.md` §7.
 
+
+### Ticket lifecycle and reconciliation
+
+- Reuse canonical platform/workstream, project, repository, ticket, run, call, attempt and verification
+  identities from the existing registration, ledger and durable execution records. Backlog establishes
+  ticket identity; Ready records approved scope and budget; Build and independent CI accumulate
+  attributable usage and verification evidence; Human retains cumulative spend and corrective work;
+  Done finalizes the engineering record. Retries, handoffs, failures and checkpointed resumes retain
+  the same ticket attribution. Parallel executions retain distinct existing execution identities.
+- Persist increments through the canonical append-only ledger and existing execution evidence, with
+  idempotent source identities. Distinguish metered estimates, actual provider charges, approved
+  allocations and unavailable or unattributed expenditure. Subscription calls with explicit zero
+  metered spend still have allocation and usage context; missing evidence is never zero. Shared
+  infrastructure or subscription allocation must retain its original charge, documented allocation
+  basis and approval. Portfolio totals count the original charges once.
+- Provider billing may be delayed. Reconcile subsequent billing through additional attributable
+  evidence without rewriting prior records, blocking engineering Done solely on a late invoice, or
+  counting estimates and their reconciled actual charges together. Preserve budget enforcement,
+  independent verification and Owner approval at their existing boundaries.
+- Read the canonical ledger and validated DataOps Gold through the existing reporting path. Maintain
+  lineage, source and policy versions, cost basis, freshness, completeness and reconciliation evidence.
+  Parquet analytical records are derived and reconstructable; neither analytical storage nor Grafana
+  accepts individual concurrent ticket writes. Keep financial evidence private and access scoped to
+  the approved Owner and authorized identities.
+
 ---
 
 ## Principle
