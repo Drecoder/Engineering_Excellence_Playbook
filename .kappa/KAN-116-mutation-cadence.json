@@ -1,0 +1,80 @@
+{
+  "schema_version": "kappa_learning.v1",
+  "agent": "builder",
+  "work": {
+    "ticket": "KAN-116",
+    "repository": "Drecoder/Engineering_Excellence_Playbook",
+    "problem": "Owner decision 2026-12-18: replace mandatory nightly whole-repository mutation verification with relevant-change and promotion-driven verification; preserve floors and independent evidence. Reconcile recurring public harness F-0115 using its existing record."
+  },
+  "kappa": {
+    "status": "consulted",
+    "register_sha256": "1cea3cf0f7aaf223ccb1241e861ed6f61153e08c51876740aa03e3a503440973",
+    "journal_sha256": "be594be138b7b80eb1dbf85d4b80f4d2df12e17ee57255e00c24072d9219c22e"
+  },
+  "query": {
+    "component": "agent-ddi-harness",
+    "rule_ids": [
+      "AGENTS.md#Test Quality Rules",
+      "AGENTS.md#CI Rules",
+      "AGENTS.md#Observability Rules"
+    ],
+    "fingerprints": [
+      "mutation-runner-resource-limit",
+      "scheduled-failure-unalerted"
+    ]
+  },
+  "result": "matches",
+  "classification": "related",
+  "findings": [
+    {
+      "id": "F-0038",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "The approved policy amendment changes no branch protection or permissions; KAN-129 remains separate.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0046",
+      "relation": "related",
+      "applies": true,
+      "reason": "Existing App or Owner-approved PR route and authentic agent authorship remain required.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0115",
+      "relation": "recurring",
+      "applies": true,
+      "reason": "Seven scheduled failures at the identical public harness revision repeat the documented EAGAIN symptom. Reuse the open KAN-116 corrective path; no claim of complete root cause or closure.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0124",
+      "relation": "related",
+      "applies": true,
+      "reason": "No PR may be opened under a disguised agent or Owner identity; retain the authorized review route.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0125",
+      "relation": "related",
+      "applies": true,
+      "reason": "The amendment preserves changed-module policy evaluation and full verification; the existing harness-specific changed-module enforcement finding remains open until verified.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0196",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This policy amendment does not change main protection; KAN-129 remains responsible.",
+      "reuses_correction": false
+    }
+  ],
+  "lessons": [
+    "Seven unchanged-head public schedules consumed 1066.6 observed runner minutes without a complete mutation result; the repeated execution does not establish additional assurance.",
+    "Retain complete applicable mutation verification for relevant changes and pre-release/promotion; distinguish evidence reuse from passing fresh checks and preserve exact-head independent gates.",
+    "Use existing CAPA F-0115/KAN-116 for the shard launch failure."
+  ],
+  "uncertainty": [
+    "The observed EAGAIN symptom alone does not prove the resource exhaustion mechanism. Independent corrected policy and harness verification remain pending."
+  ]
+}
