@@ -59,7 +59,7 @@ recorded once it exists, so by weighted shortest job first it leads the incremen
 | 5 | Exact versions in every `package.json` | Floating ranges break the supply-chain rule even with a lockfile | No `^` or `~` in any factory repository |
 | 6 | Telemetry in rig | The one service with none | Spans, RED metrics, and JSON logs, indexed in `metrics/promql/MASTER_INDEX.md` |
 | 7 | Reviewer golden tasks | Prompt and model changes are blocked without them | At least one designed-to-fail task; the suite runs in CI |
-| 8 | Nightly mutation testing | Coverage shows code ran; mutation shows the tests would notice it being wrong | A measured score and a floor per repository, critical paths first |
+| 8 | Whole-repository mutation testing, on request | Coverage shows code ran; mutation shows the tests would notice it being wrong | A measured score and a floor per repository, critical paths first |
 | 9 | SLOs and burn-rate rules | No SLO means no error budget, no burn-rate page, and no autonomy evidence | `slo.v1` contract; SLOs for the compliance authority, Builder, and Reviewer; generated rules pass `pint` |
 
 **Target by area:** standards 96, CI 92, merge 20, supply chain 62, tests 78, observability 78,

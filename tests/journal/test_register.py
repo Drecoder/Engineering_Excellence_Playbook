@@ -107,7 +107,7 @@ class Deadlines(unittest.TestCase):
         self.assertEqual(len(result["overdue"]), 1)
         self.assertEqual(result["errors"], [])
 
-    def test_overdue_warns_on_a_pull_request_and_fails_the_daily_run(self):
+    def test_overdue_warns_on_a_pull_request_and_fails_a_run_on_request(self):
         with tempfile.TemporaryDirectory() as d:
             j, r = Path(d) / "j.md", Path(d) / "r.json"
             j.write_text(TEXT, encoding="utf-8")
@@ -115,9 +115,9 @@ class Deadlines(unittest.TestCase):
             out = io.StringIO()
             with redirect_stdout(out):
                 pr = main(["x", str(j), str(r), "--mode", "pr", "--today", "2026-11-28"])
-                daily = main(["x", str(j), str(r), "--mode", "scheduled", "--today", "2026-11-28"])
-                fine = main(["x", str(j), str(r), "--mode", "scheduled", "--today", "2026-11-01"])
-            self.assertEqual((pr, daily, fine), (0, 1, 0))
+                asked = main(["x", str(j), str(r), "--mode", "request", "--today", "2026-11-28"])
+                fine = main(["x", str(j), str(r), "--mode", "request", "--today", "2026-11-01"])
+            self.assertEqual((pr, asked, fine), (0, 1, 0))
             self.assertIn("::warning::CAPA register: overdue: F-0001", out.getvalue())
             self.assertIn("::error::CAPA register: overdue: F-0001", out.getvalue())
 

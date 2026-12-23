@@ -212,7 +212,7 @@ only the cloud API can.
   never a claim written into the contract.
 - **The unit of progress is a verified control, not a documented one.** Genesis takes a few
   high-value controls end to end before the baseline grows.
-- Conformance tests rerun on every Genesis change and on a schedule, because cloud authorization
+- Conformance tests rerun on every Genesis change and on request, because cloud authorization
   semantics change underneath policies.
 - The contract is validated against `schemas/governance_baseline.v1.schema.json` in the playbook's
   CI and again by Genesis before it reads the baseline. An invalid baseline is rejected, not
@@ -280,8 +280,9 @@ The service repo then holds only the service's own Deployment Units.
 
 ## 9️⃣ Audit and Drift
 
-- Genesis runs a scheduled plan against the live organization. Any drift (a policy changed outside
-  Genesis, a project outside the hierarchy, a default network) is a finding routed like any other.
+- Genesis plans against the live organization on every Genesis change and on request. Any
+  drift (a policy changed outside Genesis, a project outside the hierarchy, a default network) is a
+  finding routed like any other.
 - Policy changes, exception use, and dry-run violations are logged centrally and alerted on
   (`07_Security_In_Depth.md` §9).
 - Metrics: `governance_controls_total{mode}`, `governance_dry_run_violations_total{control}`,
