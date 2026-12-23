@@ -145,8 +145,11 @@ One factory for every repository's gates (rationale in `00_UniversalStandards/15
   so it needs a reviewed reason.
 - **Every job is bounded** by `timeout-minutes`. A job's timeout does not cover time waiting in the
   queue, so queued-job age needs its own alert.
-- **Checks run when something changes or when someone asks, never daily.** No test, gate, scan or audit
-  runs on a schedule. Every gate on a pull request stays.
+- **Checks run when something changes or when someone asks, never daily.** The one exception is
+  a **security run**: a scan of unchanged code or its dependencies for newly published vulnerabilities
+  or upstream security releases (Dependabot, `npm audit` and equivalents). It may run daily. Tests,
+  mutation runs, and governance, drift and register checks are not security runs. Every gate on a pull
+  request stays.
 - **Find the inefficiency before buying capacity.** A job that outgrows its timeout or its runner is
   first measured: where the time goes, and whether the code's structure or the way tests run causes
   it. A timeout or capacity increase needs that measurement and a reviewed reason; it never stands
