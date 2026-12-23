@@ -67,7 +67,7 @@ source by checksum, and fail CI when its upstream security channel ships a newer
 distribution's security release is the usual signal. Example: coqui-tts builds ffmpeg with only
 WAV, MP3, and LAME, which removed 535 of the image's 749 findings, libxml2's CVE-2026-6653 among
 them, and
-`ffmpeg-current.yml` fails, on every pull request and daily, when Debian's security release moves
+`ffmpeg-current.yml` fails, on every pull request and weekly, when Debian's security release moves
 past the version the image matches.
 
 ---

@@ -41,8 +41,10 @@ done. This standard covers how good that evidence is. File-level test anti-patte
   mutation tool (Stryker for TypeScript, mutmut for Python, or equivalent) changes the code in small
   ways and checks that a test fails.
 - It runs on the modules a pull request changes, where the Policy Engine holds each module's score
-  to its baseline and to the zones (`17_Quality_Policy_Engine.md`), and nightly on a whole
-  repository, where the **mutation score** is a metric with a floor.
+  to its baseline and to the zones (`17_Quality_Policy_Engine.md`). A whole repository is mutated on
+  request, never on a schedule: when the way its tests run changes, or before its floor is raised.
+  There the **mutation score** is a metric with a floor. A scheduled run repeats the same result while
+  nothing changes, at the full cost below.
 - Surviving mutants on critical paths (authorization, money, data deletion) are findings.
 - **Cost is mutants × the cost of one test run.** Mutation testing reruns the tests once per mutant,
   so two levers matter, and they multiply: how many mutants a change touches (module boundaries:
