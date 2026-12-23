@@ -4,7 +4,7 @@
   "work": {
     "ticket": "KAN-183",
     "repository": "Drecoder/Engineering_Excellence_Playbook",
-    "problem": "Owner decision 2026-12-23: the Factory's scheduled runs are more frequent than needed and cost too much. The Playbook asks for a nightly whole-repository mutation run (14_Test_Quality.md, 17_Quality_Policy_Engine.md, quality.v1 descriptions) and gives a daily ffmpeg check as its example (13_Supply_Chain.md). The owner then widened it the same day: remove all scheduled runs from the Playbook and make the rule that checks run when something changes or when someone asks, never daily. State that rule once, change every passage that asks for a scheduled check, and replace the Playbook's own scheduled Journal run with a run on request, without removing a check, a gate or a floor."
+    "problem": "Owner decision 2026-12-23: the Factory's scheduled runs are more frequent than needed and cost too much. The Playbook asks for a nightly whole-repository mutation run (14_Test_Quality.md, 17_Quality_Policy_Engine.md, quality.v1 descriptions) and gives a daily ffmpeg check as its example (13_Supply_Chain.md). The owner then widened it the same day: remove all scheduled runs from the Playbook and make the rule that checks run when something changes or when someone asks, never daily, except security runs such as Dependabot and npm audit. State that rule once, change every passage that asks for a scheduled check, and replace the Playbook's own scheduled Journal run with a run on request, without removing a check, a gate or a floor."
   },
   "kappa": {
     "status": "consulted",
@@ -39,7 +39,7 @@
       "id": "F-0015",
       "relation": "related",
       "applies": true,
-      "reason": "The ffmpeg check this text describes is F-0015's subject. Its open preventive action adds an advisory lookup and build checks to 'the daily run'. The schedule goes, so that work, when done, runs on every pull request and on request. The version check itself is unchanged, and F-0015 stays open.",
+      "reason": "The ffmpeg check this text describes is F-0015's subject. Its open preventive action adds an advisory lookup and build checks to 'the daily run'. The check looks for security releases, so the owner's exception keeps its daily run, and that work, when done, runs there too. The version check itself is unchanged, and F-0015 stays open.",
       "reuses_correction": false
     },
     {
@@ -272,7 +272,7 @@
     "Mutation on the modules a pull request changes stays a blocking gate, so the daily evidence for changed code does not depend on a schedule."
   ],
   "uncertainty": [
-    "Some checks catch a thing that no repository change triggers: a deadline passing, a new upstream security release, live cloud drift. Without a schedule they are found at the next change or request. No history shows how long that takes.",
+    "Some checks catch a thing that no repository change triggers: a deadline passing, live cloud drift. Without a schedule they are found at the next change or request. No history shows how long that takes.",
     "A test that weakens without its module changing is found only at the next requested whole-repository run. No history shows how often that happens.",
     "Which consumer repositories ever ran a nightly whole-repository mutation run was checked by a code search for scheduled workflows, not by reading every workflow."
   ]
