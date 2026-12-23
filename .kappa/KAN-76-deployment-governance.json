@@ -1,0 +1,255 @@
+{
+  "schema_version": "kappa_learning.v1",
+  "agent": "builder",
+  "work": {
+    "ticket": "KAN-76",
+    "repository": "Drecoder/Engineering_Excellence_Playbook",
+    "problem": "Playbook #142 defines the Genesis deployment governance contract but carries no Kappa learning record, so the journal check fails, and a record cannot be added there because it must precede the change. This branch carries the same section with the record first."
+  },
+  "kappa": {
+    "status": "consulted",
+    "register_sha256": "1cea3cf0f7aaf223ccb1241e861ed6f61153e08c51876740aa03e3a503440973",
+    "journal_sha256": "be594be138b7b80eb1dbf85d4b80f4d2df12e17ee57255e00c24072d9219c22e"
+  },
+  "query": {
+    "component": "playbook",
+    "rule_ids": [
+      "00_UniversalStandards/08_Governance_Guardrails.md",
+      "AGENTS.md#Governance Rules"
+    ],
+    "fingerprints": [
+      "rule-without-control",
+      "governance-hand-written-not-generated"
+    ]
+  },
+  "result": "matches",
+  "classification": "related",
+  "findings": [
+    {
+      "id": "F-0014",
+      "relation": "related",
+      "applies": true,
+      "reason": "A written rule had no enforcement. This section is also a rule without a control today, so it states that the plan-risk evaluator, automatic deployment and new schemas need separate implementation approval, and claims no enforcement.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0019",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change adds one documentation section to 08_Governance_Guardrails.md. It does not touch the control, component or record this finding is about.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0022",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change adds one documentation section to 08_Governance_Guardrails.md. It does not touch the control, component or record this finding is about.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0027",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change adds one documentation section to 08_Governance_Guardrails.md. It does not touch the control, component or record this finding is about.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0029",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change adds one documentation section to 08_Governance_Guardrails.md. It does not touch the control, component or record this finding is about.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0030",
+      "relation": "related",
+      "applies": false,
+      "reason": "CAPA fields are not checked in CI. The section relies on the existing incident and findings processes and does not change them.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0035",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change adds one documentation section to 08_Governance_Guardrails.md. It does not touch the control, component or record this finding is about.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0037",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change adds one documentation section to 08_Governance_Guardrails.md. It does not touch the control, component or record this finding is about.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0046",
+      "relation": "related",
+      "applies": false,
+      "reason": "Earlier form of the pull request authorship gap, still open for the public EEP under F-0124. This change does not alter it.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0047",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change adds one documentation section to 08_Governance_Guardrails.md. It does not touch the control, component or record this finding is about.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0054",
+      "relation": "related",
+      "applies": true,
+      "reason": "GOV-002 is specified but was never implemented. The section therefore calls itself a target contract and says implementation and verification status require separate evidence.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0060",
+      "relation": "related",
+      "applies": true,
+      "reason": "The new section's enforcement-intent step stages controls in dry run. This finding shows some baseline constraints cannot be dry-run, so the step requires reporting an unsupported mapping and blocks promotion of that control until its mapping or a section 6 exception is approved.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0096",
+      "relation": "related",
+      "applies": false,
+      "reason": "Commit authorship copied from the owner. The commits on this branch carry the authoring agents' own identities.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0099",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change adds one documentation section to 08_Governance_Guardrails.md. It does not touch the control, component or record this finding is about.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0100",
+      "relation": "related",
+      "applies": false,
+      "reason": "Runner and inference identities were shared. The section keeps classification, approval, apply and attestation in separate roles, which agrees with that correction; no identity changes here.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0112",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change adds one documentation section to 08_Governance_Guardrails.md. It does not touch the control, component or record this finding is about.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0122",
+      "relation": "related",
+      "applies": false,
+      "reason": "Hand-written duplicate org policies in the Genesis GCP module. The section keeps policy in the EEP and enforcement in Genesis but changes no module; KAN-76 owns the correction.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0124",
+      "relation": "related",
+      "applies": true,
+      "reason": "Agent pull requests opened under the owner's account. The public EEP has no agent pull request caller, so this one is opened with the owner's credential, the exception recorded in the factory's private bindings. Its commits keep their agents' authorship.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0129",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change adds one documentation section to 08_Governance_Guardrails.md. It does not touch the control, component or record this finding is about.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0143",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change adds one documentation section to 08_Governance_Guardrails.md. It does not touch the control, component or record this finding is about.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0152",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change adds one documentation section to 08_Governance_Guardrails.md. It does not touch the control, component or record this finding is about.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0184",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change adds one documentation section to 08_Governance_Guardrails.md. It does not touch the control, component or record this finding is about.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0185",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change adds one documentation section to 08_Governance_Guardrails.md. It does not touch the control, component or record this finding is about.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0186",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change adds one documentation section to 08_Governance_Guardrails.md. It does not touch the control, component or record this finding is about.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0202",
+      "relation": "related",
+      "applies": false,
+      "reason": "GOV-013 does not cover the policy objects themselves. The section adds no control to the baseline, so this gap stays open under KAN-76.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0203",
+      "relation": "related",
+      "applies": false,
+      "reason": "No control protects the AWS budget alarm. The section adds no control to the baseline, so this gap stays open under KAN-76.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0205",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change adds one documentation section to 08_Governance_Guardrails.md. It does not touch the control, component or record this finding is about.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0206",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change adds one documentation section to 08_Governance_Guardrails.md. It does not touch the control, component or record this finding is about.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0207",
+      "relation": "related",
+      "applies": true,
+      "reason": "A Kappa record once cited a ticket key that did not exist. KAN-76 was read in Jira before this record was written.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0208",
+      "relation": "related",
+      "applies": true,
+      "reason": "Agent pushes use the owner's credential. That limit applies to this branch too; commit authorship here is attribution, not proof of identity.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0209",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change adds one documentation section to 08_Governance_Guardrails.md. It does not touch the control, component or record this finding is about.",
+      "reuses_correction": false
+    }
+  ],
+  "lessons": [
+    "A target contract must say that it is not enforced yet, or a reader takes it for a control (F-0014, F-0054).",
+    "A dry-run stage must handle constraints that cannot be dry-run: report the unsupported mapping and block promotion (F-0060).",
+    "A Kappa record cannot be added to a branch after its change is committed, so a pull request opened without one is replaced, not repaired."
+  ],
+  "uncertainty": [
+    "The section is documentation only. No plan-risk evaluator, automatic remediation or attestation exists, and no check enforces the contract.",
+    "KAN-76 is the closest existing ticket. Whether the contract needs its own ticket is the owner's decision."
+  ]
+}
