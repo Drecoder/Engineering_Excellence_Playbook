@@ -196,11 +196,21 @@ job's **low point** from samples every 2 seconds and warns under 5 GB. Both writ
   at least 4 times its longest measured run: 5 minutes for detection, 10 for secret scanning and
   Trivy, 15 for Semgrep, and 20 for jobs that build and test. The single job is bounded at 45
   minutes. A hung tool fails the gate in minutes, not after GitHub's 6-hour default.
+- **Checks run when something changes or when someone asks, never daily.** A check has no
+  `schedule` trigger; it has the change that affects it and `workflow_dispatch`. Repeating it on unchanged code
+  costs the full price again: the DDI harness's daily mutation run averaged 134 billed minutes in
+  December 2026. What no repository change triggers (a deadline, live drift) is found at the next
+  change or request, or by an alert on the event itself.
+  - **Exception: security runs may be daily.** A security run looks only for newly published
+    vulnerabilities or upstream security releases that affect code that has not changed: Dependabot,
+    `npm audit` and equivalents, or a source-built component's upstream check (`13_Supply_Chain.md`
+    §5). Its answer changes when the code does not. Tests, mutation runs, and governance, drift and
+    register checks are not security runs, even when they protect a security control.
 - **A timeout does not bound the queue.** `timeout-minutes` starts when a job starts. A job waiting
   for a runner can stay queued for up to 24 hours. Queued-job age therefore needs its own alert
   (AGENTS.md → Observability: the platform instruments itself).
-  - **Status: gap.** No queue alert exists yet. It is deferred until the repositories are public,
-    when the scheduled check runs on free GitHub-hosted minutes.
+  - **Status: gap.** No queue alert covers every repository yet. It is built on a metric or an event,
+    not on a scheduled check.
 - **A presence check must not read "nothing" by mistake.** Never test for files with
   `cmd | grep -q .` under `set -o pipefail`. When `grep` exits early, it can kill `cmd` with
   SIGPIPE, and the failed pipeline reads as "no files", which silently skips the gate. Use a

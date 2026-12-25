@@ -41,7 +41,7 @@ How it is kept honest:
 - **Append-only, enforced:** CI refuses any change that edits, deletes, or reorders an entry.
 - **Ranked and timed:** the **[CAPA register](docs/FINDINGS_REGISTER.json)** gives every finding a
   severity on a written rubric and a mandatory deadline (critical 7 days, high 30, medium 90, low
-  180); an overdue finding fails the daily run.
+  180); an overdue finding warns on every pull request and fails a run made on request.
 - **Measured:** every run reports how many control classes are proven to fail on their defect and
   how many findings are recorded as caught by a control rather than a person (an attribution
   recorded by hand for each finding in the register, not derived from the evidence).

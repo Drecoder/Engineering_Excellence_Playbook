@@ -145,6 +145,11 @@ One factory for every repository's gates (rationale in `00_UniversalStandards/15
   so it needs a reviewed reason.
 - **Every job is bounded** by `timeout-minutes`. A job's timeout does not cover time waiting in the
   queue, so queued-job age needs its own alert.
+- **Checks run when something changes or when someone asks, never daily.** The one exception is
+  a **security run**: a scan of unchanged code or its dependencies for newly published vulnerabilities
+  or upstream security releases (Dependabot, `npm audit` and equivalents). It may run daily. Tests,
+  mutation runs, and governance, drift and register checks are not security runs. Every gate on a pull
+  request stays.
 - **Find the inefficiency before buying capacity.** A job that outgrows its timeout or its runner is
   first measured: where the time goes, and whether the code's structure or the way tests run causes
   it. A timeout or capacity increase needs that measurement and a reviewed reason; it never stands
@@ -303,7 +308,8 @@ Telemetry ships with the first line of code, not after the feature works (see
   fingerprints and any earlier finding it recurs; CI resolves every reference against its source
   and rejects one that does not resolve. Remediation
   deadlines are mandatory: critical 7 days, high 30, medium 90, low 180 from the day it was found.
-  CI refuses a later due date, and an overdue open finding fails the daily run.
+  CI refuses a later due date, and an overdue open finding warns on every pull request and fails
+  a run made on request.
 - **Control effectiveness is measured, not assumed.** Every run reports the share of control
   classes proven to fail on their defect, the share of findings recorded as caught by a control
   rather than a person (an attribution set by hand, not yet verified against evidence), open
