@@ -8,11 +8,11 @@ The contract test validates the register's shape; this checks what the schema ca
 - a due date is at most the found date plus its severity's days: critical 7, high 30, medium 90,
   low 180;
 - a closed finding was closed on or after it was found;
-- an open finding past its due date is overdue: a warning on pull requests, a failure on the daily
-  run (--mode scheduled), so a deadline cannot pass silently;
+- an open finding past its due date is overdue: a warning on pull requests, a failure on a
+  run made on request (--mode request), so a deadline cannot pass silently;
 - an open finding names its ticket (`ticket`, a KAN key; KAN-60 slice 4, F-0099). A row without one
   is intake incomplete: reported, never refused, so a finding recorded while Jira is unavailable is
-  kept. Like an overdue finding it warns on pull requests and fails the daily run. Several open
+  kept. Like an overdue finding it warns on pull requests and fails a run made on request. Several open
   findings may share a ticket only when one change closes them all; the check cannot judge that, so
   it lists every shared ticket for the owner. Whether a ticket exists and agrees with its row needs
   Jira, which CI never calls; the read-only daily reconciliation (KAN-94) checks that.
@@ -32,10 +32,10 @@ For findings_register.v2 it also resolves every reference the CAPA graph will re
 It also computes the control-effectiveness metrics and production readiness: not ready while any
 critical or high finding in the security or governance category is open.
 
-    python tests/journal/register.py JOURNAL REGISTER [--mode pr|scheduled] [--today YYYY-MM-DD]
+    python tests/journal/register.py JOURNAL REGISTER [--mode pr|request] [--today YYYY-MM-DD]
 
 Prints the metrics as Markdown (also appended to $GITHUB_STEP_SUMMARY when set). Exits 1 on an
-error, or on an overdue or unlinked open finding in scheduled mode.
+error, or on an overdue or unlinked open finding in request mode.
 """
 
 import json
@@ -254,8 +254,8 @@ def main(argv: list[str]) -> int:
         mode = args[args.index("--mode") + 1]
     if "--today" in args:
         today = date.fromisoformat(args[args.index("--today") + 1])
-    if mode not in ("pr", "scheduled") or len(args) < 2:
-        print("usage: register.py JOURNAL REGISTER [--mode pr|scheduled] [--today YYYY-MM-DD]", file=sys.stderr)
+    if mode not in ("pr", "request") or len(args) < 2:
+        print("usage: register.py JOURNAL REGISTER [--mode pr|request] [--today YYYY-MM-DD]", file=sys.stderr)
         return 2
     journal = Path(args[0]).read_text(encoding="utf-8")
     register = json.loads(Path(args[1]).read_text(encoding="utf-8"))
@@ -267,12 +267,12 @@ def main(argv: list[str]) -> int:
             fh.write(text)
     for e in result["errors"]:
         print(f"::error::CAPA register: {e}")
-    level = "error" if mode == "scheduled" else "warning"
+    level = "error" if mode == "request" else "warning"
     for o in result["overdue"]:
         print(f"::{level}::CAPA register: overdue: {o}")
     for u in result["unlinked"]:
         print(f"::{level}::CAPA register: no ticket (intake incomplete): {u}")
-    if result["errors"] or (mode == "scheduled" and (result["overdue"] or result["unlinked"])):
+    if result["errors"] or (mode == "request" and (result["overdue"] or result["unlinked"])):
         return 1
     return 0
 

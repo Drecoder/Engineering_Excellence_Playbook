@@ -191,7 +191,7 @@ ON_TIME = date(2026, 11, 9)
 
 class Tickets(unittest.TestCase):
     """KAN-60 slice 4 (F-0099): an open finding names its ticket; a row without one is intake
-    incomplete, reported, warned on a pull request and failed on the daily run, never refused."""
+    incomplete, reported, warned on a pull request and failed on a run made on request, never refused."""
 
     @classmethod
     def setUpClass(cls):
@@ -228,24 +228,24 @@ class Tickets(unittest.TestCase):
         self.assertEqual(r["shared"], {"KAN-7": ["F-0002", "F-0003"]})
         self.assertIn("Shared ticket KAN-7: F-0002, F-0003", summary(r))
 
-    def test_unlinked_warns_on_a_pull_request_and_fails_the_daily_run(self):
+    def test_unlinked_warns_on_a_pull_request_and_fails_a_run_on_request(self):
         with tempfile.TemporaryDirectory() as d:
             j, r = Path(d) / "j.md", Path(d) / "r.json"
             j.write_text(JOURNAL_TEXT, encoding="utf-8")
             outs = {}
             for name, reg in (("unlinked", BASE), ("linked", _apply(lambda g: g["findings"][1].update(ticket="KAN-7")))):
                 r.write_text(json.dumps(reg), encoding="utf-8")
-                for mode in ("pr", "scheduled"):
+                for mode in ("pr", "request"):
                     out = io.StringIO()
                     with redirect_stdout(out), mock.patch("register.check", lambda *a: check(*a[:3], self.root)):
                         code = main(["x", str(j), str(r), "--mode", mode, "--today", "2026-11-09"])
                     outs[(name, mode)] = (code, out.getvalue())
         self.assertEqual(outs[("unlinked", "pr")][0], 0)
         self.assertIn("::warning::CAPA register: no ticket (intake incomplete): F-0002", outs[("unlinked", "pr")][1])
-        self.assertEqual(outs[("unlinked", "scheduled")][0], 1)
-        self.assertIn("::error::CAPA register: no ticket (intake incomplete): F-0002", outs[("unlinked", "scheduled")][1])
-        self.assertEqual((outs[("linked", "pr")][0], outs[("linked", "scheduled")][0]), (0, 0))
-        self.assertIn("| Open findings with no ticket (intake incomplete) | 0 of 1 |", outs[("linked", "scheduled")][1])
+        self.assertEqual(outs[("unlinked", "request")][0], 1)
+        self.assertIn("::error::CAPA register: no ticket (intake incomplete): F-0002", outs[("unlinked", "request")][1])
+        self.assertEqual((outs[("linked", "pr")][0], outs[("linked", "request")][0]), (0, 0))
+        self.assertIn("| Open findings with no ticket (intake incomplete) | 0 of 1 |", outs[("linked", "request")][1])
 
 
 def _apply(mutate):

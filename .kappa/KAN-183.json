@@ -1,0 +1,279 @@
+{
+  "schema_version": "kappa_learning.v1",
+  "agent": "builder",
+  "work": {
+    "ticket": "KAN-183",
+    "repository": "Drecoder/Engineering_Excellence_Playbook",
+    "problem": "Owner decision 2026-12-23: the Factory's scheduled runs are more frequent than needed and cost too much. The Playbook asks for a nightly whole-repository mutation run (14_Test_Quality.md, 17_Quality_Policy_Engine.md, quality.v1 descriptions) and gives a daily ffmpeg check as its example (13_Supply_Chain.md). The owner then widened it the same day: remove all scheduled runs from the Playbook and make the rule that checks run when something changes or when someone asks, never daily, except security runs such as Dependabot and npm audit. State that rule once, change every passage that asks for a scheduled check, and replace the Playbook's own scheduled Journal run with a run on request, without removing a check, a gate or a floor."
+  },
+  "kappa": {
+    "status": "consulted",
+    "register_sha256": "1cea3cf0f7aaf223ccb1241e861ed6f61153e08c51876740aa03e3a503440973",
+    "journal_sha256": "be594be138b7b80eb1dbf85d4b80f4d2df12e17ee57255e00c24072d9219c22e"
+  },
+  "query": {
+    "component": "playbook",
+    "rule_ids": [
+      "00_UniversalStandards/14_Test_Quality.md#Mutation Testing: Do the Tests Notice?",
+      "AGENTS.md#Test Quality Rules",
+      "AGENTS.md#Supply Chain Rules",
+      "AGENTS.md#CI Rules",
+      "AGENTS.md#Observability Rules"
+    ],
+    "fingerprints": [
+      "source-build-tracked-by-version-only",
+      "mutation-runner-resource-limit"
+    ]
+  },
+  "result": "matches",
+  "classification": "related",
+  "findings": [
+    {
+      "id": "F-0014",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change edits how often mutation and the ffmpeg check are described as running; it does not touch this finding's control, component or row.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0015",
+      "relation": "related",
+      "applies": true,
+      "reason": "The ffmpeg check this text describes is F-0015's subject. Its open preventive action adds an advisory lookup and build checks to 'the daily run'. The check looks for security releases, so the owner's exception keeps its daily run, and that work, when done, runs there too. The version check itself is unchanged, and F-0015 stays open.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0017",
+      "relation": "related",
+      "applies": true,
+      "reason": "Its correction is the register's deadline check, which fails a scheduled run on an overdue finding. The check stays and its schedule goes: pull requests and pushes to main warn, and a run made on request fails.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0019",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change edits how often mutation and the ffmpeg check are described as running; it does not touch this finding's control, component or row.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0022",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change edits how often mutation and the ffmpeg check are described as running; it does not touch this finding's control, component or row.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0029",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change edits how often mutation and the ffmpeg check are described as running; it does not touch this finding's control, component or row.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0030",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change edits how often mutation and the ffmpeg check are described as running; it does not touch this finding's control, component or row.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0035",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change edits how often mutation and the ffmpeg check are described as running; it does not touch this finding's control, component or row.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0037",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change edits how often mutation and the ffmpeg check are described as running; it does not touch this finding's control, component or row.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0045",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change edits how often mutation and the ffmpeg check are described as running; it does not touch this finding's control, component or row.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0046",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change edits how often mutation and the ffmpeg check are described as running; it does not touch this finding's control, component or row.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0047",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change edits how often mutation and the ffmpeg check are described as running; it does not touch this finding's control, component or row.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0060",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change edits how often mutation and the ffmpeg check are described as running; it does not touch this finding's control, component or row.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0087",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change edits how often mutation and the ffmpeg check are described as running; it does not touch this finding's control, component or row.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0089",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change edits how often mutation and the ffmpeg check are described as running; it does not touch this finding's control, component or row.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0096",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change edits how often mutation and the ffmpeg check are described as running; it does not touch this finding's control, component or row.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0098",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change edits how often mutation and the ffmpeg check are described as running; it does not touch this finding's control, component or row.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0099",
+      "relation": "related",
+      "applies": true,
+      "reason": "Work needs a ticket before it starts. KAN-183 was created on the board before this record.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0100",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change edits how often mutation and the ffmpeg check are described as running; it does not touch this finding's control, component or row.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0112",
+      "relation": "related",
+      "applies": true,
+      "reason": "Its correction fails a push to main and the scheduled run on an unprojected capa issue. The push check is unchanged; the scheduled run becomes a run on request.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0115",
+      "relation": "related",
+      "applies": true,
+      "reason": "The harness's daily whole-repository mutation run is what the owner ended on 2026-12-23. This change makes the standard say what now runs: on request. F-0115 stays open until one complete requested run passes with its fix.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0124",
+      "relation": "related",
+      "applies": true,
+      "reason": "This repository has no ddi-factory caller, so this pull request also opens under the owner's account, as earlier Playbook pull requests did. It is not fixed here.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0129",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change edits how often mutation and the ffmpeg check are described as running; it does not touch this finding's control, component or row.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0143",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change edits how often mutation and the ffmpeg check are described as running; it does not touch this finding's control, component or row.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0152",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change edits how often mutation and the ffmpeg check are described as running; it does not touch this finding's control, component or row.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0184",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change edits how often mutation and the ffmpeg check are described as running; it does not touch this finding's control, component or row.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0186",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change edits how often mutation and the ffmpeg check are described as running; it does not touch this finding's control, component or row.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0202",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change edits how often mutation and the ffmpeg check are described as running; it does not touch this finding's control, component or row.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0203",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change edits how often mutation and the ffmpeg check are described as running; it does not touch this finding's control, component or row.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0205",
+      "relation": "related",
+      "applies": true,
+      "reason": "Same lesson about cost: a recurring run needs a measured cost against what it finds. The measured figures are on KAN-183.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0206",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change edits how often mutation and the ffmpeg check are described as running; it does not touch this finding's control, component or row.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0207",
+      "relation": "related",
+      "applies": true,
+      "reason": "This record names KAN-183, which Jira had already assigned when it was written.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0208",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change edits how often mutation and the ffmpeg check are described as running; it does not touch this finding's control, component or row.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0209",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "This change edits how often mutation and the ffmpeg check are described as running; it does not touch this finding's control, component or row.",
+      "reuses_correction": false
+    }
+  ],
+  "lessons": [
+    "The harness's daily whole-repository mutation run averaged 134 billed minutes; no Playbook rule or gate read its result between changes.",
+    "Mutation on the modules a pull request changes stays a blocking gate, so the daily evidence for changed code does not depend on a schedule."
+  ],
+  "uncertainty": [
+    "Some checks catch a thing that no repository change triggers: a deadline passing, live cloud drift. Without a schedule they are found at the next change or request. No history shows how long that takes.",
+    "A test that weakens without its module changing is found only at the next requested whole-repository run. No history shows how often that happens.",
+    "Which consumer repositories ever ran a nightly whole-repository mutation run was checked by a code search for scheduled workflows, not by reading every workflow."
+  ]
+}
