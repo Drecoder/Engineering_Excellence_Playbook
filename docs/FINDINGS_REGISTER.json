@@ -3147,7 +3147,9 @@
       "detected_by": "person",
       "found": "2026-12-25",
       "due": "2027-03-25",
-      "status": "open",
+      "status": "fixed",
+      "closed": "2026-12-26",
+      "verification": "aws-builder-agent #51 and gcp-reviewer-agent #17 register the loader hook. test/telemetry-export.e2e.test.ts in both repositories requires the log line to reach a local OTLP collector with the trace's ID; it fails without the hook, passed in both TypeScript gates (runs 51836444766 and 51837897760), and passed again on both merged main branches on 2026-12-26 (CAPA_EVIDENCE 2026-12-26; KAN-68). Not verified: export to a collector over TLS.",
       "refs": {
         "rule_ids": [
           "AGENTS.md#Observability Rules"
@@ -3171,7 +3173,9 @@
       "detected_by": "person",
       "found": "2026-12-25",
       "due": "2027-03-25",
-      "status": "open",
+      "status": "fixed",
+      "closed": "2026-12-26",
+      "verification": "aws-builder-agent #51 and gcp-reviewer-agent #17 flush on a normal exit. test/telemetry-export.e2e.test.ts in both repositories requires a run that ends normally to deliver its log line, trace and metrics; it fails without the flush, passed in both TypeScript gates (runs 51836444766 and 51837897760), and passed again on both merged main branches on 2026-12-26 (CAPA_EVIDENCE 2026-12-26; KAN-68). Not verified: export to a collector over TLS.",
       "refs": {
         "rule_ids": [
           "AGENTS.md#Observability Rules"
@@ -3195,7 +3199,9 @@
       "detected_by": "person",
       "found": "2026-12-25",
       "due": "2027-03-25",
-      "status": "open",
+      "status": "fixed",
+      "closed": "2026-12-26",
+      "verification": "aws-builder-agent #52 keeps the run's own exit code when a signal arrives during the flush. test/bootstrap.test.ts fails with the old handler, passed in the TypeScript gate (run 51837908993), and passed again on the merged main on 2026-12-26 (CAPA_EVIDENCE 2026-12-26; KAN-68). Not verified: SIGTERM and SIGINT arriving together.",
       "refs": {
         "rule_ids": [
           "AGENTS.md#Agent Rules",
