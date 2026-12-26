@@ -3201,3 +3201,96 @@ Status: open.
   thread)
   - Related: F-0219 (the Relay snapshot cannot be read, which limits acquisition)
 - **Status:** open.
+
+## 2026-12-25: The Builder and the Reviewer never exported their logs, and no log line carried a trace ID
+
+- **Rule:** Every service emits traces, metrics and logs over OTLP, and every log line carries
+  `trace_id` and `span_id` (`AGENTS.md`, Observability Rules).
+- **Problem:** In both services, log lines were written to standard output only. None reached the
+  OTLP collector, and none carried a `trace_id`, so a log line could not be linked to its trace.
+  Nothing reported the gap.
+- **Detection:** An agent ran each service against a local OTLP collector while working through the
+  owner's review of aws-builder-agent #32, and saw traces and metrics arrive without logs. No
+  control caught it: the existing tests checked the trace shape in memory, not what reached a
+  collector.
+- **Root cause:** `pino` is imported as an ES module. OpenTelemetry can patch an ES module only
+  through its loader hook, and neither service registered that hook, so the log instrumentation was
+  enabled but never applied.
+- **Correction:** `src/telemetry/bootstrap.ts` registers the hook, for `pino` only, before the
+  application loads: aws-builder-agent #51 and gcp-reviewer-agent #17.
+- **Preventive action:** `test/telemetry-export.e2e.test.ts` in both repositories compiles the
+  service, runs it against a local OTLP collector, and requires the log line, the trace and the
+  metrics to arrive with the same trace ID. The TypeScript gate runs it on every pull request.
+- **Verification:** The test fails when the hook is removed and passes with it. It passed in the
+  TypeScript gate of both pull requests, and again on both merged `main` branches (3b60037 and
+  a796b9e) on 2026-12-26. Not verified: export to a collector over TLS.
+- **Evidence:**
+  [Drecoder/Engineering_Excellence_Playbook#231](https://github.com/Drecoder/Engineering_Excellence_Playbook/issues/231)
+  (the finding); [aws-builder-agent #51](https://github.com/Drecoder/aws-builder-agent/pull/51),
+  gate run [51836444766](https://github.com/Drecoder/aws-builder-agent/actions/runs/51836444766);
+  [gcp-reviewer-agent #17](https://github.com/Drecoder/gcp-reviewer-agent/pull/17), gate run
+  [51837897760](https://github.com/Drecoder/gcp-reviewer-agent/actions/runs/51837897760). Related:
+  F-0006 (the telemetry setup is copied across services, which is why both had the defect).
+- **Status:** open.
+
+## 2026-12-25: A Builder or Reviewer run that ended normally lost the telemetry it had not yet sent
+
+- **Rule:** Every service emits traces, metrics and logs over OTLP, and a verification result counts
+  only when it exists as telemetry (`AGENTS.md`, Observability Rules).
+- **Problem:** OpenTelemetry sends telemetry in batches. A run that ended normally exited without
+  sending its last batch, so a short run lost all of its traces and metrics, and a longer one lost
+  its final part. Nothing reported the loss.
+- **Detection:** An agent found it while testing the log export correction against a local OTLP
+  collector: nothing arrived from a short run. No control caught it.
+- **Root cause:** Only the SIGTERM and SIGINT handlers shut the SDK down. That suits a long-running
+  service, but both agents run one task and exit, a path that never flushed.
+- **Correction:** `src/telemetry/bootstrap.ts` also flushes on `beforeExit`: aws-builder-agent #51
+  and gcp-reviewer-agent #17. A failed flush does not change the run's exit code.
+- **Preventive action:** `test/telemetry-export.e2e.test.ts` in both repositories lets the run end
+  normally and requires its log line, trace and metrics to reach the collector. The TypeScript gate
+  runs it on every pull request.
+- **Verification:** The test fails when the flush is removed and passes with it. It passed in the
+  TypeScript gate of both pull requests, and again on both merged `main` branches (3b60037 and
+  a796b9e) on 2026-12-26. With a collector that refuses connections the run exits at once; with one
+  that never answers it exits after about 10 seconds. Not verified: export to a collector over TLS.
+- **Evidence:**
+  [Drecoder/Engineering_Excellence_Playbook#232](https://github.com/Drecoder/Engineering_Excellence_Playbook/issues/232)
+  (the finding); [aws-builder-agent #51](https://github.com/Drecoder/aws-builder-agent/pull/51),
+  gate run [51836444766](https://github.com/Drecoder/aws-builder-agent/actions/runs/51836444766);
+  [gcp-reviewer-agent #17](https://github.com/Drecoder/gcp-reviewer-agent/pull/17), gate run
+  [51837897760](https://github.com/Drecoder/gcp-reviewer-agent/actions/runs/51837897760). Related:
+  F-0006 (the telemetry setup is copied across services, which is why both had the defect).
+- **Status:** open.
+
+## 2026-12-25: A signal during the final telemetry flush made a failed Builder run exit as a success
+
+- **Rule:** Agents fail closed, and a run that gives up ends in a terminal failed state
+  (`AGENTS.md`, Agent Rules). The exit code is how a caller reads that state.
+- **Problem:** The signal handler ended the process with an explicit exit code 0. Once a finished
+  run stayed alive to send its last telemetry (aws-builder-agent #51), up to about 10 seconds when
+  the collector never answers, a SIGTERM or SIGINT in that window replaced the run's failure code
+  with 0. The Builder's `main` had this from 2026-12-25 to 2026-12-26. The Reviewer had the same
+  handler, but its flush and this correction merged together, so its `main` never had the window.
+- **Detection:** An agent found it while answering the owner's review of aws-builder-agent #51, and
+  reproduced it by sending SIGTERM during the flush: exit code 3 became 0. No control caught it, and
+  #51 had merged with every gate green.
+- **Root cause:** The handler called `process.exit(0)`, which overrides the exit code the run has
+  already set. It was harmless while a finished run exited at once. The flush added in #51 opened
+  the window, and #51 did not re-check the handler against it.
+- **Correction:** The handler calls `process.exit()` without a code, so the run's own exit code
+  stands: aws-builder-agent #52, and gcp-reviewer-agent #17 for the same handler there. A run
+  stopped by a signal before it has set a code still exits 0, as before.
+- **Preventive action:** `test/bootstrap.test.ts` in both repositories sends a signal while a failed
+  run is flushing and requires the run's exit code to be kept. The TypeScript gate runs it on every
+  pull request.
+- **Verification:** The test fails with the old handler and passes with the new one. Live, with a
+  collector that never answers and SIGTERM sent during the flush, exit code 3 stays 3. The test
+  passed in the TypeScript gate of both pull requests, and again on both merged `main` branches
+  (3b60037 and a796b9e) on 2026-12-26. Not verified: SIGTERM and SIGINT arriving together.
+- **Evidence:**
+  [Drecoder/Engineering_Excellence_Playbook#233](https://github.com/Drecoder/Engineering_Excellence_Playbook/issues/233)
+  (the finding); [aws-builder-agent #52](https://github.com/Drecoder/aws-builder-agent/pull/52),
+  gate run [51837908993](https://github.com/Drecoder/aws-builder-agent/actions/runs/51837908993);
+  [gcp-reviewer-agent #17](https://github.com/Drecoder/gcp-reviewer-agent/pull/17), gate run
+  [51837897760](https://github.com/Drecoder/gcp-reviewer-agent/actions/runs/51837897760).
+- **Status:** open.

@@ -146,3 +146,38 @@
 - Revision: 8a001f45ed1f91f38c764c4d384a7e2a73722c6c
 - CI: <https://github.com/Drecoder/stakeholder-relay/actions/runs/49389449305>
 - Observation: Run 49389449305 (workflow_dispatch on main 8a001f4, owner-approved 20:49Z) succeeded: acquire (read-only) then publish, which published release snapshot-49389449305-1 at 20:50:05Z, tag commit 8a001f4, after its own consumer check. A Claude Code cloud session then fetched both assets over the REST release-asset route (GET /repos/Drecoder/stakeholder-relay/releases/assets/{id}, served through the allowlisted GitHub hosts, no new network permission) with SHA-256 matching GitHub's recorded asset digests: manifest.json d5a843fe…b934, snapshot-49389449305-1.tar.gz 36cb2462…6b28. `snapshot_release.py verify` taken from main at 8a001f4 accepted them at 20:50:45Z (4 files; tag, run, source repository and tag commit consistent; generated_at 20:49:47Z inside the 26 h window; coverage fastapi/fastapi complete, equal to the ranked configuration on main, which an unscoped dispatch acquires). On the same assets it refused a tampered bundle (bundle_digest_mismatch), a wrong tag commit (tag_commit_mismatch), a 3.6 s freshness window (stale) and the full 18-repository portfolio (expected_repository_missing); no credential pattern appears in the extracted files. `gh release download` itself was refused in the session because it uses GraphQL; the REST route served the same bytes.
+
+## 2026-12-26: F-0231 — The Builder's logs reach a collector with their trace ID
+
+- PR: <https://github.com/Drecoder/aws-builder-agent/pull/51>
+- Revision: 3e87f9bfffa3730ac25b596814ae3dc21b1c29e6
+- CI: <https://github.com/Drecoder/aws-builder-agent/actions/runs/51836444766>
+- Observation: The run's TypeScript gate passed with test/telemetry-export.e2e.test.ts included. The test requires the log line to reach a local OTLP collector with the trace's ID, and fails when the loader hook is removed. An agent re-ran the test on the merged main (3b60037) on 2026-12-26 and it passed.
+
+## 2026-12-26: F-0231 — The Reviewer's logs reach a collector with their trace ID
+
+- PR: <https://github.com/Drecoder/gcp-reviewer-agent/pull/17>
+- Revision: db7bf366a7bff3305fd316daaf12610f312c595f
+- CI: <https://github.com/Drecoder/gcp-reviewer-agent/actions/runs/51837897760>
+- Observation: The run's TypeScript gate passed with test/telemetry-export.e2e.test.ts included. The test requires the log line to reach a local OTLP collector with the trace's ID, and fails when the loader hook is removed. An agent re-ran the test on the merged main (a796b9e) on 2026-12-26 and it passed.
+
+## 2026-12-26: F-0232 — A Builder run that ends normally delivers its telemetry
+
+- PR: <https://github.com/Drecoder/aws-builder-agent/pull/51>
+- Revision: 3e87f9bfffa3730ac25b596814ae3dc21b1c29e6
+- CI: <https://github.com/Drecoder/aws-builder-agent/actions/runs/51836444766>
+- Observation: The run's TypeScript gate passed with test/telemetry-export.e2e.test.ts included. The test lets the run end normally and requires its log line, trace and metrics at a local OTLP collector, and fails when the flush is removed. An agent re-ran the test on the merged main (3b60037) on 2026-12-26 and it passed.
+
+## 2026-12-26: F-0232 — A Reviewer run that ends normally delivers its telemetry
+
+- PR: <https://github.com/Drecoder/gcp-reviewer-agent/pull/17>
+- Revision: db7bf366a7bff3305fd316daaf12610f312c595f
+- CI: <https://github.com/Drecoder/gcp-reviewer-agent/actions/runs/51837897760>
+- Observation: The run's TypeScript gate passed with test/telemetry-export.e2e.test.ts included. The test lets the run end normally and requires its log line, trace and metrics at a local OTLP collector, and fails when the flush is removed. An agent re-ran the test on the merged main (a796b9e) on 2026-12-26 and it passed.
+
+## 2026-12-26: F-0233 — A failed Builder run keeps its exit code when a signal arrives during the flush
+
+- PR: <https://github.com/Drecoder/aws-builder-agent/pull/52>
+- Revision: 4ee8b2a1bbcafde348f3a7e9795b79de6e314d32
+- CI: <https://github.com/Drecoder/aws-builder-agent/actions/runs/51837908993>
+- Observation: The run's TypeScript gate passed with test/bootstrap.test.ts included. The test sends a signal while a failed run is flushing and requires its exit code to be kept, and fails with the old handler. A live run with SIGTERM during the flush kept exit code 3; the old handler gave 0. An agent re-ran the test on the merged main (3b60037) on 2026-12-26 and it passed.
