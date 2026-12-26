@@ -1,0 +1,267 @@
+{
+  "schema_version": "kappa_learning.v1",
+  "agent": "builder",
+  "work": {
+    "ticket": "KAN-68",
+    "repository": "Drecoder/Engineering_Excellence_Playbook",
+    "problem": "Register the three telemetry defects corrected under KAN-68 (issues #231, #232, #233) and record their closure. The owner decided on 2026-12-26 to register them once aws-builder-agent #52 and gcp-reviewer-agent #17 were merged; both merged that day. This change commits the projector's output, adds the CI evidence, and marks the rows fixed."
+  },
+  "kappa": {
+    "status": "consulted",
+    "register_sha256": "1cea3cf0f7aaf223ccb1241e861ed6f61153e08c51876740aa03e3a503440973",
+    "journal_sha256": "be594be138b7b80eb1dbf85d4b80f4d2df12e17ee57255e00c24072d9219c22e"
+  },
+  "query": {
+    "component": "playbook",
+    "rule_ids": [
+      "AGENTS.md#Observability Rules",
+      "AGENTS.md#Agent Rules"
+    ],
+    "fingerprints": [
+      "telemetry-setup-copied",
+      "log-export-hook-unregistered",
+      "telemetry-not-flushed-on-exit",
+      "signal-handler-overrides-exit-code"
+    ]
+  },
+  "result": "matches",
+  "classification": "related",
+  "findings": [
+    {
+      "id": "F-0006",
+      "relation": "related",
+      "applies": true,
+      "reason": "Open. The Builder and the Reviewer carry copies of the same telemetry setup, so one defect was present in both and each correction had to be made twice. The new entries name it; its own correction (shared packages, KAN-7) is not made here.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0014",
+      "relation": "related",
+      "applies": true,
+      "reason": "The journal and the evidence log are only appended to; the append-only checks cover this change as they are.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0017",
+      "relation": "related",
+      "applies": true,
+      "reason": "Each new row takes its due date from the rubric (medium, found 2026-12-25, due 2027-03-25). The severities are the agent's proposal and the owner's to change.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0019",
+      "relation": "related",
+      "applies": true,
+      "reason": "detected_by is a claim set by hand. An agent running the services found all three and no automated control did, so the rows say person.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0022",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Not touched: this change appends three findings and their evidence, and changes no rule, control, contract or workflow.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0029",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Not touched: this change appends three findings and their evidence, and changes no rule, control, contract or workflow.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0030",
+      "relation": "related",
+      "applies": false,
+      "reason": "Which CAPA fields are checked does not change; the projector refuses an issue that lacks one.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0035",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Not touched: this change appends three findings and their evidence, and changes no rule, control, contract or workflow.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0037",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Not touched: this change appends three findings and their evidence, and changes no rule, control, contract or workflow.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0046",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Not touched: this change appends three findings and their evidence, and changes no rule, control, contract or workflow.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0047",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Not touched: this change appends three findings and their evidence, and changes no rule, control, contract or workflow.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0060",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Not touched: this change appends three findings and their evidence, and changes no rule, control, contract or workflow.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0087",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Not touched: this change appends three findings and their evidence, and changes no rule, control, contract or workflow.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0089",
+      "relation": "related",
+      "applies": true,
+      "reason": "The entries and rows are the projector's output, not a hand copy, so no text is cut. The closure fields are a separate commit.",
+      "reuses_correction": true,
+      "revalidation": "Ran capa_project.py on the live capa issues on 2026-12-26 against main 6a0d6b9, committed its output unedited, and --check then reports every capa issue projected."
+    },
+    {
+      "id": "F-0096",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Not touched: this change appends three findings and their evidence, and changes no rule, control, contract or workflow.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0098",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Not touched: this change appends three findings and their evidence, and changes no rule, control, contract or workflow.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0099",
+      "relation": "related",
+      "applies": true,
+      "reason": "All three issues name KAN-68, the ticket that carried the corrections, so the rows are linked at intake.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0100",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Not touched: this change appends three findings and their evidence, and changes no rule, control, contract or workflow.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0112",
+      "relation": "related",
+      "applies": true,
+      "reason": "The findings were filed as capa issues first, so their IDs are the issue numbers and the projector's check covers them.",
+      "reuses_correction": true,
+      "revalidation": "journal.yml still runs capa_project.py --check, in fail mode on a push to main; it passes locally on this result."
+    },
+    {
+      "id": "F-0124",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Not touched: this change appends three findings and their evidence, and changes no rule, control, contract or workflow.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0129",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Not touched: this change appends three findings and their evidence, and changes no rule, control, contract or workflow.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0143",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Not touched: this change appends three findings and their evidence, and changes no rule, control, contract or workflow.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0152",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Not touched: this change appends three findings and their evidence, and changes no rule, control, contract or workflow.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0184",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Not touched: this change appends three findings and their evidence, and changes no rule, control, contract or workflow.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0186",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Not touched: this change appends three findings and their evidence, and changes no rule, control, contract or workflow.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0202",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Not touched: this change appends three findings and their evidence, and changes no rule, control, contract or workflow.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0203",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Not touched: this change appends three findings and their evidence, and changes no rule, control, contract or workflow.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0205",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Not touched: this change appends three findings and their evidence, and changes no rule, control, contract or workflow.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0206",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Not touched: this change appends three findings and their evidence, and changes no rule, control, contract or workflow.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0207",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Not touched: this change appends three findings and their evidence, and changes no rule, control, contract or workflow.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0208",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Not touched: this change appends three findings and their evidence, and changes no rule, control, contract or workflow.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0209",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Not touched: this change appends three findings and their evidence, and changes no rule, control, contract or workflow.",
+      "reuses_correction": false
+    }
+  ],
+  "lessons": [
+    "Telemetry setup that is enabled is not telemetry that arrives: only a test that receives it at a collector showed the missing logs and the lost last batch.",
+    "A change that lengthens a process's shutdown must re-check every exit path: the flush added in aws-builder-agent #51 turned a harmless exit code into a wrong one.",
+    "A setup copied across services copies its defects, so a defect found in one copy is checked in the others."
+  ],
+  "uncertainty": [
+    "Export to a collector over TLS is not verified.",
+    "How long the logs had been missing is not established.",
+    "The verification is the corrected repositories' CI and an agent's local runs; the rows say fixed, not proven."
+  ]
+}
