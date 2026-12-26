@@ -3138,6 +3138,78 @@
       },
       "issue": "Drecoder/Engineering_Excellence_Playbook#222",
       "ticket": "KAN-171"
+    },
+    {
+      "id": "F-0231",
+      "journal": "## 2026-12-25: The Builder and the Reviewer never exported their logs, and no log line carried a trace ID",
+      "category": "reliability",
+      "severity": "medium",
+      "detected_by": "person",
+      "found": "2026-12-25",
+      "due": "2027-03-25",
+      "status": "open",
+      "refs": {
+        "rule_ids": [
+          "AGENTS.md#Observability Rules"
+        ],
+        "components": [
+          "aws-builder-agent",
+          "gcp-reviewer-agent"
+        ],
+        "fingerprints": [
+          "log-export-hook-unregistered"
+        ]
+      },
+      "issue": "Drecoder/Engineering_Excellence_Playbook#231",
+      "ticket": "KAN-68"
+    },
+    {
+      "id": "F-0232",
+      "journal": "## 2026-12-25: A Builder or Reviewer run that ended normally lost the telemetry it had not yet sent",
+      "category": "reliability",
+      "severity": "medium",
+      "detected_by": "person",
+      "found": "2026-12-25",
+      "due": "2027-03-25",
+      "status": "open",
+      "refs": {
+        "rule_ids": [
+          "AGENTS.md#Observability Rules"
+        ],
+        "components": [
+          "aws-builder-agent",
+          "gcp-reviewer-agent"
+        ],
+        "fingerprints": [
+          "telemetry-not-flushed-on-exit"
+        ]
+      },
+      "issue": "Drecoder/Engineering_Excellence_Playbook#232",
+      "ticket": "KAN-68"
+    },
+    {
+      "id": "F-0233",
+      "journal": "## 2026-12-25: A signal during the final telemetry flush made a failed Builder run exit as a success",
+      "category": "reliability",
+      "severity": "medium",
+      "detected_by": "person",
+      "found": "2026-12-25",
+      "due": "2027-03-25",
+      "status": "open",
+      "refs": {
+        "rule_ids": [
+          "AGENTS.md#Agent Rules",
+          "AGENTS.md#Observability Rules"
+        ],
+        "components": [
+          "aws-builder-agent"
+        ],
+        "fingerprints": [
+          "signal-handler-overrides-exit-code"
+        ]
+      },
+      "issue": "Drecoder/Engineering_Excellence_Playbook#233",
+      "ticket": "KAN-68"
     }
   ],
   "controls": [
