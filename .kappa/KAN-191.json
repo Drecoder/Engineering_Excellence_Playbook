@@ -1,0 +1,244 @@
+{
+  "schema_version": "kappa_learning.v1",
+  "agent": "builder",
+  "work": {
+    "ticket": "KAN-191",
+    "repository": "Drecoder/Engineering_Excellence_Playbook",
+    "problem": "Gates run as one job per stack on hosted runners, where each job is billed rounded up to a minute, and superseded pull request runs keep running. The CI rules allow one job only on private runner pools. The owner approved one Playbook rule change for this on 2026-12-28."
+  },
+  "kappa": {
+    "status": "consulted",
+    "register_sha256": "4938c512eeb06781a2bb61837edd0f0e9f7225e97d4330a4100a1e609a596029",
+    "journal_sha256": "a87f4bfe482a92502d0655d04bf417aaf89e7d6392e111910846e0406366abce"
+  },
+  "query": {
+    "component": "playbook",
+    "rule_ids": [
+      "AGENTS.md#CI Rules"
+    ],
+    "fingerprints": [
+      "required-check-skipped-as-pass",
+      "skipped-check-counts-as-pass",
+      "verdict-not-required",
+      "actions-billing-blocked"
+    ]
+  },
+  "result": "matches",
+  "classification": "related",
+  "findings": [
+    {
+      "id": "F-0014",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Read and not applicable: the journal is not edited by this change.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0019",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Read and not applicable: The control-catch metric measures a recorded attribution. This change only edits the text of two CI rules and touches no contract, control, workflow or record.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0022",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Read and not applicable: The board ticket's format had no contract. This change only edits the text of two CI rules and touches no contract, control, workflow or record.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0029",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Read and not applicable: builder.spec.v1 and the price table have no contract. This change only edits the text of two CI rules and touches no contract, control, workflow or record.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0030",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Read and not applicable: The journal's CAPA fields are not checked. This change only edits the text of two CI rules and touches no contract, control, workflow or record.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0035",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Read and not applicable: Playbook pin bumps cannot pass the vendored-contracts check. This change only edits the text of two CI rules and touches no contract, control, workflow or record.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0037",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Read and not applicable: The playbook sync PR names the wrong source. This change only edits the text of two CI rules and touches no contract, control, workflow or record.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0045",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Read and not applicable: retries on image downloads. This change does not touch image builds or downloads.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0046",
+      "relation": "related",
+      "applies": true,
+      "reason": "Same identity gap as F-0124: this repository's pull requests still show the owner as author. Commits are authored as the agent.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0047",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Read and not applicable: dependency_patch promoted to L3 below its interim evidence target. This change only edits the text of two CI rules and touches no contract, control, workflow or record.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0048",
+      "relation": "related",
+      "applies": true,
+      "reason": "The rule being changed depends on this correction. In one-job shape every per-stack job is skipped, and GitHub counts a skipped required check as passing, so the new text requires the Gates verdict check on the protected branch before a caller sets single-job.",
+      "reuses_correction": true,
+      "revalidation": "Read live on 2026-12-28 with the branch rules API: software-factory-specs, Genesis, coqui-tts and compliance-authority require 'gates / Gates verdict'; aws-builder-agent, gcp-reviewer-agent and agent-notepad do not, and rig requires no check. The verdict self-test (23 cases) passes on sovereign-vpc-gcp #109."
+    },
+    {
+      "id": "F-0060",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Read and not applicable: The governance baseline stages guardrails that cannot run in dry run. This change only edits the text of two CI rules and touches no contract, control, workflow or record.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0096",
+      "relation": "related",
+      "applies": true,
+      "reason": "Commits here use the configured agent identity, not an author copied from history.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0099",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Read and not applicable: Fourteen fixed findings had no ticket, and a Done ticket sat over an open finding. This change only edits the text of two CI rules and touches no contract, control, workflow or record.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0123",
+      "relation": "related",
+      "applies": true,
+      "reason": "The same hazard in one repository: required checks that can be skipped without the verdict. It is why the rule makes the verdict a precondition instead of advice. The Genesis ruleset now lists the verdict; the finding's SAST part is not changed here and the finding stays open.",
+      "reuses_correction": true,
+      "revalidation": "Read live on 2026-12-28 with the branch rules API: main in Genesis requires 'gates / Gates verdict'."
+    },
+    {
+      "id": "F-0124",
+      "relation": "related",
+      "applies": true,
+      "reason": "The Playbook still has no caller for the App that opens agent pull requests, so this pull request is opened through the owner's connection and says it is agent-authored. The owner approved opening it on 2026-12-28 and merges it.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0129",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Read and not applicable: Copies of the shared agent skills drifted from their canonical source. This change only edits the text of two CI rules and touches no contract, control, workflow or record.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0131",
+      "relation": "related",
+      "applies": true,
+      "reason": "Actions billing stopped private-repository jobs again on 2026-12-28. This change lowers the minutes each pull request uses. It adds no spend warning, so it does not close the finding.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0143",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Read and not applicable: the metric index row for queue age. No metric is added, renamed or removed here.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0152",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Read and not applicable: Genesis carries acceptance tests for three GCP applications that no ticket or roadmap item defines. This change only edits the text of two CI rules and touches no contract, control, workflow or record.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0184",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Read and not applicable: No factory store has a restore procedure or a restore test, and the orchestrator's design record cites a recovery runbook that does not exist. This change only edits the text of two CI rules and touches no contract, control, workflow or record.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0186",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Read and not applicable: GitHub is the only authoritative copy of the factory's Shared Intelligence (journal, register, CAPA evidence, handoffs). This change only edits the text of two CI rules and touches no contract, control, workflow or record.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0202",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Read and not applicable: GOV-013's AWS statements do not protect the service control policies themselves. This change only edits the text of two CI rules and touches no contract, control, workflow or record.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0203",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Read and not applicable: No control protects the AWS budget alarm from deletion or change inside an account. This change only edits the text of two CI rules and touches no contract, control, workflow or record.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0205",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Read and not applicable: The comprehension evaluation ran at about 14 times its budget, and the budget was not enforced. This change only edits the text of two CI rules and touches no contract, control, workflow or record.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0206",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Read and not applicable: The product-owner intelligence record persists a pointer to its RC1 to RC12 recommendations instead of their content. This change only edits the text of two CI rules and touches no contract, control, workflow or record.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0207",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Read and not applicable: The Kappa record for the factory_record skill update cited a ticket key that Jira had not yet assigned. This change only edits the text of two CI rules and touches no contract, control, workflow or record.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0208",
+      "relation": "related",
+      "applies": true,
+      "reason": "The push still uses the owner's credential. This change relies on no agent identity evidence.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0209",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Read and not applicable: A reporting handoff route can merge without Owner action, and its documentation is stale. This change only edits the text of two CI rules and touches no contract, control, workflow or record.",
+      "reuses_correction": false
+    }
+  ],
+  "lessons": [
+    "A skipped required check counts as passing on GitHub, so a job shape that skips jobs is safe only where the protected branch requires the verdict.",
+    "Hosted runner cost follows the number of jobs as well as their length, because each job is rounded up to a full minute."
+  ],
+  "uncertainty": [
+    "A draft of this wording was written on 2026-12-28 before this record, while GitHub billing was stopped. The draft was compared again with these findings before being committed here.",
+    "The saving is an estimate from job run times between 2026-12-01 and 2026-12-23, not GitHub's bill. It is measured after the callers change.",
+    "No automated check yet stops a caller from setting single-job in a repository that does not require the verdict."
+  ]
+}
