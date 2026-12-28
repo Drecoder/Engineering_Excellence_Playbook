@@ -8,8 +8,8 @@
  },
  "kappa": {
   "status": "consulted",
-  "register_sha256": "b2065d5b90cc32d81d5c2874fcd3f4227f2dac9f24fe4141ef066e5767b2b009",
-  "journal_sha256": "f91ddb6bd8ee7db5f1496879c57ff46a8fad658961792b5143acce714f971836"
+  "register_sha256": "4938c512eeb06781a2bb61837edd0f0e9f7225e97d4330a4100a1e609a596029",
+  "journal_sha256": "a87f4bfe482a92502d0655d04bf417aaf89e7d6392e111910846e0406366abce"
  },
  "query": {
   "component": "playbook",
