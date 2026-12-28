@@ -1,0 +1,226 @@
+{
+ "schema_version": "kappa_learning.v1",
+ "agent": "builder",
+ "work": {
+  "ticket": "KAN-169",
+  "repository": "Drecoder/Engineering_Excellence_Playbook",
+  "problem": "KAN-169 G1 amendment (owner, 2026-12-28), item 2: the stub Builder that runs the KAN-59 dry run is not in registry/agents.v1.json, so the orchestrator's identity verifier refuses it as unknown_agent. Register it with every capability not yet proven recorded as unknown, so its pushes stay refused until evidence supports a reviewed update. No contract, evaluator, enforcement, credential or permission change."
+ },
+ "kappa": {
+  "status": "consulted",
+  "register_sha256": "b2065d5b90cc32d81d5c2874fcd3f4227f2dac9f24fe4141ef066e5767b2b009",
+  "journal_sha256": "f91ddb6bd8ee7db5f1496879c57ff46a8fad658961792b5143acce714f971836"
+ },
+ "query": {
+  "component": "playbook",
+  "rule_ids": [
+   "AGENTS.md#Agent Rules",
+   "AGENTS.md#Security Rules",
+   "AGENTS.md#Reuse Rules"
+  ],
+  "fingerprints": [
+   "agent-acts-as-person"
+  ]
+ },
+ "result": "matches",
+ "classification": "related",
+ "findings": [
+  {
+   "id": "F-0014",
+   "relation": "not_applicable",
+   "applies": false,
+   "reason": "The journal's append-only check; this change adds no journal entry and edits none.",
+   "reuses_correction": false
+  },
+  {
+   "id": "F-0019",
+   "relation": "related",
+   "applies": true,
+   "reason": "Control attribution is a recorded claim, not verified evidence. The same principle shapes this contract: a provider or agent declaration stays a claim, and only independently verified evidence makes an action verified.",
+   "reuses_correction": false
+  },
+  {
+   "id": "F-0022",
+   "relation": "not_applicable",
+   "applies": false,
+   "reason": "The board ticket format; this change adds no ticket contract. KAN-169 exists in Jira before this commit.",
+   "reuses_correction": false
+  },
+  {
+   "id": "F-0025",
+   "relation": "not_applicable",
+   "applies": false,
+   "reason": "Branch protection incident journaling; unchanged by this change.",
+   "reuses_correction": false
+  },
+  {
+   "id": "F-0029",
+   "relation": "not_applicable",
+   "applies": false,
+   "reason": "builder.spec.v1 and the price table; untouched.",
+   "reuses_correction": false
+  },
+  {
+   "id": "F-0030",
+   "relation": "not_applicable",
+   "applies": false,
+   "reason": "CAPA field checks for the journal; this change adds no journal entry.",
+   "reuses_correction": false
+  },
+  {
+   "id": "F-0035",
+   "relation": "not_applicable",
+   "applies": false,
+   "reason": "Playbook pin bumps in consumers. The registry is not vendored (owner decision, 2026-12-14), so no consumer copy changes.",
+   "reuses_correction": false
+  },
+  {
+   "id": "F-0037",
+   "relation": "not_applicable",
+   "applies": false,
+   "reason": "The sync action's source naming; action.yml is untouched.",
+   "reuses_correction": false
+  },
+  {
+   "id": "F-0046",
+   "relation": "related",
+   "applies": true,
+   "reason": "Fixed pull request authorship only: one shared App opens every agent pull request. The new entry therefore lists no push principal and no signer, because the shared App alone does not say which agent acted.",
+   "reuses_correction": false
+  },
+  {
+   "id": "F-0047",
+   "relation": "not_applicable",
+   "applies": false,
+   "reason": "dependency_patch autonomy; untouched.",
+   "reuses_correction": false
+  },
+  {
+   "id": "F-0060",
+   "relation": "not_applicable",
+   "applies": false,
+   "reason": "Governance baseline dry run; untouched.",
+   "reuses_correction": false
+  },
+  {
+   "id": "F-0096",
+   "relation": "related",
+   "applies": true,
+   "reason": "Its correction trusts a self-set commit email. The registry carries no email field, so nothing reading it can repeat that trust.",
+   "reuses_correction": false
+  },
+  {
+   "id": "F-0099",
+   "relation": "not_applicable",
+   "applies": false,
+   "reason": "Tickets for fixed findings; this change fixes no finding and cites KAN-169, which exists.",
+   "reuses_correction": false
+  },
+  {
+   "id": "F-0124",
+   "relation": "related",
+   "applies": true,
+   "reason": "Agent pull requests opened under the owner's account. The playbook still has no App caller, so this pull request opens that way too; the entry does not claim otherwise.",
+   "reuses_correction": false
+  },
+  {
+   "id": "F-0129",
+   "relation": "not_applicable",
+   "applies": false,
+   "reason": "Skill copies drifting; no skill is changed.",
+   "reuses_correction": false
+  },
+  {
+   "id": "F-0143",
+   "relation": "not_applicable",
+   "applies": false,
+   "reason": "Metric index; no metric is added.",
+   "reuses_correction": false
+  },
+  {
+   "id": "F-0152",
+   "relation": "not_applicable",
+   "applies": false,
+   "reason": "Acceptance tests without approved work; the new test maps to the KAN-169 G1 amendment the owner approved on 2026-12-28 and to the entry in this change.",
+   "reuses_correction": false
+  },
+  {
+   "id": "F-0184",
+   "relation": "not_applicable",
+   "applies": false,
+   "reason": "Store restore tests; the contract defines no store.",
+   "reuses_correction": false
+  },
+  {
+   "id": "F-0186",
+   "relation": "not_applicable",
+   "applies": false,
+   "reason": "Shared Intelligence copies; unchanged.",
+   "reuses_correction": false
+  },
+  {
+   "id": "F-0202",
+   "relation": "not_applicable",
+   "applies": false,
+   "reason": "GOV-013 AWS statements; untouched.",
+   "reuses_correction": false
+  },
+  {
+   "id": "F-0203",
+   "relation": "not_applicable",
+   "applies": false,
+   "reason": "AWS budget alarm; untouched.",
+   "reuses_correction": false
+  },
+  {
+   "id": "F-0205",
+   "relation": "not_applicable",
+   "applies": false,
+   "reason": "Comprehension evaluation budget; untouched.",
+   "reuses_correction": false
+  },
+  {
+   "id": "F-0206",
+   "relation": "not_applicable",
+   "applies": false,
+   "reason": "Product-owner intelligence record; untouched.",
+   "reuses_correction": false
+  },
+  {
+   "id": "F-0207",
+   "relation": "related",
+   "applies": true,
+   "reason": "Its preventive action is applied: KAN-169 exists in Jira and carries the approved amendment before this record.",
+   "reuses_correction": false
+  },
+  {
+   "id": "F-0208",
+   "relation": "related",
+   "applies": true,
+   "reason": "This change is part of its correction: it registers the stub Builder with nothing proven, so the verifier still refuses its pushes. No enforcement changes and no evidence is claimed, so F-0208 stays open.",
+   "reuses_correction": false
+  },
+  {
+   "id": "F-0209",
+   "relation": "not_applicable",
+   "applies": false,
+   "reason": "A reporting route that merges without the owner; no workflow or merge path changes, and the owner merges this change.",
+   "reuses_correction": false
+  },
+  {
+   "id": "F-0210",
+   "relation": "related",
+   "applies": false,
+   "reason": "The commit-author check for agent pull requests. The entry carries no commit email and does not change that check or the owner's standing authorization.",
+   "reuses_correction": false
+  }
+ ],
+ "lessons": [
+  "Registration grants nothing: an entry with no push principal, no signer and unknown capabilities is refused on push, so it can be merged before any proof exists (F-0208).",
+  "The stub Builder gets its own agent_id, separate from the model Builder that follows it, so evidence proven with the stub never carries over to an agent that calls a model (F-0046: one shared identity hides who acted)."
+ ],
+ "uncertainty": [
+  "No stub Builder push has been observed, so every capability is unknown. The per-agent signing key is KAN-56's, and the entry changes only in a later reviewed pull request with evidence.",
+  "The orchestrator's default agentId is factory-builder. Until KAN-14 configures the stub's own ID for the dry run, the verifier refuses the run as unknown_agent."
+ ]
+}
