@@ -109,6 +109,35 @@ interrupts work.
   script, actions not pinned to a commit SHA, broad job permissions, `pull_request_target`,
   persisted checkout credentials, and `secrets: inherit`.
 
+### If an agent's environment is read
+
+Isolation and blocked inbound connections make a read less likely. They do not decide what a reader
+finds. So design each environment where an agent or agent-written code runs (a hosted session, a
+sandbox, a CI job) around one question: **which of its credentials would still work after it is
+read?** The whole environment counts, not only the agent's own process: files, environment variables,
+session history, caches and any identity endpoint it can reach.
+
+| Credential | Still works after a read? | Rule |
+| :--- | :--- | :--- |
+| Static key, personal access token, private key file | Until someone rotates it | Never in the environment |
+| Federated cloud credential | Until it expires, 1 hour at most (§4) | Allowed, scoped to the task |
+| Token issued for one task | Until it is revoked or expires | One repository or resource, minimum permissions, revoked when the task no longer needs it |
+| Placeholder, with the real credential added by a broker outside | No | Preferred for anything with write authority |
+| Signing key held in a key service | The key cannot be taken | Preferred over any key file; every signature is logged |
+
+- **Reading and controlling are different failures.** Someone who copies a file gets only what still
+  works elsewhere. Code running inside can also use the broker, the signing service and the identity
+  endpoint for as long as the environment lives. The rules above limit the first. The second is
+  limited by narrow permissions, a short-lived environment, restricted outbound access and human
+  approval on the merge.
+- **Outbound access is part of the boundary.** Allow only the endpoints the task needs
+  (`06_AgentZone/01_Agent_Standards.md` §3). Blocking inbound connections does not stop data leaving.
+- **Source code and history are in scope.** Treat the checkout, uploaded files and the session
+  transcript as readable, and keep secrets and restricted data out of them.
+- **Plan the response before it is needed.** Each environment's design names its credentials, how
+  long each one lives, and who can revoke it. After a suspected read, revoke first and investigate
+  second: end the environment, revoke its tokens, and rotate anything that does not expire.
+
 ---
 
 ## 6️⃣ Data in Transit
