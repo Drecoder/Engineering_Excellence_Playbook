@@ -3294,3 +3294,34 @@ Status: open.
   [gcp-reviewer-agent #17](https://github.com/Drecoder/gcp-reviewer-agent/pull/17), gate run
   [51837897760](https://github.com/Drecoder/gcp-reviewer-agent/actions/runs/51837897760).
 - **Status:** open.
+
+## 2026-12-25: The notepad sent telemetry over an unencrypted endpoint after logging that it refused to
+
+- **Rule:** TLS 1.2+ on every connection, telemetry included (`AGENTS.md`, Security Rules). A
+  passing suite counts only if its tests could fail (`AGENTS.md`, Test Quality Rules).
+- **Problem:** Outside local, the notepad logged that it refused a non-TLS telemetry endpoint, then
+  sent traces and metrics to it. A plaintext endpoint set for one signal only was never checked, and
+  a remote address that merely contained "localhost" counted as this machine. The defect was on
+  `main` until 2026-12-26. No deployment is known to have used a plaintext endpoint.
+- **Detection:** The owner's review of agent-notepad #26 asked about TLS, and an agent traced the
+  answer to this defect. No control caught it: the tests checked the refusal decision, not what the
+  SDK then did, and the start-up file was excluded from coverage.
+- **Root cause:** On refusal, `src/bootstrap.ts` started the OpenTelemetry SDK with an empty
+  configuration. The SDK fills anything left out from the environment, which still held the refused
+  endpoint.
+- **Correction:** On refusal, traces, metrics and logs are each set explicitly to no exporter. The
+  policy checks every endpoint variable the SDK reads and matches local host names exactly:
+  agent-notepad #27.
+- **Preventive action:** `test/bootstrap.test.ts` runs the real start-up file against a plaintext
+  listener and requires that nothing arrives. No file under `src` is excluded from coverage any
+  more, so the quality gate measures every change to the start-up file (agent-notepad #28 and #27).
+- **Verification:** With `main`'s earlier source, 4 of the new tests fail and the listener receives
+  traces and metrics. With the fix, all 45 tests pass. All 66 mutants in the two changed files are
+  killed when run one at a time locally. Every gate passed on #27. Not verified: export to a real
+  collector over TLS.
+- **Evidence:**
+  [Drecoder/Engineering_Excellence_Playbook#236](https://github.com/Drecoder/Engineering_Excellence_Playbook/issues/236)
+  (the finding); [agent-notepad #27](https://github.com/Drecoder/agent-notepad/pull/27), merged as
+  de5a829; [agent-notepad #28](https://github.com/Drecoder/agent-notepad/pull/28), merged as
+  501d82c.
+- **Status:** open.

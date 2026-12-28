@@ -3216,6 +3216,30 @@
       },
       "issue": "Drecoder/Engineering_Excellence_Playbook#233",
       "ticket": "KAN-68"
+    },
+    {
+      "id": "F-0236",
+      "journal": "## 2026-12-25: The notepad sent telemetry over an unencrypted endpoint after logging that it refused to",
+      "category": "security",
+      "severity": "critical",
+      "detected_by": "person",
+      "found": "2026-12-25",
+      "due": "2027-01-01",
+      "status": "open",
+      "refs": {
+        "rule_ids": [
+          "AGENTS.md#Security Rules",
+          "AGENTS.md#Test Quality Rules"
+        ],
+        "components": [
+          "agent-notepad"
+        ],
+        "fingerprints": [
+          "refused-export-still-sent"
+        ]
+      },
+      "issue": "Drecoder/Engineering_Excellence_Playbook#236",
+      "ticket": "KAN-186"
     }
   ],
   "controls": [
