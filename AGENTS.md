@@ -208,6 +208,14 @@ A passing suite counts only if its tests could fail (rationale in
   acceptance criterion cites the approved product decision. None of this may weaken regression
   coverage or a security control to get green; recurring exceptions caused by test design are
   remediated at the root through CAPA (EEP #152).
+- **Agentic workflow verification and evaluation:** every approved, implemented workflow node
+  and feasible transition maps to an executable assertion, including required skill invocation,
+  state and evidence contracts, failure recovery and human authorization. Test actual skill and
+  adapter behavior separately from mocked routing; evaluate model-dependent decisions against
+  versioned criteria, never instead of deterministic controls. Require relevant end-to-end
+  acceptance evidence before claiming operational readiness. Follow
+  [Test Quality](00_UniversalStandards/14_Test_Quality.md#agentic-workflow-verification-and-evaluation)
+  and the existing event-driven CI and promotion rules.
 - **Changed-line coverage is reported** on every pull request and each repository holds its
   coverage floor; **mutation score** is tracked with a floor. The floors live in each repository's
   `.ci/quality.v1.json` (`schemas/quality.v1.schema.json`); a missing file fails the gate closed.

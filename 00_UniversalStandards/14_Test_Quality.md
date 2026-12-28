@@ -84,6 +84,61 @@ done. This standard covers how good that evidence is. File-level test anti-patte
 - Test evidence counts only as telemetry, like every other verification
   (`AGENTS.md` → Observability Rules).
 
+## Agentic Workflow Verification and Evaluation
+
+Apply this standard to executable agentic workflows in the parent Factory and every sub-factory,
+including LangChain components, LangGraph graphs and equivalent orchestration frameworks.
+Governed automation is the objective; the workflow must preserve the existing authorization
+boundaries. Traditional test quality, independent CI and evidence requirements remain in force.
+
+### Agentic testing pyramid
+
+Use the smallest effective test for each invariant, then test composition and the deployed
+execution boundary where required. Model capability evaluation complements software verification.
+
+| Level (base to peak) | Required verification |
+| --- | --- |
+| Node and unit | Deterministic logic, state input and output, tool contracts, preconditions and postconditions |
+| Contract and integration | Actual approved skill selection, execution behavior, schema and adapter compatibility, evidence persistence and independent read-back |
+| Graph and trajectory | Feasible edges, ordering constraints, branches, bounded loops, interrupts, checkpoints and authorized continuation |
+| Agent evaluation | Model-dependent decisions, tool selection, task quality and regressions against versioned representative cases and declared acceptance criteria |
+| End-to-end acceptance | Complete authorized workflow paths on the relevant environment, including external boundaries and human decisions |
+
+### Coverage and acceptance
+
+- Map every implemented node and feasible conditional transition to one or more executable tests
+  with meaningful assertions. Maintain a revision-matched coverage inventory identifying stages,
+  transitions, expected behavior, test identifiers and evidence. The target is 100% of these
+  implemented nodes and feasible edges, not every possible loop count or combination of paths.
+- For each stage, exercise applicable success, negative, missing or stale evidence, denied
+  authorization, timeout, failure and recovery conditions. Test required sequencing, no forbidden
+  side effects, bounded retries, idempotency and checkpoint/resume across execution boundaries.
+  Document why a condition or transition is infeasible or inapplicable; unknown is not covered.
+- Test selection of the approved skill revision and its inputs, outputs and actual required
+  behavior. A mock that returns a disposition establishes routing only; it does not establish
+  CAPA execution, evidence persistence, adapter integration or successful remediation. Use
+  controlled fixtures for deterministic checks and authorized representative integrations for
+  boundary behavior. Read back material effects through their authorized route.
+- Keep deterministic authorization, policy, schema and state assertions separate from
+  model-dependent evaluations. For probabilistic behavior, version the evaluation cases,
+  criteria, model and prompt or skill revision; record thresholds, outcomes, cost and uncertainty
+  as applicable. Bound evaluation runs by an approved budget, including fixed overhead, and stop
+  at the limit. Accuracy scores or model judges cannot override deterministic controls.
+- Use the existing acceptance-test and CAPA rules: test approved implemented behavior, record and
+  reconcile missing coverage, and do not introduce permanently failing roadmap tests. Existing
+  uncovered behavior belongs in an approved corrective work item or rollout. Never label an
+  uncovered stage or unverified integration operational.
+- Run affected tests via the existing central gates on changes or explicit requests, not on a
+  new schedule. Preserve independent evidence on the exact revision, with trace/run references
+  where available. Reuse valid unchanged evidence and keep Owner-controlled promotion and
+  authorization unchanged.
+
+LangChain's [graph testing guide](https://github.com/langchain-ai/docs/blob/main/src/oss/langgraph/test.mdx),
+[agent evaluations](https://docs.langchain.com/oss/python/langchain/test/evals) and
+[Deep Agents evaluation practices](https://www.langchain.com/blog/how-we-build-evals-for-deep-agents)
+inform the approach. The standard is framework- and provider-neutral; it does not require a new
+evaluation service, external publication, additional permissions or a new CI workflow.
+
 ---
 
 ## Principle
