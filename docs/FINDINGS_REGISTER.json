@@ -3216,6 +3216,32 @@
       },
       "issue": "Drecoder/Engineering_Excellence_Playbook#233",
       "ticket": "KAN-68"
+    },
+    {
+      "id": "F-0236",
+      "journal": "## 2026-12-25: The notepad sent telemetry over an unencrypted endpoint after logging that it refused to",
+      "category": "security",
+      "severity": "critical",
+      "detected_by": "person",
+      "found": "2026-12-25",
+      "due": "2027-01-01",
+      "status": "fixed",
+      "closed": "2026-12-26",
+      "verification": "agent-notepad #27 sets every signal to no exporter when export is refused, and checks every endpoint variable. test/bootstrap.test.ts requires that nothing reaches a plaintext listener; it fails on the earlier source and passed in the TypeScript gate of #27 (run 52007799653). main has the same content as that head (CAPA_EVIDENCE 2026-12-26; KAN-186). Not verified: export to a collector over TLS.",
+      "refs": {
+        "rule_ids": [
+          "AGENTS.md#Security Rules",
+          "AGENTS.md#Test Quality Rules"
+        ],
+        "components": [
+          "agent-notepad"
+        ],
+        "fingerprints": [
+          "refused-export-still-sent"
+        ]
+      },
+      "issue": "Drecoder/Engineering_Excellence_Playbook#236",
+      "ticket": "KAN-186"
     }
   ],
   "controls": [

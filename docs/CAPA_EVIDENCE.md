@@ -181,3 +181,10 @@
 - Revision: 4ee8b2a1bbcafde348f3a7e9795b79de6e314d32
 - CI: <https://github.com/Drecoder/aws-builder-agent/actions/runs/51837908993>
 - Observation: The run's TypeScript gate passed with test/bootstrap.test.ts included. The test sends a signal while a failed run is flushing and requires its exit code to be kept, and fails with the old handler. A live run with SIGTERM during the flush kept exit code 3; the old handler gave 0. An agent re-ran the test on the merged main (3b60037) on 2026-12-26 and it passed.
+
+## 2026-12-26: F-0236 — The notepad sends nothing to an endpoint it refused
+
+- PR: <https://github.com/Drecoder/agent-notepad/pull/27>
+- Revision: 4c1b59cb9259026858270f0c45190e42e526a205
+- CI: <https://github.com/Drecoder/agent-notepad/actions/runs/52007799653>
+- Observation: The run's TypeScript gate passed with test/bootstrap.test.ts included. The test runs the real start-up file with a refused plaintext endpoint and requires that no trace, metric or log reaches a local listener. An agent ran the new tests against the earlier source: 4 failed, and the listener received traces and metrics. The merge commit de5a829 has the same content as the tested revision.
