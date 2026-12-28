@@ -67,6 +67,17 @@ class Registry(unittest.TestCase):
         self.assertEqual(caps["signer_unique_to_agent"], "unsupported")  # one key for the whole product
         self.assertEqual([s["scope"] for s in BY_ID["claude-code"]["signers"]], ["product"])
 
+    def test_the_stub_builder_is_registered_with_nothing_proven(self):
+        stub = BY_ID["factory-stub-builder"]
+        self.assertEqual((stub["provider"], stub["class"], stub["status"]), ("factory", "custom", "active"))
+        self.assertEqual(stub["capabilities"], {name: "unknown" for name in CAPABILITIES})
+        self.assertEqual(stub["signers"], [])
+        self.assertEqual(stub["push_principals"], [])
+
+    def test_the_model_builder_is_not_registered_through_the_stub(self):
+        """The model Builder (KAN-15) needs its own entry and its own evidence."""
+        self.assertNotIn("factory-builder", BY_ID)
+
     def test_no_person_is_a_push_principal(self):
         for entry in AGENTS:
             self.assertNotIn(OWNER, entry["push_principals"], entry["agent_id"])
@@ -101,6 +112,25 @@ class RegistrationGrantsNoAuthority(unittest.TestCase):
             self.assertEqual([e.message for e in V.iter_errors(record)], [], entry["agent_id"])
             outcome, _ = evaluate(BY_ID, {OWNER}, "2026-12-14T12:30:00Z", record)
             self.assertNotEqual(outcome, "verified", entry["agent_id"])
+
+    def test_a_stub_builder_push_through_the_factory_app_is_refused(self):
+        """Even with a current lease and a push by the Factory App, the stub Builder's push is refused
+        until evidence supports a reviewed change to its entry (KAN-169 G1 amendment)."""
+        record = {
+            "schema_version": "agent_identity.v1", "kind": "action", "action_id": "act-stub",
+            "agent_id": "factory-stub-builder",
+            "execution": {"principal_type": "unknown", "principal": "unknown", "authenticated_by": "platform", "session_id": "s-1"},
+            "authorization": {"ticket": "KAN-59", "role": "builder", "session_id": "s-1", "lease_token": "lease-1",
+                              "lease_holder": "factory-stub-builder", "issued_at": "2026-12-28T12:00:00Z",
+                              "expires_at": "2026-12-28T13:00:00Z", "revoked": False},
+            "provenance": {"repository": "Drecoder/factory-sandbox", "action": "push", "commit_sha": "0" * 40,
+                           "push_actor": "ddi-factory[bot]",
+                           "signature": {"status": "verified", "verified_by": "factory_verifier",
+                                         "signer": {"type": "github", "github_account": "ddi-factory[bot]"}}},
+        }
+        self.assertEqual([e.message for e in V.iter_errors(record)], [])
+        self.assertEqual(evaluate(BY_ID, {OWNER}, "2026-12-28T12:30:00Z", record),
+                         ("refused", ["signer_mismatch", "push_principal_mismatch"]))
 
 
 if __name__ == "__main__":
