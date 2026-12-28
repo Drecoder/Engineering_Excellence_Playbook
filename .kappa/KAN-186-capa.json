@@ -1,0 +1,235 @@
+{
+  "schema_version": "kappa_learning.v1",
+  "agent": "builder",
+  "work": {
+    "ticket": "KAN-186",
+    "repository": "Drecoder/Engineering_Excellence_Playbook",
+    "problem": "Register the notepad telemetry defect corrected under KAN-186 (issue #236) and record its closure. The owner approved the fix on 2026-12-25 and merged it as agent-notepad #27 on 2026-12-26. This change commits the projector's output, adds the CI evidence, and marks the row fixed."
+  },
+  "kappa": {
+    "status": "consulted",
+    "register_sha256": "b2065d5b90cc32d81d5c2874fcd3f4227f2dac9f24fe4141ef066e5767b2b009",
+    "journal_sha256": "f91ddb6bd8ee7db5f1496879c57ff46a8fad658961792b5143acce714f971836"
+  },
+  "query": {
+    "component": "playbook",
+    "rule_ids": [
+      "AGENTS.md#Security Rules",
+      "AGENTS.md#Test Quality Rules"
+    ],
+    "fingerprints": [
+      "refused-export-still-sent",
+      "telemetry-setup-copied"
+    ]
+  },
+  "result": "matches",
+  "classification": "related",
+  "findings": [
+    {
+      "id": "F-0006",
+      "relation": "related",
+      "applies": true,
+      "reason": "Open. The notepad's telemetry setup is one of the copies this finding names, so a defect here can exist in the others. Its own correction (a shared package, KAN-7) is not made here.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0014",
+      "relation": "related",
+      "applies": true,
+      "reason": "The journal and the evidence log are only appended to; the append-only checks cover this change as they are.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0019",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Read and not applicable: The control-catch metric measures a recorded attribution. This change only adds one finding and its closure evidence, and touches no rule, control, contract or workflow.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0022",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Read and not applicable: The board ticket's format had no contract. This change only adds one finding and its closure evidence, and touches no rule, control, contract or workflow.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0025",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Read and not applicable: The branch-protection incident was never journaled. This change only adds one finding and its closure evidence, and touches no rule, control, contract or workflow.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0029",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Read and not applicable: builder.spec.v1 and the price table have no contract. This change only adds one finding and its closure evidence, and touches no rule, control, contract or workflow.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0030",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Read and not applicable: The journal's CAPA fields are not checked. This change only adds one finding and its closure evidence, and touches no rule, control, contract or workflow.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0035",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Read and not applicable: Playbook pin bumps cannot pass the vendored-contracts check. This change only adds one finding and its closure evidence, and touches no rule, control, contract or workflow.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0037",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Read and not applicable: The playbook sync PR names the wrong source. This change only adds one finding and its closure evidence, and touches no rule, control, contract or workflow.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0046",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Read and not applicable: Agent pull requests are authored as the owner. This change only adds one finding and its closure evidence, and touches no rule, control, contract or workflow.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0047",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Read and not applicable: dependency_patch promoted to L3 below its interim evidence target. This change only adds one finding and its closure evidence, and touches no rule, control, contract or workflow.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0060",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Read and not applicable: The governance baseline stages guardrails that cannot run in dry run. This change only adds one finding and its closure evidence, and touches no rule, control, contract or workflow.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0096",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Read and not applicable: An agent commit was authored as the owner because the agent copied the last commit's author. This change only adds one finding and its closure evidence, and touches no rule, control, contract or workflow.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0098",
+      "relation": "related",
+      "applies": true,
+      "reason": "Same kind of gap: the earlier test checked the refusal decision and could not fail when the SDK still sent. The corrected test observes the listener instead. This change edits no test.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0099",
+      "relation": "related",
+      "applies": true,
+      "reason": "The finding is filed with its ticket, KAN-186, so it does not add a fixed finding without one.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0124",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Read and not applicable: Three agent pull requests were opened under the owner's account. This change only adds one finding and its closure evidence, and touches no rule, control, contract or workflow.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0129",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Read and not applicable: Copies of the shared agent skills drifted from their canonical source. This change only adds one finding and its closure evidence, and touches no rule, control, contract or workflow.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0143",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Read and not applicable: The metric index names a CI queue-age metric that nothing writes, and omits the one the runner scaler writes and an alert reads. This change only adds one finding and its closure evidence, and touches no rule, control, contract or workflow.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0152",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Read and not applicable: Genesis carries acceptance tests for three GCP applications that no ticket or roadmap item defines. This change only adds one finding and its closure evidence, and touches no rule, control, contract or workflow.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0184",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Read and not applicable: No factory store has a restore procedure or a restore test, and the orchestrator's design record cites a recovery runbook that does not exist. This change only adds one finding and its closure evidence, and touches no rule, control, contract or workflow.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0186",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Read and not applicable: GitHub is the only authoritative copy of the factory's Shared Intelligence (journal, register, CAPA evidence, handoffs). This change only adds one finding and its closure evidence, and touches no rule, control, contract or workflow.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0202",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Read and not applicable: GOV-013's AWS statements do not protect the service control policies themselves. This change only adds one finding and its closure evidence, and touches no rule, control, contract or workflow.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0203",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Read and not applicable: No control protects the AWS budget alarm from deletion or change inside an account. This change only adds one finding and its closure evidence, and touches no rule, control, contract or workflow.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0205",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Read and not applicable: The comprehension evaluation ran at about 14 times its budget, and the budget was not enforced. This change only adds one finding and its closure evidence, and touches no rule, control, contract or workflow.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0206",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Read and not applicable: The product-owner intelligence record persists a pointer to its RC1 to RC12 recommendations instead of their content. This change only adds one finding and its closure evidence, and touches no rule, control, contract or workflow.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0207",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Read and not applicable: The Kappa record for the factory_record skill update cited a ticket key that Jira had not yet assigned. This change only adds one finding and its closure evidence, and touches no rule, control, contract or workflow.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0208",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Read and not applicable: Agent pushes run on the owner's credential, and the agent-pr check trusts a commit email the agent sets itself. This change only adds one finding and its closure evidence, and touches no rule, control, contract or workflow.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0209",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Read and not applicable: A reporting handoff route can merge without Owner action, and its documentation is stale. This change only adds one finding and its closure evidence, and touches no rule, control, contract or workflow.",
+      "reuses_correction": false
+    }
+  ],
+  "lessons": [
+    "A refusal is proven by what arrives at a listener, not by the logged decision: the SDK read the refused endpoint from the environment again.",
+    "An option left out of a library's configuration is not an option switched off; a disabled signal is set explicitly.",
+    "A start-up file excluded from coverage hides exactly the code that decides whether a control runs."
+  ],
+  "uncertainty": [
+    "Export to a real collector over TLS is not verified.",
+    "How long the defect had been on main, and whether any run used a plaintext endpoint, is not established.",
+    "The verification is the corrected repository's CI and an agent's local runs; the row says fixed, not proven."
+  ]
+}
