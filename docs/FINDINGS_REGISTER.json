@@ -3225,7 +3225,9 @@
       "detected_by": "person",
       "found": "2026-12-25",
       "due": "2027-01-01",
-      "status": "open",
+      "status": "fixed",
+      "closed": "2026-12-26",
+      "verification": "agent-notepad #27 sets every signal to no exporter when export is refused, and checks every endpoint variable. test/bootstrap.test.ts requires that nothing reaches a plaintext listener; it fails on the earlier source and passed in the TypeScript gate of #27 (run 52007799653). main has the same content as that head (CAPA_EVIDENCE 2026-12-26; KAN-186). Not verified: export to a collector over TLS.",
       "refs": {
         "rule_ids": [
           "AGENTS.md#Security Rules",
