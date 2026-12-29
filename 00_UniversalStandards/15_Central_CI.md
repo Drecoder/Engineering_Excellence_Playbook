@@ -60,7 +60,7 @@ same change.
 | `exclude-paths` | empty | Space-separated directories hidden from every gate, scanners included, except secret scanning. Needs a reviewed reason; prefer `fixture-paths` (§6) |
 | `run-tests` | `true` | Run each stack's tests (`npm test --if-present`, pytest, `go test`); tests block |
 | `install-bubblewrap` | `false` | Install pinned bubblewrap before the TypeScript tests, for repos whose tests exercise a bubblewrap sandbox |
-| `single-job` | `false` | Run every gate as steps of one job instead of one job per stack, for runner pools that start a fresh VM per job (§5) |
+| `single-job` | `false` | Run every gate as steps of one job instead of one job per stack, for runner pools that start a fresh VM per job and for hosted runners where most gates take under a minute (§5) |
 | `disk-need-gb` | `5` | Free GB on `/` each gate job needs; the disk preflight's target (§5) |
 | `image-target` | empty | Dockerfile target of the image the repository ships; starts the image job (§5) |
 | `image-test-target` | empty | Optional Dockerfile target whose default command runs the tests inside the image |
@@ -140,9 +140,14 @@ job's **low point** from samples every 2 seconds and warns under 5 GB. Both writ
   `eval "$GATE_…"`. Both job shapes below run the same scripts and the same pinned actions, so
   neither can drift from the other.
 - **Per-stack jobs (the default)** run the gates in parallel, one job per stack. This suits
-  GitHub-hosted runners, where a job starts in seconds.
+  GitHub-hosted runners, where a job starts in seconds, when the gates are long enough that running
+  them side by side is worth paying for several jobs.
 - **One job (`single-job: true`)** runs every gate as steps of a single job. This suits a pool that
-  recycles a VM after every job, where each job pays a full recycle.
+  recycles a VM after every job, where each job pays a full recycle. It also suits hosted runners
+  when most gates take under a minute, because each job is billed rounded up to a full minute.
+  - **Require the verdict first.** The per-stack jobs are skipped in this shape, and GitHub counts a
+    skipped required check as passing. So the protected branch must require `Gates verdict`, which
+    fails when any gate did not run and pass, before a caller sets `single-job`.
   - **Every gate still runs:** each step runs under `!cancelled()`, so a failed gate does not hide
     the rest, and any failed step fails the job.
   - **Ordering:** HCL runs before `setup-python`, so Checkov gets the runner's own `python3`.
@@ -150,6 +155,12 @@ job's **low point** from samples every 2 seconds and warns under 5 GB. Both writ
     must never depend on another gate's tools or files.
   - Callers on the private pool set it from the pool variable, e.g.
     `single-job: ${{ vars.PLAN_RUNS_ON != '' }}`.
+- **A newer push cancels the run it replaces.** Each caller sets `concurrency` per pull request with
+  `cancel-in-progress: true`, so only the current head is paid for. Runs on a protected branch are
+  never cancelled.
+- **Estimated** from job run times in eight factory repositories on hosted runners, 2026-12-01 to
+  2026-12-23: one job per run would have used 1,124 fewer billed minutes, and cancelling replaced
+  runs 368 fewer across the factory.
 - **Measured** on sovereign-vpc-gcp's one-VM plan pool, 2026-10-26:
 
   | Shape | First job to plan done | VM recycles |

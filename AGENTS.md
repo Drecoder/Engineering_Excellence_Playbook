@@ -155,9 +155,14 @@ One factory for every repository's gates (rationale in `00_UniversalStandards/15
   it. A timeout or capacity increase needs that measurement and a reviewed reason; it never stands
   in for an architectural or execution fix
   ([EEP #155](https://github.com/Drecoder/Engineering_Excellence_Playbook/issues/155)).
-- **Write each gate's script once.** A gate's script is shared by every job shape. On a runner pool
-  that starts a fresh VM per job, the gates run as one job (`single-job`); on hosted runners they
-  run as parallel jobs per stack.
+- **Write each gate's script once.** A gate's script is shared by every job shape. The gates run as
+  one job (`single-job`) on a runner pool that starts a fresh VM per job, and on hosted runners
+  where most gates take under a minute, since each job is billed rounded up to one. A repository
+  whose gates are long enough to need parallel jobs per stack keeps them. A caller sets
+  `single-job` only when its protected branch requires the `Gates verdict` check: the per-stack
+  jobs are then skipped, and the code host counts a skipped required check as passing.
+- **Pay only for the current head.** Each caller cancels a pull request's running gates when a newer
+  push replaces them (`concurrency` with `cancel-in-progress`), never a run on a protected branch.
 - **Fix CI failures in the factory, and the factory tests itself.** Fixtures in `tests/gates/` run
   the real gate on every change to it, in both job shapes, and each check is shown to fail on the
   defect it guards against before it counts. A skipped job is not a pass. Consumer repins remain
