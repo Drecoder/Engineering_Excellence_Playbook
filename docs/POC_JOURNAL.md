@@ -3358,3 +3358,36 @@ Status: open.
   revision a8d709c, merged as ea61482; [gates self-test, run
   52255437831](https://github.com/Drecoder/sovereign-vpc-gcp/actions/runs/52255437831).
 - **Status:** open.
+
+## 2026-12-28: Four services accepted an unencrypted telemetry endpoint when its address contained "localhost" or was set for one signal only
+
+- **Rule:** TLS 1.2+ on every connection, telemetry included (`AGENTS.md`, Security Rules).
+- **Problem:** Outside local, the Builder, the Reviewer, the compliance authority and the narration
+  job refuse a non-TLS telemetry endpoint. The check admitted two that it must refuse: a remote
+  address that merely contained "localhost", and a plaintext endpoint set for traces, metrics or
+  logs only, which was never read. The Builder and the Reviewer also accepted `HTTPS://` in
+  capitals, which their gRPC exporter does not recognise as TLS. Each needs a misconfigured
+  endpoint, and no deployment is known to have had one.
+- **Detection:** While registering F-0236, an agent ran the same cases against the other services'
+  checks. No control caught them: the tests covered only a plain remote address and a plain local
+  one.
+- **Root cause:** The telemetry setup is copied into each service (F-0006), so the notepad's defects
+  existed in every copy. Each copy searched the address for the word "localhost" instead of
+  comparing the host name, and read only the general endpoint variable.
+- **Correction:** Each check reads all four endpoint variables, compares the host name exactly, and
+  accepts only a lowercase `https://` as TLS: aws-builder-agent #53, gcp-reviewer-agent #19,
+  compliance-authority #29 and coqui-tts #28.
+- **Preventive action:** Each service's tests now cover look-alike hosts, an endpoint set for each
+  single signal, and other spellings and schemes. KAN-7 lists the five copies of the check, so a
+  shared package replaces all of them.
+- **Verification:** In each service the new tests fail on the earlier source and pass with the fix,
+  and every gate that applies passed on each pull request. Each merge commit has the same content as
+  the tested head. Not verified: export to a real collector over TLS.
+- **Evidence:**
+  [Drecoder/Engineering_Excellence_Playbook#243](https://github.com/Drecoder/Engineering_Excellence_Playbook/issues/243)
+  (the finding); [aws-builder-agent #53](https://github.com/Drecoder/aws-builder-agent/pull/53),
+  merged as 48b0c93; [gcp-reviewer-agent
+  #19](https://github.com/Drecoder/gcp-reviewer-agent/pull/19), merged as 115466d;
+  [compliance-authority #29](https://github.com/Drecoder/compliance-authority/pull/29), merged as
+  e358eee; [coqui-tts #28](https://github.com/Drecoder/coqui-tts/pull/28), merged as 615609b.
+- **Status:** open.

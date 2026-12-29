@@ -195,3 +195,31 @@
 - Revision: a8d709ce7b021d338a46166a8a6bbcd5905face6
 - CI: <https://github.com/Drecoder/sovereign-vpc-gcp/actions/runs/52255437831>
 - Observation: The run's gate self-test passed with both new cases included. Each case sends one of the two changes through the real gate and requires a PASS decision without QP-001. An agent ran the same cases against the earlier gate (50e0d37) locally, with a stand-in for docker: both blocked with QP-001. The revision merged as ea61482.
+
+## 2026-12-29: F-0243 — The Builder refuses look-alike hosts and plaintext endpoints for one signal
+
+- PR: <https://github.com/Drecoder/aws-builder-agent/pull/53>
+- Revision: 157b590d1f6c1c8fffbfc7de9c2fdee1a30aad2c
+- CI: <https://github.com/Drecoder/aws-builder-agent/actions/runs/52193527921>
+- Observation: The run's TypeScript gate passed with test/export-policy.test.ts and test/bootstrap.test.ts included. The tests require a refusal for a remote host that contains "localhost" and for a plaintext endpoint set for a single signal. An agent ran the new tests against the earlier source and they failed. The merge commit 48b0c93 has the same content as the tested revision.
+
+## 2026-12-29: F-0243 — The Reviewer refuses look-alike hosts and plaintext endpoints for one signal
+
+- PR: <https://github.com/Drecoder/gcp-reviewer-agent/pull/19>
+- Revision: e56de7dd424f190ab2963656ed38c8ead4578665
+- CI: <https://github.com/Drecoder/gcp-reviewer-agent/actions/runs/52193528032>
+- Observation: The run's TypeScript gate passed with test/export-policy.test.ts and test/bootstrap.test.ts included. The tests require a refusal for a remote host that contains "localhost" and for a plaintext endpoint set for a single signal. An agent ran the new tests against the earlier source and they failed. The merge commit 115466d has the same content as the tested revision.
+
+## 2026-12-29: F-0243 — The compliance authority refuses look-alike hosts and plaintext endpoints for one signal
+
+- PR: <https://github.com/Drecoder/compliance-authority/pull/29>
+- Revision: 10209e53b726eb846589d9a41245f58dc406ff46
+- CI: <https://github.com/Drecoder/compliance-authority/actions/runs/52365509084>
+- Observation: The run's Python gates and image tests passed with tests/test_service_and_telemetry.py included. The tests require a refusal for a remote host that contains "localhost" and for a plaintext endpoint set for a single signal. An agent ran the new tests against the earlier source and they failed. The merge commit e358eee has the same content as the tested revision.
+
+## 2026-12-29: F-0243 — The narration job refuses look-alike hosts and plaintext endpoints for one signal
+
+- PR: <https://github.com/Drecoder/coqui-tts/pull/28>
+- Revision: 5949985bfaa6ac9f5c21109010d6bbfe9f89c8cd
+- CI: <https://github.com/Drecoder/coqui-tts/actions/runs/52365520615>
+- Observation: The run's Python gates and image tests passed with tests/test_telemetry.py included. The tests require a refusal for a remote host that contains "localhost" and for a plaintext endpoint set for a single signal. An agent ran the new tests against the earlier source and they failed. The merge commit 615609b has the same content as the tested revision.
