@@ -3297,6 +3297,33 @@
       },
       "issue": "Drecoder/Engineering_Excellence_Playbook#243",
       "ticket": "KAN-190"
+    },
+    {
+      "id": "F-0245",
+      "journal": "## 2026-12-29: The CRAP gate blocked tested source files that declare no function, because its module list came only from per-function records",
+      "category": "ci",
+      "severity": "medium",
+      "detected_by": "control",
+      "found": "2026-12-29",
+      "due": "2027-03-29",
+      "status": "fixed",
+      "closed": "2026-12-29",
+      "verification": "sovereign-vpc-gcp #115 counts a source file without functions as measured when the tests ran at least one of its lines. New cases in tests/gates/crap/cases.sh run a tested and an untested file of that kind through the real gate; the tested one blocks with QP-005 on the earlier gate, and all passed in the gates self-test on the merged revision (run 52590873136; CAPA_EVIDENCE 2026-12-29; KAN-195). Not verified: a consumer pull request with such a file on the repinned gate.",
+      "refs": {
+        "rule_ids": [
+          "AGENTS.md#CI Rules",
+          "AGENTS.md#Test Quality Rules"
+        ],
+        "components": [
+          "sovereign-vpc-gcp",
+          "factory-orchestrator"
+        ],
+        "fingerprints": [
+          "covered-file-not-measured"
+        ]
+      },
+      "issue": "Drecoder/Engineering_Excellence_Playbook#245",
+      "ticket": "KAN-195"
     }
   ],
   "controls": [

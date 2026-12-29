@@ -3391,3 +3391,38 @@ Status: open.
   [compliance-authority #29](https://github.com/Drecoder/compliance-authority/pull/29), merged as
   e358eee; [coqui-tts #28](https://github.com/Drecoder/coqui-tts/pull/28), merged as 615609b.
 - **Status:** open.
+
+## 2026-12-29: The CRAP gate blocked tested source files that declare no function, because its module list came only from per-function records
+
+- **Rule:** The Policy Engine decides from normalized metrics for every changed path, and a changed
+  path must be measured or excluded with a reason
+  (`00_UniversalStandards/17_Quality_Policy_Engine.md`, QP-005). The factory tests itself, with
+  fixtures that run the real gate (`AGENTS.md`, CI Rules).
+- **Problem:** The CRAP gate blocked a change that adds or edits a source file with no function in
+  it, such as an entry shim or a table of constants, even when the tests covered the file fully. It
+  reported QP-005, "neither measured nor excluded", only after the full measurement. The gate failed
+  closed, so no change was admitted wrongly.
+- **Detection:** An agent ran the gate locally on the commits of factory-orchestrator #53 and got
+  QP-005 for `src/lambda.mjs`, which the same run's coverage report showed at 100%. It traced the
+  block to the gate instead of the change.
+- **Root cause:** The normalizer built its module list only from the per-function complexity
+  records. A file without functions has none, so it never became a module, although
+  `quality_metrics.v1` and the policy both allow a module with an empty function list. The gate's
+  fixtures held no such file, so its self-test never met the case.
+- **Correction:** sovereign-vpc-gcp #115: a source file without functions counts as measured when
+  the tests ran at least one of its lines. A file no test ran still blocks. No threshold, floor,
+  policy or contract changed.
+- **Preventive action:** `tests/gates/crap/cases.sh` gained a tested file without functions, which
+  must pass, and an untested one, which must block, both run through the real gate. A third case
+  checks the normalizer alone on files that ran, never ran, have no lines, or have no record.
+- **Verification:** The passing case blocked with QP-005 on the gate as it was on `main` (6491042)
+  in a local run in the pinned image, and passes with the fix. The gate's self-test passed in CI on
+  the merged revision. Callers get the fix only when they repin to 42c3d56 or later. Not verified: a
+  consumer pull request with such a file on the repinned gate. Not covered: a changed file that
+  holds only TypeScript types has nothing to run, so it still blocks.
+- **Evidence:**
+  [Drecoder/Engineering_Excellence_Playbook#245](https://github.com/Drecoder/Engineering_Excellence_Playbook/issues/245)
+  (the finding); [sovereign-vpc-gcp #115](https://github.com/Drecoder/sovereign-vpc-gcp/pull/115),
+  revision e542129, merged as 42c3d56; [gates self-test, run
+  52590873136](https://github.com/Drecoder/sovereign-vpc-gcp/actions/runs/52590873136).
+- **Status:** open.
