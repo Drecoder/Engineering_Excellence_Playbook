@@ -1,0 +1,219 @@
+{
+  "schema_version": "kappa_learning.v1",
+  "agent": "builder",
+  "work": {
+    "ticket": "KAN-192",
+    "repository": "Drecoder/Engineering_Excellence_Playbook",
+    "problem": "Register the CRAP gate request defect corrected under KAN-192 (issue #241) and record its closure. The owner approved the fix on 2026-12-28 and merged it as sovereign-vpc-gcp #109 the same day. This change commits the projector's output, adds the CI evidence, and marks the row fixed."
+  },
+  "kappa": {
+    "status": "consulted",
+    "register_sha256": "4938c512eeb06781a2bb61837edd0f0e9f7225e97d4330a4100a1e609a596029",
+    "journal_sha256": "a87f4bfe482a92502d0655d04bf417aaf89e7d6392e111910846e0406366abce"
+  },
+  "query": {
+    "component": "playbook",
+    "rule_ids": [
+      "AGENTS.md#CI Rules",
+      "AGENTS.md#Reuse Rules"
+    ],
+    "fingerprints": [
+      "gate-request-breaks-own-contract"
+    ]
+  },
+  "result": "matches",
+  "classification": "related",
+  "findings": [
+    {
+      "id": "F-0014",
+      "relation": "related",
+      "applies": true,
+      "reason": "The journal and the evidence log are only appended to; the append-only checks cover this change as they are.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0019",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Read and not applicable: The control-catch metric measures a recorded attribution. This change only adds one finding and its closure evidence, and touches no rule, control, contract or workflow.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0022",
+      "relation": "related",
+      "applies": true,
+      "reason": "Same kind of gap: a boundary whose real content nothing compared with a contract. Here the contract and its check existed and refused the request; what was missing was a gate fixture that builds one.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0029",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Read and not applicable: builder.spec.v1 and the price table have no contract. This change only adds one finding and its closure evidence, and touches no rule, control, contract or workflow.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0030",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Read and not applicable: The journal's CAPA fields are not checked. This change only adds one finding and its closure evidence, and touches no rule, control, contract or workflow.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0035",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Read and not applicable: Playbook pin bumps cannot pass the vendored-contracts check. This change only adds one finding and its closure evidence, and touches no rule, control, contract or workflow.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0037",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Read and not applicable: The playbook sync PR names the wrong source. This change only adds one finding and its closure evidence, and touches no rule, control, contract or workflow.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0045",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Read and not applicable: Image builds download external files with no retry. This change only adds one finding and its closure evidence, and touches no rule, control, contract or workflow.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0046",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Read and not applicable: Agent pull requests are authored as the owner. This change only adds one finding and its closure evidence, and touches no rule, control, contract or workflow.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0047",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Read and not applicable: dependency_patch promoted to L3 below its interim evidence target. This change only adds one finding and its closure evidence, and touches no rule, control, contract or workflow.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0060",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Read and not applicable: The governance baseline stages guardrails that cannot run in dry run. This change only adds one finding and its closure evidence, and touches no rule, control, contract or workflow.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0096",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Read and not applicable: An agent commit was authored as the owner because the agent copied the last commit's author. This change only adds one finding and its closure evidence, and touches no rule, control, contract or workflow.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0099",
+      "relation": "related",
+      "applies": true,
+      "reason": "The finding is filed with its ticket, KAN-192, so it does not add a fixed finding without one.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0124",
+      "relation": "related",
+      "applies": true,
+      "reason": "The Playbook still has no App route for agent pull requests, so this one is opened through the owner's connection and labelled agent-authored. That gap stays open here.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0129",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Read and not applicable: Copies of the shared agent skills drifted from their canonical source. This change only adds one finding and its closure evidence, and touches no rule, control, contract or workflow.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0143",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Read and not applicable: The metric index names a CI queue-age metric that nothing writes, and omits the one the runner scaler writes and an alert reads. This change only adds one finding and its closure evidence, and touches no rule, control, contract or workflow.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0152",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Read and not applicable: Genesis carries acceptance tests for three GCP applications that no ticket or roadmap item defines. This change only adds one finding and its closure evidence, and touches no rule, control, contract or workflow.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0184",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Read and not applicable: No factory store has a restore procedure or a restore test, and the orchestrator's design record cites a recovery runbook that does not exist. This change only adds one finding and its closure evidence, and touches no rule, control, contract or workflow.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0186",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Read and not applicable: GitHub is the only authoritative copy of the factory's Shared Intelligence (journal, register, CAPA evidence, handoffs). This change only adds one finding and its closure evidence, and touches no rule, control, contract or workflow.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0202",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Read and not applicable: GOV-013's AWS statements do not protect the service control policies themselves. This change only adds one finding and its closure evidence, and touches no rule, control, contract or workflow.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0203",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Read and not applicable: No control protects the AWS budget alarm from deletion or change inside an account. This change only adds one finding and its closure evidence, and touches no rule, control, contract or workflow.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0205",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Read and not applicable: The comprehension evaluation ran at about 14 times its budget, and the budget was not enforced. This change only adds one finding and its closure evidence, and touches no rule, control, contract or workflow.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0206",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Read and not applicable: The product-owner intelligence record persists a pointer to its RC1 to RC12 recommendations instead of their content. This change only adds one finding and its closure evidence, and touches no rule, control, contract or workflow.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0207",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Read and not applicable: The Kappa record for the factory_record skill update cited a ticket key that Jira had not yet assigned. This change only adds one finding and its closure evidence, and touches no rule, control, contract or workflow.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0208",
+      "relation": "related",
+      "applies": true,
+      "reason": "The commits carry the agent's name, which is attribution and not proof of identity. That gap stays open here.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0209",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "Read and not applicable: A reporting handoff route can merge without Owner action, and its documentation is stale. This change only adds one finding and its closure evidence, and touches no rule, control, contract or workflow.",
+      "reuses_correction": false
+    }
+  ],
+  "lessons": [
+    "A gate that validates its own request only after the measurement turns a formatting defect into a full paid run.",
+    "Values copied from a tool's output keep that tool's conventions: Git numbers a deletion at the top of a file as line 0.",
+    "A gate's fixtures need the ordinary shapes of change (delete, rename), not only edits."
+  ],
+  "uncertainty": [
+    "No consumer pull request of either kind has run on the repinned gate yet.",
+    "How many earlier runs were lost to this defect is not established."
+  ]
+}
