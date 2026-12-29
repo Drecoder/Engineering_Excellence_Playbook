@@ -188,3 +188,10 @@
 - Revision: 4c1b59cb9259026858270f0c45190e42e526a205
 - CI: <https://github.com/Drecoder/agent-notepad/actions/runs/52007799653>
 - Observation: The run's TypeScript gate passed with test/bootstrap.test.ts included. The test runs the real start-up file with a refused plaintext endpoint and requires that no trace, metric or log reaches a local listener. An agent ran the new tests against the earlier source: 4 failed, and the listener received traces and metrics. The merge commit de5a829 has the same content as the tested revision.
+
+## 2026-12-29: F-0241 — The CRAP gate decides a top-of-file deletion and a renamed module
+
+- PR: <https://github.com/Drecoder/sovereign-vpc-gcp/pull/109>
+- Revision: a8d709ce7b021d338a46166a8a6bbcd5905face6
+- CI: <https://github.com/Drecoder/sovereign-vpc-gcp/actions/runs/52255437831>
+- Observation: The run's gate self-test passed with both new cases included. Each case sends one of the two changes through the real gate and requires a PASS decision without QP-001. An agent ran the same cases against the earlier gate (50e0d37) locally, with a stand-in for docker: both blocked with QP-001. The revision merged as ea61482.

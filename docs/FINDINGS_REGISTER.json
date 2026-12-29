@@ -3251,7 +3251,9 @@
       "detected_by": "control",
       "found": "2026-12-28",
       "due": "2027-03-28",
-      "status": "open",
+      "status": "fixed",
+      "closed": "2026-12-28",
+      "verification": "sovereign-vpc-gcp #109 sends a start line of at least 1 and a rename's old path, and mutates the renamed module under its old name at the merge base. Two new cases in tests/gates/crap/cases.sh run both changes through the real gate; both block with QP-001 on the earlier gate, and passed in the gates self-test on the merged revision (run 52255437831; CAPA_EVIDENCE 2026-12-29; KAN-192). Not verified: a consumer pull request of either kind on the repinned gate.",
       "refs": {
         "rule_ids": [
           "AGENTS.md#CI Rules",
