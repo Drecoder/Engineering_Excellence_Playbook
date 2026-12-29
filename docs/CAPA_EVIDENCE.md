@@ -223,3 +223,10 @@
 - Revision: 5949985bfaa6ac9f5c21109010d6bbfe9f89c8cd
 - CI: <https://github.com/Drecoder/coqui-tts/actions/runs/52365520615>
 - Observation: The run's Python gates and image tests passed with tests/test_telemetry.py included. The tests require a refusal for a remote host that contains "localhost" and for a plaintext endpoint set for a single signal. An agent ran the new tests against the earlier source and they failed. The merge commit 615609b has the same content as the tested revision.
+
+## 2026-12-29: F-0245 — The CRAP gate measures a tested source file that declares no function
+
+- PR: <https://github.com/Drecoder/sovereign-vpc-gcp/pull/115>
+- Revision: e5421294b4c80b3e064e49ccc1a3f000ed2d2933
+- CI: <https://github.com/Drecoder/sovereign-vpc-gcp/actions/runs/52590873136>
+- Observation: The run's gate self-test passed with the new cases included. A tested file without functions goes through the real gate and must get a PASS decision without QP-005; an untested one must block with QP-005. An agent ran the same cases against the earlier gate (6491042) locally in the pinned image: the tested file blocked with QP-005. The revision merged as 42c3d56.
