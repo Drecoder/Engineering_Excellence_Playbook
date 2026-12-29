@@ -3242,6 +3242,31 @@
       },
       "issue": "Drecoder/Engineering_Excellence_Playbook#236",
       "ticket": "KAN-186"
+    },
+    {
+      "id": "F-0241",
+      "journal": "## 2026-12-28: The CRAP gate blocked valid pull requests that delete a file's first line or rename a module, because its own request broke the Policy Engine's contract",
+      "category": "ci",
+      "severity": "medium",
+      "detected_by": "control",
+      "found": "2026-12-28",
+      "due": "2027-03-28",
+      "status": "open",
+      "refs": {
+        "rule_ids": [
+          "AGENTS.md#CI Rules",
+          "AGENTS.md#Reuse Rules"
+        ],
+        "components": [
+          "sovereign-vpc-gcp",
+          "factory-orchestrator"
+        ],
+        "fingerprints": [
+          "gate-request-breaks-own-contract"
+        ]
+      },
+      "issue": "Drecoder/Engineering_Excellence_Playbook#241",
+      "ticket": "KAN-192"
     }
   ],
   "controls": [
