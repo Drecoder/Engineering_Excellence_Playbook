@@ -3278,7 +3278,9 @@
       "detected_by": "person",
       "found": "2026-12-28",
       "due": "2027-01-04",
-      "status": "open",
+      "status": "fixed",
+      "closed": "2026-12-29",
+      "verification": "aws-builder-agent #53, gcp-reviewer-agent #19, compliance-authority #29 and coqui-tts #28 read all four endpoint variables, compare the host name exactly, and accept only a lowercase https:// as TLS. Each service's new tests fail on the earlier source and passed in its pull request's gates; each merge has the same content as the tested head (CAPA_EVIDENCE 2026-12-29; KAN-190). Not verified: export to a collector over TLS.",
       "refs": {
         "rule_ids": [
           "AGENTS.md#Security Rules"
