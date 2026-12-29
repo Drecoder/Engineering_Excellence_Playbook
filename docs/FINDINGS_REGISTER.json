@@ -3269,6 +3269,32 @@
       },
       "issue": "Drecoder/Engineering_Excellence_Playbook#241",
       "ticket": "KAN-192"
+    },
+    {
+      "id": "F-0243",
+      "journal": "## 2026-12-28: Four services accepted an unencrypted telemetry endpoint when its address contained \"localhost\" or was set for one signal only",
+      "category": "security",
+      "severity": "critical",
+      "detected_by": "person",
+      "found": "2026-12-28",
+      "due": "2027-01-04",
+      "status": "open",
+      "refs": {
+        "rule_ids": [
+          "AGENTS.md#Security Rules"
+        ],
+        "components": [
+          "aws-builder-agent",
+          "gcp-reviewer-agent",
+          "compliance-authority",
+          "coqui-tts"
+        ],
+        "fingerprints": [
+          "plaintext-endpoint-accepted"
+        ]
+      },
+      "issue": "Drecoder/Engineering_Excellence_Playbook#243",
+      "ticket": "KAN-190"
     }
   ],
   "controls": [
