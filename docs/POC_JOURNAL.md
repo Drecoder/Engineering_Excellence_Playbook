@@ -3325,3 +3325,36 @@ Status: open.
   de5a829; [agent-notepad #28](https://github.com/Drecoder/agent-notepad/pull/28), merged as
   501d82c.
 - **Status:** open.
+
+## 2026-12-28: The CRAP gate blocked valid pull requests that delete a file's first line or rename a module, because its own request broke the Policy Engine's contract
+
+- **Rule:** The central CI tests each producer's real output against every consumer's vendored
+  schema (`AGENTS.md`, Reuse Rules). The factory tests itself, with fixtures that run the real gate
+  (`AGENTS.md`, CI Rules).
+- **Problem:** The CRAP gate builds a `policy_evaluation_request.v1` and hands it to the Policy
+  Engine. For two ordinary changes that request broke the contract, so the engine blocked with
+  QP-001 only after the full measurement, up to 45 minutes of paid CI. A deletion at the top of a
+  file was sent with line 0, though the contract asks for at least 1. A renamed module was sent
+  without its old path. The gate failed closed, so no change was admitted wrongly.
+- **Detection:** The Policy Engine's schema check refused the request on a factory-orchestrator pull
+  request (#50), and an agent traced the block to the gate instead of the change. The rename case
+  was found while the first was being verified.
+- **Root cause:** The request step copied Git's hunk numbers and file status as they are. Git
+  numbers a deletion at the top of a file as line 0, and names a renamed file only by its new path
+  unless both are read. The gate's fixtures held no change of either kind, so its self-test never
+  built such a request.
+- **Correction:** sovereign-vpc-gcp #109: the start line is at least 1, a rename carries its old
+  path, and the merge base also mutates the renamed module under its old name, so its ratchet has a
+  baseline. No threshold, floor or rule changed.
+- **Preventive action:** `tests/gates/crap/cases.sh` gained one case for each change, run against
+  the real gate on every change to it. Both fail on the earlier gate.
+- **Verification:** Both new cases blocked with QP-001 on the gate as it was on `main` (50e0d37) in
+  a local run with a stand-in for docker, and pass with the fix. The gate's self-test passed in CI
+  on the merged revision. Callers get the fix only when they repin to ea61482 or later. Not
+  verified: a consumer pull request of either kind on the repinned gate.
+- **Evidence:**
+  [Drecoder/Engineering_Excellence_Playbook#241](https://github.com/Drecoder/Engineering_Excellence_Playbook/issues/241)
+  (the finding); [sovereign-vpc-gcp #109](https://github.com/Drecoder/sovereign-vpc-gcp/pull/109),
+  revision a8d709c, merged as ea61482; [gates self-test, run
+  52255437831](https://github.com/Drecoder/sovereign-vpc-gcp/actions/runs/52255437831).
+- **Status:** open.
