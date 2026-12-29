@@ -3297,6 +3297,31 @@
       },
       "issue": "Drecoder/Engineering_Excellence_Playbook#243",
       "ticket": "KAN-190"
+    },
+    {
+      "id": "F-0245",
+      "journal": "## 2026-12-29: The CRAP gate blocked tested source files that declare no function, because its module list came only from per-function records",
+      "category": "ci",
+      "severity": "medium",
+      "detected_by": "control",
+      "found": "2026-12-29",
+      "due": "2027-03-29",
+      "status": "open",
+      "refs": {
+        "rule_ids": [
+          "AGENTS.md#CI Rules",
+          "AGENTS.md#Test Quality Rules"
+        ],
+        "components": [
+          "sovereign-vpc-gcp",
+          "factory-orchestrator"
+        ],
+        "fingerprints": [
+          "covered-file-not-measured"
+        ]
+      },
+      "issue": "Drecoder/Engineering_Excellence_Playbook#245",
+      "ticket": "KAN-195"
     }
   ],
   "controls": [
