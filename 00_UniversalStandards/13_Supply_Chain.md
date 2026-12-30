@@ -45,6 +45,25 @@ a floating range resolving to something new at build time.
   a Cloud KMS key only its identity can use; Binary Authorization runs only attested digests, which
   also refuses a direct `gcloud run deploy` (`docs/PROGRAM_INCREMENTS.md` §7).
 
+### Exception: a private KMS key
+
+Keyless signing writes the repository and workflow names to a public transparency log, and an entry
+cannot be removed. Where one of those names is confidential, the Owner may approve a signature made
+with a cloud KMS key instead. Keyless stays the default, and a repository does not qualify only by
+being private.
+
+- **Approved one artifact at a time.** The Owner's explicit approval, its reason and the artifact are
+  recorded in the ticket and in the change that adds the key. An approval never carries over to
+  another repository. A public document does not name the confidential one.
+- **Least privilege.** The key's private half cannot be exported. Only the publish identity may sign
+  with it, and that identity is federated and short-lived, like any other.
+- **Provenance is still required,** signed with the same key. No certificate names the workflow, so the
+  provenance is what says which repository, commit and workflow built the image.
+- **Verified independently.** The check before a deployment is separate from the publisher. It accepts
+  only the approved key, and checks the signature and the provenance. Anything else is refused.
+- **Deployment does not change.** It goes by digest, never by tag, and with the same human
+  authorization as a keyless image.
+
 ## 4️⃣ Licenses
 
 - A license policy lists allowed, review-required, and denied licenses. The pipeline scans

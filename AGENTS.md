@@ -187,6 +187,12 @@ Know what goes into every artifact and prove where it came from (rationale in
   verifies signature, provenance, and a single-use release token, then attests the digest with a
   key only it holds; Cloud Run's Binary Authorization runs only attested digests, so a direct
   deploy is refused too.
+- **Keyless signing is the default; a KMS key is an exception the Owner approves.** Keyless signing
+  names the repository and workflow in a public log. Where either is confidential, the Owner may
+  explicitly approve, for one named artifact, a signature from a non-exportable cloud KMS key that
+  only the publish identity can use, sent to no public log. A private repository does not qualify by
+  being private. Independent verification of the signature, provenance, deployment by digest, least
+  privilege, and human authorization to deploy all still apply.
 - **A component built from source is invisible to scanners.** Pin its source by checksum, and fail
   CI when its upstream security channel (e.g. the distribution's security release) ships a newer
   version.
