@@ -1,0 +1,219 @@
+{
+  "schema_version": "kappa_learning.v1",
+  "agent": "builder",
+  "work": {
+    "ticket": "KAN-196",
+    "repository": "Drecoder/Engineering_Excellence_Playbook",
+    "problem": "The Supply Chain Rules allow only keyless signing, which writes the repository's and workflow's names to a public log for good. On 2026-12-30 the owner approved a private KMS-backed signature for one service's image, because its repository is confidential. The rules need a narrow, Owner-approved exception that keeps keyless as the default, keeps the 2026-10-29 decision in the record, and changes nothing else about verification or deployment."
+  },
+  "kappa": {
+    "status": "consulted",
+    "register_sha256": "c84145a4859a3e4c9a913a032949312334835a8322a873aaaf1dbe6f3b7cbc51",
+    "journal_sha256": "df946a00620ed6be4b866907399cc53ecd2d8e3e9509a5ed24e9077a1cce349b"
+  },
+  "query": {
+    "component": "playbook",
+    "rule_ids": [
+      "AGENTS.md#Supply Chain Rules",
+      "AGENTS.md#Security Rules"
+    ],
+    "fingerprints": []
+  },
+  "result": "matches",
+  "classification": "related",
+  "findings": [
+    {
+      "id": "F-0014",
+      "relation": "related",
+      "applies": true,
+      "reason": "The same principle for decisions: history is added to, never rewritten. The 2026-10-29 signing decision stays word for word and the 2026-12-30 one is added after it. The control itself covers only the journal, so here it is kept by hand.",
+      "reuses_correction": true,
+      "revalidation": "The diff of docs/PROGRAM_INCREMENTS.md only adds lines around the 2026-10-29 entry; its text is byte for byte the base's."
+    },
+    {
+      "id": "F-0019",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "About how the register attributes detections. This change adds no finding and no attribution.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0022",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "About the board ticket's format. No ticket format is read or changed.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0025",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "About branch protection and an incident that was not journaled. No ruleset or incident record is touched.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0029",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "About missing schemas for the Builder's input and price table. This change defines no boundary contract.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0030",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "About journal entries that lack CAPA fields. No journal entry is added.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0035",
+      "relation": "related",
+      "applies": true,
+      "reason": "A consumer gets this AGENTS.md text only when its playbook pin is bumped, and that bump cannot pass its own check today. So the rule reaches consumers later, and nothing here assumes they have it.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0037",
+      "relation": "related",
+      "applies": true,
+      "reason": "Its lesson is that a label must name the true source. A key signature carries no certificate that names the workflow, so the rule requires signed provenance that names repository, commit and workflow, and a verifier that checks it.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0046",
+      "relation": "related",
+      "applies": true,
+      "reason": "The Playbook has no caller for the App that opens agent pull requests, so this pull request opens under the owner's account and says that an agent wrote it.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0047",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "About promoting dependency_patch on thin evidence. No autonomy class changes here.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0060",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "About guardrails that cannot run in dry run. The governance baseline is not touched.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0096",
+      "relation": "related",
+      "applies": true,
+      "reason": "Commits must carry the agent's identity. The clone's configured identity is used and no author is set on the command line.",
+      "reuses_correction": true,
+      "revalidation": "git log shows every commit of the branch authored by Claude <noreply@anthropic.com>."
+    },
+    {
+      "id": "F-0099",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "About findings without tickets. This change carries no finding, and its work has a ticket, KAN-196.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0124",
+      "relation": "related",
+      "applies": true,
+      "reason": "The same gap as F-0046: the public Playbook cannot call the private workflow. Its rule is to ask rather than fall back. The owner asked for this amendment on 2026-12-30 after being told it would be opened as a pull request.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0129",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "About drifted copies of agent skills. No skill is touched.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0143",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "About the CI metric index. No metric is added, renamed or read.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0152",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "About acceptance tests with no ticket in the infrastructure repository. No test is added.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0184",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "About untested restores of stores. A signing key is not a store this change defines, and no recovery rule moves.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0186",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "About GitHub being the only copy of the journal and register. No storage or backup rule changes.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0202",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "About service control policies that do not protect themselves. No guardrail changes.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0203",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "About the unprotected budget alarm. No budget control changes.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0205",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "About an evaluation that ran over its budget. No evaluation is run.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0206",
+      "relation": "not_applicable",
+      "applies": false,
+      "reason": "About a record that kept a pointer instead of its content. No intelligence record is written.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0207",
+      "relation": "related",
+      "applies": true,
+      "reason": "A record once cited a ticket that did not exist yet. KAN-196 was read in Jira before this work began.",
+      "reuses_correction": true,
+      "revalidation": "KAN-196 exists on the board and covers building, signing and publishing the image."
+    },
+    {
+      "id": "F-0208",
+      "relation": "related",
+      "applies": true,
+      "reason": "Agent pushes use the owner's credential, which is why a signing key must admit one publishing identity and no agent or person. The rule says so.",
+      "reuses_correction": false
+    },
+    {
+      "id": "F-0209",
+      "relation": "related",
+      "applies": true,
+      "reason": "A route could merge without the owner's action. This rule makes the owner's explicit approval a condition of the exception, and the merge itself stays with the owner.",
+      "reuses_correction": false
+    }
+  ],
+  "lessons": [
+    "Search the recorded decisions before asking the owner to choose. The 2026-10-29 decision had already weighed the public log entry, and it was found only after the new choice was made.",
+    "An exception names one artifact and its approver. A rule for every private repository would have spread an unproven design."
+  ],
+  "uncertainty": [
+    "The exception is unproven: no image has been signed with the real key yet. G1 is to show that it works.",
+    "No automatic check refuses a KMS-signed image that has no recorded approval; review enforces it."
+  ]
+}

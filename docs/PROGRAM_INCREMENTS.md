@@ -245,6 +245,13 @@ Each was decided by the reviewed change that moved it here.
 - **Release signing (2026-10-29): keyless.** Images are signed with the pipeline's OIDC identity
   (Sigstore), so no signing key exists to leak. Accepted: repository and workflow names appear in
   the public transparency log, including before the repositories go public.
+- **Release signing, refined for one image (2026-12-30): a private KMS key, by exception.** The
+  2026-10-29 decision stands as the default. Building the publish step showed the need for an
+  alternative: a public log entry is permanent, and one service's repository and workflow are
+  confidential. The Owner approved a KMS-backed signature for that service's image only. Verification,
+  provenance, deployment by digest and human authorization are unchanged, and no other repository
+  moves. G1 is to validate it before it is considered anywhere else. The conditions are in
+  `00_UniversalStandards/13_Supply_Chain.md` §3.
 - **Registry (2026-10-29): in Genesis's bootstrap slice.** Nothing ships without it, so it is
   built with the rest of the bootstrap, as IaC, rather than waiting for the agent loop.
 - **Deploy enforcement (2026-10-29): the deployment guard and Cloud Run Binary Authorization.**
